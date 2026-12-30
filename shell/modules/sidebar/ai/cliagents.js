@@ -148,7 +148,7 @@ function replyCommand(provider, prompt, sessionId, model, opts) {
 }
 
 function createState() {
-    return { step: -1, input: 0, cached: 0, output: 0, cost: 0, turns: 0 };
+    return { started: Date.now(), step: -1, input: 0, cached: 0, output: 0, cost: 0, turns: 0 };
 }
 
 // One line of the agent's output as a list of Claude Code events.
@@ -236,14 +236,17 @@ function fromAntigravity(st, evt) {
 
     if (evt.event === "result") {
         var r = evt.result || {};
+        // Its own totals are those of the whole conversation.
         var usage = r.usage || {};
+        if (st.turns > 0)
+            usage = { input_tokens: st.input, cache_read_tokens: st.cached, output_tokens: st.output };
         if (r.status !== "SUCCESS")
             return [errorResult(r.error ? (r.error.message || String(r.error)) : r.response || r.status)];
         return [{
             type: "result",
             result: r.response || "",
-            duration_ms: Math.round((r.duration_seconds || 0) * 1000),
-            num_turns: r.num_turns,
+            duration_ms: Date.now() - st.started,
+            num_turns: 1,
             usage: {
                 input_tokens: usage.input_tokens,
                 cache_read_input_tokens: usage.cache_read_tokens,
@@ -254,6 +257,12 @@ function fromAntigravity(st, evt) {
 
     var step = evt.step_update || {};
     var out = [];
+    if (step.step_type === "agent_response" && step.state === "DONE" && step.usage) {
+        st.input += step.usage.input_tokens || 0;
+        st.cached += step.usage.cache_read_tokens || 0;
+        st.output += step.usage.output_tokens || 0;
+        st.turns++;
+    }
     if (step.step_type === "agent_response" && step.text_delta) {
         if (step.step_index !== st.step)
             out.push(messageStart());

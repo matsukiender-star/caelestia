@@ -178,7 +178,7 @@ const agy = agentStream("antigravity-cli", [
 ]).of("finished")[0].reply;
 assert.strictEqual(agy.text, "Trying.\n\nBlocked.");
 assert.strictEqual(agy.sessionId, "c1");
-assert.strictEqual(agy.usage, "2.0s · 1 turn · 12 in / 4 out");
+assert.ok(agy.usage.endsWith("1 turn · 12 in / 4 out"));
 assert.deepStrictEqual(agy.tools.map(t => [t.summary, t.result, t.isError]), [["touch x", "Permission denied", true]]);
 
 const failed = agentStream("opencode-cli", [{ type: "error", sessionID: "s", error: { message: "Model unavailable: a/b" } }]);
@@ -237,6 +237,20 @@ assert.ok(CliAgents.replyCommand("opencode-cli", "hi", "", "a/b").join(" ").incl
 assert.ok(!CliAgents.replyCommand("antigravity-cli", "hi", "", "default").includes("--model"));
 assert.deepStrictEqual(CliAgents.parseModels("Fetching available models...\ndefault\tNeon (High)\nneon-low\tNeon (Low)\na/b\n"),
     [{ id: "default", label: "default (Neon (High))" }, { id: "neon-low", label: "Neon (Low)" }, { id: "a/b", label: "a/b" }]);
+'
+}
+
+test_antigravity_totals_are_those_of_one_reply() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "a resumed conversation reports the totals of all its turns" '
+const st = CliAgents.createState();
+const feed = e => CliAgents.translate("antigravity-cli", st, JSON.stringify(e));
+feed({ event: "step_update", step_update: { step_type: "agent_response", state: "DONE", step_index: 6,
+    usage: { input_tokens: 20, cache_read_tokens: 5, output_tokens: 3 } } });
+const [r] = feed({ event: "result", result: { status: "SUCCESS", response: "ok", duration_seconds: 2365, num_turns: 3,
+    usage: { input_tokens: 900, cache_read_tokens: 90, output_tokens: 80 } } });
+assert.deepStrictEqual(r.usage, { input_tokens: 20, cache_read_input_tokens: 5, output_tokens: 3 });
+assert.ok(r.duration_ms < 60000 && r.num_turns === 1);
 '
 }
 
