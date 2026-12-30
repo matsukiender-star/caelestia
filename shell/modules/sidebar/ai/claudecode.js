@@ -287,6 +287,7 @@ var authHint = "It appears that Claude is not logged into your account.\n\nOpen 
 function createState(cli) {
     return {
         cli: cli || null,
+        context: null,
         acc: "",
         thought: "",
         sessionId: "",
@@ -350,6 +351,8 @@ function handleLine(st, line) {
     if (evt.session_id)
         st.sessionId = evt.session_id;
 
+    noteContext(st, evt);
+
     if (evt.type === "system")
         handleTaskEvent(st, evt, out);
     else if (evt.parent_tool_use_id)
@@ -363,6 +366,20 @@ function handleLine(st, line) {
     else if (evt.type === "result")
         handleResult(st, evt, out);
     return out;
+}
+
+// How full the context is: what the last request read and wrote, and the window
+// once the result names it. Subagents have a context of their own.
+function noteContext(st, evt) {
+    var u = evt.type === "assistant" && !evt.parent_tool_use_id && evt.message && evt.message.usage;
+    if (u)
+        st.context = {
+            used: (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.output_tokens || 0),
+            max: 0
+        };
+    if (evt.type === "result" && st.context)
+        for (var model in evt.modelUsage || {})
+            st.context.max = Math.max(st.context.max, evt.modelUsage[model].contextWindow || 0);
 }
 
 function handleStreamEvent(st, ev, out) {
@@ -560,7 +577,7 @@ function finish(st) {
         for (var k = 0; k < steps.length; k++)
             steps[k].done = true;
     }
-    return { text: st.acc.trim(), tools: st.tools, usage: st.usage, sessionId: st.sessionId };
+    return { text: st.acc.trim(), tools: st.tools, usage: st.usage, sessionId: st.sessionId, context: st.context };
 }
 
 // The process exited. Returns the reply if it was not finished yet: with

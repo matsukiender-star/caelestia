@@ -55,6 +55,7 @@ Item {
     onVisibleChanged: {
         if (visible) {
             refreshAllModels();
+            usageRing.refresh();
             if (savedContentY >= 0) {
                 Qt.callLater(function() { listView.contentY = savedContentY; });
             }
@@ -270,7 +271,7 @@ Item {
             return;
         // The old session lives under the previous directory's project, so --resume
         // would fail; the next send seeds a fresh session with the transcript instead.
-        chatStore.setChatProps(currentChatId, { "claudeCodeCwd": dir, "claudeCodeSessionId": "", "cliSession": null });
+        chatStore.setChatProps(currentChatId, { "claudeCodeCwd": dir, "claudeCodeSessionId": "", "cliSession": null, "contextUsage": null });
     }
 
     function setClaudeCodePermissionMode(mode) {
@@ -1137,6 +1138,9 @@ Item {
             setClaudeCodeSession(proc.chatId, reply.sessionId);
         else if (reply.sessionId)
             chatStore.setChatProps(proc.chatId, { "cliSession": { "provider": proc.agent, "id": reply.sessionId } });
+        if (reply.context)
+            chatStore.setChatProps(proc.chatId, { "contextUsage": Object.assign({ "provider": proc.agent || "claude-code" }, reply.context) });
+        usageRing.refresh();
         chatStore.update(proc.chatId, proc.msgId, {
             "text": text,
             "toolsJson": reply.tools.length > 0 ? JSON.stringify(reply.tools) : "",
@@ -2403,6 +2407,30 @@ Item {
                  }
              }
 
+
+             UsageRing {
+                 id: usageRing
+
+                 readonly property var saved: chatStore.currentProp("contextUsage")
+                 readonly property var session: chatStore.currentProp("cliSession")
+
+                 visible: root.usesCli
+                 implicitHeight: providerSelector.height
+                 provider: root.provider
+                 options: ({
+                     "bin": root.claudeCodeBinPath(),
+                     "launcher": CliAgents.launcher,
+                     "sessionId": session?.provider === root.provider ? session.id : ""
+                 })
+                 environment: root.isClaudeCode && root.activeClaudeConfigDir() !== "" ? ({ "CLAUDE_CONFIG_DIR": root.activeClaudeConfigDir() }) : ({})
+                 chatContext: saved?.provider === root.provider ? saved : null
+             }
+
+             UsageCard {
+                 ring: usageRing
+                 visible: usageRing.visible && usageRing.open
+                 width: selectorRow.width
+             }
          }
 
          Item {

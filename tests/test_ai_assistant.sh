@@ -23,6 +23,7 @@ const ClaudeCode = load("claudecode.js");
 const Sessions = load("chatsessions.js");
 const Attachments = load("attachments.js");
 const CliAgents = load("cliagents.js");
+const Usage = load("usage.js");
 // Feeds stream-json events to a fresh reply and collects the updates.
 function stream(events) {
     const st = ClaudeCode.createState();
@@ -184,6 +185,36 @@ const failed = agentStream("opencode-cli", [{ type: "error", sessionID: "s", err
 assert.strictEqual(failed.of("finished")[0].reply.text, "Model unavailable: a/b");
 const missing = ClaudeCode.createState(CliAgents.agents["antigravity-cli"]);
 assert.ok(ClaudeCode.handleExit(missing, 127, false).text.includes("`agy` CLI installed"));
+'
+}
+
+test_usage_is_read_from_what_each_cli_reports() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "limits, resets and the context should come out alike for every provider" '
+const now = Date.parse("2026-12-30T12:00:00Z");
+const claude = Usage.parse("claude-code", JSON.stringify({ result: "Current session: 6% used · 40m of 5h · resets Dec 30, 4:40pm (America/Mexico_City)\nCurrent week (all models): 13% used · resets Jan 4, 5am (UTC)" }), now);
+assert.deepStrictEqual(claude.limits, [
+    { window: "5h", detail: "", used: 0.06, resets: "Dec 30, 4:40pm" },
+    { window: "week", detail: "", used: 0.13, resets: "Jan 4, 5am" }]);
+const agy = Usage.parse("antigravity-cli", JSON.stringify({ response: "Gemini Models\tFive Hour Limit Remaining\t75%\t2026-12-30T22:00:00Z\n" }), now);
+assert.deepStrictEqual(agy.limits, [{ window: "5h", detail: "Gemini", used: 0.25, resets: Date.parse("2026-12-30T22:00:00Z") }]);
+
+const line = resets => JSON.stringify({ timestamp: "2026-12-17T00:00:00Z", payload: {
+    info: { last_token_usage: { total_tokens: 50 }, model_context_window: 200 },
+    rate_limits: { primary: { used_percent: 77, window_minutes: 43200, resets_at: resets / 1000 }, secondary: null } } });
+const codex = Usage.parse("codex-cli", line(now + 1000) + "\n./a.jsonl:" + line(now), now);
+assert.deepStrictEqual(codex.limits, [{ window: 30, detail: "", used: 0.77, resets: now + 1000 }]);
+assert.deepStrictEqual(codex.context, { used: 50, max: 200 });
+assert.strictEqual(Usage.parse("codex-cli", line(now - 1000), now).limits[0].used, 0, "a window that reset is empty");
+assert.deepStrictEqual(Usage.parse("claude-code", "garbage", now).limits, []);
+assert.strictEqual(Usage.headline([], { used: 50, max: 200 }), 0.25);
+
+const ctx = stream([
+    { type: "assistant", message: { content: [], usage: { input_tokens: 1, cache_read_input_tokens: 20, output_tokens: 4 } } },
+    { type: "assistant", parent_tool_use_id: "a", message: { content: [], usage: { input_tokens: 900 } } },
+    { type: "result", result: "x", modelUsage: { m: { contextWindow: 100 } } }
+]).of("finished")[0].reply.context;
+assert.deepStrictEqual(ctx, { used: 25, max: 100 });
 '
 }
 

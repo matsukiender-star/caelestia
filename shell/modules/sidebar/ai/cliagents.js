@@ -147,6 +147,13 @@ function textDelta(text) {
     return { type: "stream_event", event: { type: "content_block_delta", delta: { type: "text_delta", text: text } } };
 }
 
+// Carries only the usage of one request, for the context indicator.
+function requestUsage(input, cached, output) {
+    return { type: "assistant", message: { content: [], usage: {
+        input_tokens: input, cache_read_input_tokens: cached, output_tokens: output
+    } } };
+}
+
 function toolUse(id, name, input) {
     return { type: "assistant", message: { content: [{ type: "tool_use", id: id, name: name, input: input }] } };
 }
@@ -178,6 +185,7 @@ function fromOpencode(st, evt) {
         st.output += tokens.output || 0;
         st.cost += part.cost || 0;
         st.turns++;
+        out.push(requestUsage(tokens.input, (tokens.cache || {}).read, tokens.output));
         if (part.reason !== "tool-calls") {
             var result = {
                 type: "result",
@@ -224,6 +232,8 @@ function fromAntigravity(st, evt) {
             out.push(messageStart());
         st.step = step.step_index;
         out.push(textDelta(step.text_delta));
+        if (step.usage)
+            out.push(requestUsage(step.usage.input_tokens, step.usage.cache_read_tokens, step.usage.output_tokens));
     } else if (step.step_type === "tool") {
         var info = step.tool_info || {};
         var params = info.parameters || {};
