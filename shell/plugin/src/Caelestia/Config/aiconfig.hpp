@@ -77,6 +77,10 @@ class AiConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(QString, cheaperInferenceApiKey, u""_s)
     CONFIG_PROPERTY(QString, cheaperInferenceUrl, u"https://api.cheaperinference.com/v1"_s)
     CONFIG_PROPERTY(QString, defaultCheaperInferenceModel, u""_s)
+
+    CONFIG_PROPERTY(bool, enableOpencodeCli, false)
+    CONFIG_PROPERTY(bool, enableAntigravityCli, false)
+    CONFIG_PROPERTY(QString, cliAgentModelsJson, u"{}"_s)
 };
 
 } // namespace caelestia::config

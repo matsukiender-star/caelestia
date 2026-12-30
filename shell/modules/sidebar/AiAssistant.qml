@@ -19,6 +19,7 @@ import qs.utils
 import "ai"
 import "ai/attachments.js" as AttachmentPaths
 import "ai/claudecode.js" as ClaudeCode
+import "ai/cliagents.js" as CliAgents
 
 Item {
     id: root
@@ -48,6 +49,7 @@ Item {
             fetchOpenaiCompatModels(provider);
         else if (isClaude)
             fetchClaudeModels();
+        fetchCliModels();
     }
 
     onVisibleChanged: {
@@ -67,6 +69,7 @@ Item {
         fetchOllamaModels();
         fetchClaudeCodeModels();
         fetchClaudeModels();
+        fetchCliModels();
         const compat = root.openaiCompatProviders;
         for (var i = 0; i < compat.length; i++) {
             if (providerList.indexOf(compat[i]) !== -1)
@@ -183,6 +186,55 @@ Item {
 
     readonly property bool isClaudeCode: provider === "claude-code"
 
+    // Another command-line agent; its runs share Claude Code's machinery.
+    readonly property bool isCliAgent: CliAgents.isAgent(provider)
+
+    readonly property bool usesCli: isClaudeCode || isCliAgent
+
+    // What each CLI offers, by provider: [{ id, label }].
+    property var cliModels: ({})
+
+    readonly property var cliModel: {
+        try {
+            return JSON.parse(GlobalConfig.ai.cliAgentModelsJson)[provider] || "default";
+        } catch (e) {
+            return "default";
+        }
+    }
+
+    function setCliModel(id) {
+        var chosen = {};
+        try {
+            chosen = JSON.parse(GlobalConfig.ai.cliAgentModelsJson) || {};
+        } catch (e) {}
+        chosen[provider] = id;
+        GlobalConfig.ai.cliAgentModelsJson = JSON.stringify(chosen);
+    }
+
+    // Asked once per provider: starting these CLIs is slow, and two opencode
+    // servers starting together can block the one that answers the chat.
+    function fetchCliModels() {
+        if (!CliAgents.isAgent(provider) || cliModels[provider])
+            return;
+        cliModels = Object.assign({}, cliModels, { [provider]: CliAgents.parseModels("") });
+        cliModelsProcess.createObject(root, {
+            "agent": provider,
+            "command": CliAgents.modelsCommand(provider)
+        }).running = true;
+    }
+
+    function applyCliModels(agent, text) {
+        const models = CliAgents.parseModels(text);
+        // Without a list, the next opening of the panel asks again.
+        cliModels = Object.assign({}, cliModels, { [agent]: models.length > 1 ? models : undefined });
+    }
+
+    function modelLabel(id) {
+        if (!isCliAgent)
+            return id;
+        return (cliModels[provider] || []).find(m => m.id === id)?.label ?? id;
+    }
+
     property var claudeCodeRuns: ({})
 
     readonly property var currentClaudeCodeProc: claudeCodeRuns[currentChatId] ?? null
@@ -218,7 +270,7 @@ Item {
             return;
         // The old session lives under the previous directory's project, so --resume
         // would fail; the next send seeds a fresh session with the transcript instead.
-        chatStore.setChatProps(currentChatId, { "claudeCodeCwd": dir, "claudeCodeSessionId": "" });
+        chatStore.setChatProps(currentChatId, { "claudeCodeCwd": dir, "claudeCodeSessionId": "", "cliSession": null });
     }
 
     function setClaudeCodePermissionMode(mode) {
@@ -290,14 +342,14 @@ Item {
     Timer {
         interval: 1000
         repeat: true
-        running: root.isClaudeCode && root.isTyping && root.claudeCodeStartedAt > 0
+        running: root.usesCli && root.isTyping && root.claudeCodeStartedAt > 0
         onTriggered: root.claudeCodeElapsed = Math.floor((Date.now() - root.claudeCodeStartedAt) / 1000)
     }
 
     Timer {
         interval: 4000
         repeat: true
-        running: root.isClaudeCode && root.isTyping && !root.claudeCodeToolRunning
+        running: root.usesCli && root.isTyping && !root.claudeCodeToolRunning
         onTriggered: root.currentActionText = root.randomThinkingVerb()
     }
 
@@ -590,6 +642,8 @@ Item {
     function activeModel() {
         if (isClaudeCode)
             return GlobalConfig.ai.defaultClaudeCodeModel || "default";
+        if (isCliAgent)
+            return cliModel;
         if (isClaude)
             return GlobalConfig.ai.defaultClaudeModel || root.claudeModelsList[0] || "";
         if (isOpenaiCompat)
@@ -632,6 +686,10 @@ Item {
             l.push("opencode-go");
         if (GlobalConfig.ai.enableCheaperInference)
             l.push("cheaperinference");
+        if (GlobalConfig.ai.enableOpencodeCli)
+            l.push("opencode-cli");
+        if (GlobalConfig.ai.enableAntigravityCli)
+            l.push("antigravity-cli");
         if (l.length === 0)
             l.push("ollama");
         return l;
@@ -654,6 +712,8 @@ Item {
             return "opencode Go";
         if (p === "cheaperinference")
             return "Cheaper Inference";
+        if (CliAgents.isAgent(p))
+            return CliAgents.agents[p].name;
         return "Ollama";
     }
 
@@ -933,6 +993,26 @@ Item {
                 claudeCodeRuns[chatIds[i]].stop();
     }
 
+    function sendCliAgent(promptText) {
+        claudeCodeElapsed = 0;
+        currentActionText = randomThinkingVerb();
+        const reply = startReply();
+        const chat = chatStore.session(reply.chatId);
+
+        // Another provider's session cannot be resumed; seed a fresh one with the transcript.
+        const saved = chat.cliSession;
+        const sid = saved && saved.provider === provider ? saved.id : "";
+        const prompt = sid === "" ? ClaudeCode.transcript(chat.messages) || promptText : promptText;
+
+        launchCli({
+            "chatId": reply.chatId,
+            "msgId": reply.msgId,
+            "agent": provider,
+            "workingDirectory": claudeCodeCwd(),
+            "command": CliAgents.replyCommand(provider, prompt, sid, cliModel)
+        });
+    }
+
     function setClaudeCodeRun(chatId, proc) {
         var runs = Object.assign({}, claudeCodeRuns);
         if (proc)
@@ -978,11 +1058,14 @@ Item {
         var configDir = activeClaudeConfigDir();
         if (configDir !== "")
             props.environment = { "CLAUDE_CONFIG_DIR": configDir };
+        launchCli(props);
+    }
 
+    function launchCli(props) {
         var proc = claudeCodeSessionComponent.createObject(root, props);
         if (!proc) {
-            chatStore.update(reply.chatId, reply.msgId, {
-                "text": "⚠️ Failed to launch Claude Code: " + claudeCodeSessionComponent.errorString(),
+            chatStore.update(props.chatId, props.msgId, {
+                "text": "⚠️ Failed to launch " + providerLabel(props.agent || "claude-code") + ": " + claudeCodeSessionComponent.errorString(),
                 "isFinished": true
             });
             isTyping = false;
@@ -991,7 +1074,7 @@ Item {
             return;
         }
         proc.startedAt = Date.now();
-        setClaudeCodeRun(reply.chatId, proc);
+        setClaudeCodeRun(props.chatId, proc);
         proc.running = true;
     }
 
@@ -1048,7 +1131,10 @@ Item {
         var text = reply.text;
         if (text === "" && reply.tools.length === 0)
             text = proc.stopped ? qsTr("(stopped)") : "(no output)";
-        setClaudeCodeSession(proc.chatId, reply.sessionId);
+        if (proc.agent === "")
+            setClaudeCodeSession(proc.chatId, reply.sessionId);
+        else if (reply.sessionId)
+            chatStore.setChatProps(proc.chatId, { "cliSession": { "provider": proc.agent, "id": reply.sessionId } });
         chatStore.update(proc.chatId, proc.msgId, {
             "text": text,
             "toolsJson": reply.tools.length > 0 ? JSON.stringify(reply.tools) : "",
@@ -1403,6 +1489,12 @@ Item {
             return;
         }
 
+        // Asking these for a title would cost a whole agent run.
+        if (root.isCliAgent) {
+            root.applyGeneratedTitle(chatId, firstMessage);
+            return;
+        }
+
         var safeMsg = firstMessage.substring(0, 200);
         var titleSystem = "You are a title generator. Output ONLY a 2-4 word title representing the user's message. NO quotes, NO explanation.";
         var xhr = new XMLHttpRequest();
@@ -1563,6 +1655,11 @@ Item {
 
         if (root.isClaudeCode) {
             root.sendClaudeCode(ClaudeCode.withAttachmentList(promptText, attachmentPaths), attachmentPaths);
+            return;
+        }
+
+        if (root.isCliAgent) {
+            root.sendCliAgent(promptText);
             return;
         }
 
@@ -2106,7 +2203,9 @@ Item {
                      if (root.isClaudeCode) {
                          GlobalConfig.ai.defaultClaudeCodeModel = item.modelData;
                          GlobalConfig.ai.claudeCodeEffort = "default";
-                     } else if (root.isClaude)
+                     } else if (root.isCliAgent)
+                         root.setCliModel(item.modelData);
+                     else if (root.isClaude)
                          GlobalConfig.ai.defaultClaudeModel = item.modelData;
                      else if (root.isOpenaiCompat)
                          GlobalConfig.ai[root.defaultModelField(root.provider)] = item.modelData;
@@ -2126,6 +2225,8 @@ Item {
                      model: {
                          if (root.isClaudeCode)
                              return root.claudeCodeModelsList;
+                         if (root.isCliAgent)
+                             return Array.from(new Set((root.cliModels[root.provider] || CliAgents.parseModels("")).map(m => m.id).concat(root.cliModel)));
                          if (root.isClaude)
                              return root.claudeModelsList;
                          if (root.isOpenaiCompat)
@@ -2136,7 +2237,7 @@ Item {
                      delegate: MenuItem {
                          required property string modelData
 
-                         text: modelData
+                         text: root.modelLabel(modelData)
                      }
                  }
              }
@@ -2379,7 +2480,7 @@ Item {
                          Item {
                              id: statusFooter
 
-                             readonly property bool shown: isThinking || (root.isClaudeCode && root.isTyping)
+                             readonly property bool shown: isThinking || (root.usesCli && root.isTyping)
                              readonly property real maxBubbleWidth: listView.width * 0.85
                              readonly property real naturalWidth: footerCol.implicitWidth + Tokens.padding.medium * 2 + 8
                              property real stableWidth: 0
@@ -2420,7 +2521,7 @@ Item {
                                          spacing: Tokens.spacing.small
 
                                          LoadingIndicator {
-                                             visible: !root.isClaudeCode
+                                             visible: !root.usesCli
                                              width: 20
                                              height: 20
                                              color: Colours.palette.m3primary
@@ -2432,7 +2533,7 @@ Item {
                                              readonly property var frames: ["·", "✢", "✳", "✶", "✻", "✽", "✻", "✶", "✳", "✢"]
                                              property int frame: 0
 
-                                             visible: root.isClaudeCode
+                                             visible: root.usesCli
                                              width: 20
                                              height: 20
                                              horizontalAlignment: Text.AlignHCenter
@@ -2543,7 +2644,7 @@ Item {
                                          }
                                      }
                                      StyledText {
-                                         visible: root.isClaudeCode && root.isTyping
+                                         visible: root.usesCli && root.isTyping
                                          width: Math.min(implicitWidth, statusFooter.maxBubbleWidth - Tokens.padding.medium * 2 - 8)
                                          leftPadding: 20 + Tokens.spacing.small
                                          text: root.formatElapsed(root.claudeCodeElapsed)
@@ -3073,6 +3174,21 @@ Item {
                  }
              }
          }
+    }
+
+    Component {
+        id: cliModelsProcess
+
+        Process {
+            id: modelsProc
+
+            property string agent
+
+            stdout: StdioCollector {
+                onStreamFinished: root.applyCliModels(modelsProc.agent, text)
+            }
+            onExited: modelsProc.destroy()
+        }
     }
 
     Component {

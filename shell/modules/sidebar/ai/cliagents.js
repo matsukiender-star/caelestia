@@ -1,0 +1,198 @@
+.pragma library
+
+// Command-line agents other than Claude Code. Their JSON events are translated
+// to Claude Code's stream-json, so claudecode.js handles the reply either way.
+
+// Neither CLI can ask for permission without a terminal, and both run commands
+// unasked by default (their plan modes only instruct the model). These rules
+// are enforced by the CLI itself: read and search, nothing else.
+var opencodeConfig = {
+    permission: {
+        "*": "deny",
+        read: "allow",
+        grep: "allow",
+        glob: "allow",
+        list: "allow",
+        webfetch: "allow",
+        websearch: "allow"
+    }
+};
+var antigravitySettings = {
+    permissions: { deny: ["command(*)", "write_file(*)", "mcp(*)", "execute_url(*)"] }
+};
+
+var agents = {
+    "opencode-cli": {
+        name: "opencode CLI",
+        bin: "opencode",
+        models: "opencode models"
+    },
+    "antigravity-cli": {
+        name: "Antigravity CLI",
+        bin: "agy",
+        models: "sed -n 's/^ *\"model\": *\"\\(.*\\)\".*/default\\t\\1/p' \"$HOME/.gemini/antigravity-cli/settings.json\"; agy models"
+    }
+};
+
+function isAgent(provider) {
+    return agents.hasOwnProperty(provider);
+}
+
+// Extends PATH: the session's often lacks the directories these CLIs
+// install to. opencode waits for its input to end, so there is none.
+var launcher = ["sh", "-c", "PATH=\"$HOME/.local/bin:$HOME/.opencode/bin:$PATH\"; exec \"$@\" </dev/null", "sh"];
+
+function modelsCommand(provider) {
+    return launcher.concat(["sh", "-c", agents[provider].models]);
+}
+
+// The output of modelsCommand(), one "id" or "id<tab>name" per line, as
+// [{ id, label }]. "default" is the model the CLI is configured with.
+function parseModels(text) {
+    var models = [{ id: "default", label: "default" }];
+    var lines = (text || "").split("\n");
+    for (var i = 0; i < lines.length; i++) {
+        var parts = lines[i].trim().split("\t");
+        if (parts[0] === "default" && parts[1])
+            models[0].label = "default (" + parts[1] + ")";
+        else if (/^[^\s]+$/.test(parts[0]) && parts[0] !== "default")
+            models.push({ id: parts[0], label: parts[1] || parts[0] });
+    }
+    return models;
+}
+
+// The command for one reply.
+function replyCommand(provider, prompt, sessionId, model) {
+    var cmd = launcher.slice();
+    var modelArgs = model && model !== "default" ? ["--model", model] : [];
+    if (provider === "antigravity-cli") {
+        cmd.push("agy", "--disable-slash-commands", "--settings", JSON.stringify(antigravitySettings),
+            "--output-format", "stream-json");
+        cmd = cmd.concat(modelArgs);
+        if (sessionId)
+            cmd.push("--conversation", sessionId);
+        cmd.push("--print=" + prompt);
+        return cmd;
+    }
+    // A running opencode service would ignore the environment, hence --standalone.
+    cmd.push("env", "OPENCODE_CONFIG_CONTENT=" + JSON.stringify(opencodeConfig),
+        "opencode", "run", "--standalone", "--format", "json");
+    cmd = cmd.concat(modelArgs);
+    if (sessionId)
+        cmd.push("--session", sessionId);
+    cmd.push("--", prompt);
+    return cmd;
+}
+
+function createState() {
+    return { step: -1, input: 0, cached: 0, output: 0, cost: 0, turns: 0 };
+}
+
+// One line of the agent's output as a list of Claude Code events.
+function translate(provider, st, line) {
+    var evt;
+    try {
+        evt = JSON.parse(line);
+    } catch (e) {
+        return [];
+    }
+    if (!evt || typeof evt !== "object")
+        return [];
+    return provider === "antigravity-cli" ? fromAntigravity(st, evt) : fromOpencode(st, evt);
+}
+
+function messageStart() {
+    return { type: "stream_event", event: { type: "message_start" } };
+}
+
+function textDelta(text) {
+    return { type: "stream_event", event: { type: "content_block_delta", delta: { type: "text_delta", text: text } } };
+}
+
+function toolUse(id, name, input) {
+    return { type: "assistant", message: { content: [{ type: "tool_use", id: id, name: name, input: input }] } };
+}
+
+function toolResult(id, content, isError) {
+    return { type: "user", message: { content: [{ type: "tool_result", tool_use_id: id, content: content, is_error: isError }] } };
+}
+
+function errorResult(message) {
+    return { type: "result", is_error: true, result: message || "Unknown error" };
+}
+
+function fromOpencode(st, evt) {
+    var part = evt.part || {};
+    var out = [{ type: "system", subtype: "init", session_id: evt.sessionID }];
+
+    if (evt.type === "text") {
+        out.push(messageStart(), textDelta(part.text || ""));
+    } else if (evt.type === "tool_use") {
+        var state = part.state || {};
+        var input = state.input || {};
+        var failed = state.status === "error";
+        out.push(toolUse(part.id, part.tool, input.filePath ? { file_path: input.filePath } : input));
+        out.push(toolResult(part.id, String((failed ? state.error : state.output) || ""), failed));
+    } else if (evt.type === "step_finish") {
+        var tokens = part.tokens || {};
+        st.input += tokens.input || 0;
+        st.cached += (tokens.cache || {}).read || 0;
+        st.output += tokens.output || 0;
+        st.cost += part.cost || 0;
+        st.turns++;
+        if (part.reason !== "tool-calls") {
+            var result = {
+                type: "result",
+                num_turns: st.turns,
+                usage: { input_tokens: st.input, cache_read_input_tokens: st.cached, output_tokens: st.output }
+            };
+            if (st.cost > 0)
+                result.total_cost_usd = st.cost;
+            out.push(result);
+        }
+    } else if (evt.type === "error") {
+        var err = evt.error || {};
+        out.push(errorResult(err.message || (err.data || {}).message || err.name));
+    }
+    return out;
+}
+
+function fromAntigravity(st, evt) {
+    if (evt.event === "init")
+        return [{ type: "system", subtype: "init", session_id: evt.conversation_id }];
+
+    if (evt.event === "result") {
+        var r = evt.result || {};
+        var usage = r.usage || {};
+        if (r.status !== "SUCCESS")
+            return [errorResult(r.error ? (r.error.message || String(r.error)) : r.response || r.status)];
+        return [{
+            type: "result",
+            result: r.response || "",
+            duration_ms: Math.round((r.duration_seconds || 0) * 1000),
+            num_turns: r.num_turns,
+            usage: {
+                input_tokens: usage.input_tokens,
+                cache_read_input_tokens: usage.cache_read_tokens,
+                output_tokens: usage.output_tokens
+            }
+        }];
+    }
+
+    var step = evt.step_update || {};
+    var out = [];
+    if (step.step_type === "agent_response" && step.text_delta) {
+        if (step.step_index !== st.step)
+            out.push(messageStart());
+        st.step = step.step_index;
+        out.push(textDelta(step.text_delta));
+    } else if (step.step_type === "tool") {
+        var info = step.tool_info || {};
+        var params = info.parameters || {};
+        var id = "step" + step.step_index;
+        out.push(toolUse(id, step.tool_name, params.CommandLine ? { command: params.CommandLine } : params));
+        if (step.state === "DONE" || step.state === "ERROR")
+            out.push(toolResult(id, info.error ? info.error.message : String(info.output || ""), step.state === "ERROR"));
+    }
+    return out;
+}

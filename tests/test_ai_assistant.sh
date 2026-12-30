@@ -8,8 +8,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SIDEBAR="$REPO_ROOT/shell/modules/sidebar"
 
 # The assistant's logic that does not need Qt lives in .pragma library files
-# (shell/modules/sidebar/ai/*.js). run_ai_js loads them as ClaudeCode, Sessions
-# and Attachments, runs the given script with node's assert, and prints "ok"
+# (shell/modules/sidebar/ai/*.js). run_ai_js loads them as ClaudeCode, Sessions,
+# Attachments and CliAgents, runs the given script with node's assert, and prints "ok"
 # when every assertion held.
 JS_PRELUDE='
 const fs = require("fs");
@@ -22,6 +22,7 @@ function load(file) {
 const ClaudeCode = load("claudecode.js");
 const Sessions = load("chatsessions.js");
 const Attachments = load("attachments.js");
+const CliAgents = load("cliagents.js");
 // Feeds stream-json events to a fresh reply and collects the updates.
 function stream(events) {
     const st = ClaudeCode.createState();
@@ -29,6 +30,11 @@ function stream(events) {
     for (const e of events)
         updates.push(...ClaudeCode.handleLine(st, JSON.stringify(e)));
     return { st, updates, of: type => updates.filter(u => u.type === type) };
+}
+// The same for the events of another command-line agent.
+function agentStream(provider, events) {
+    const st = CliAgents.createState();
+    return stream(events.flatMap(e => CliAgents.translate(provider, st, JSON.stringify(e))));
 }
 const delta = text => ({ type: "stream_event", event: { type: "content_block_delta", delta: { type: "text_delta", text } } });
 const messageStart = { type: "stream_event", event: { type: "message_start" } };
@@ -138,6 +144,68 @@ assert.strictEqual(ClaudeCode.handleExit(st, 1, false), null, "a finished reply 
 
 const stopped = ClaudeCode.createState();
 assert.strictEqual(ClaudeCode.handleExit(stopped, 143, true).text, "", "a stopped reply gets no error text");
+'
+}
+
+test_other_cli_agents_reply_through_the_same_handler() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "opencode and Antigravity events should become text, tool cards, usage and a session" '
+const oc = agentStream("opencode-cli", [
+    { type: "text", sessionID: "ses_1", part: { type: "text", text: "Let me look." } },
+    { type: "tool_use", sessionID: "ses_1", part: { id: "p1", tool: "read", state: { status: "completed", input: { filePath: "/a/b" }, output: "hello" } } },
+    { type: "step_finish", sessionID: "ses_1", part: { reason: "tool-calls", cost: 0, tokens: { input: 10, output: 2, cache: { read: 5 } } } },
+    { type: "text", sessionID: "ses_1", part: { type: "text", text: "Found it." } },
+    { type: "step_finish", sessionID: "ses_1", part: { reason: "stop", cost: 0, tokens: { input: 1, output: 3, cache: { read: 0 } } } }
+]).of("finished");
+assert.strictEqual(oc.length, 1, "a step that ends in tool calls does not finish the reply");
+assert.strictEqual(oc[0].reply.text, "Let me look.\n\nFound it.");
+assert.strictEqual(oc[0].reply.sessionId, "ses_1");
+assert.strictEqual(oc[0].reply.usage, "2 turns · 16 in / 5 out");
+assert.deepStrictEqual(oc[0].reply.tools.map(t => [t.name, t.summary, t.result, t.isError]), [["read", "/a/b", "hello", false]]);
+
+const step = s => ({ event: "step_update", step_update: s });
+const tool = { step_index: 2, step_type: "tool", tool_name: "run_command" };
+const params = { CommandLine: "touch x" };
+const agy = agentStream("antigravity-cli", [
+    { event: "init", conversation_id: "c1", init: {} },
+    step({ step_index: 1, step_type: "agent_response", state: "ACTIVE", text_delta: "Tr" }),
+    step({ step_index: 1, step_type: "agent_response", state: "DONE", text_delta: "ying.\n" }),
+    step(Object.assign({ state: "ACTIVE", tool_info: { parameters: params } }, tool)),
+    step(Object.assign({ state: "ERROR", tool_info: { parameters: params, error: { message: "Permission denied" } } }, tool)),
+    step({ step_index: 3, step_type: "agent_response", state: "ACTIVE", text_delta: "Blocked." }),
+    { event: "result", result: { status: "SUCCESS", response: "Trying.\nBlocked.", duration_seconds: 2, num_turns: 1, usage: { input_tokens: 9, cache_read_tokens: 3, output_tokens: 4 } } }
+]).of("finished")[0].reply;
+assert.strictEqual(agy.text, "Trying.\n\nBlocked.");
+assert.strictEqual(agy.sessionId, "c1");
+assert.strictEqual(agy.usage, "2.0s · 1 turn · 12 in / 4 out");
+assert.deepStrictEqual(agy.tools.map(t => [t.summary, t.result, t.isError]), [["touch x", "Permission denied", true]]);
+
+const failed = agentStream("opencode-cli", [{ type: "error", sessionID: "s", error: { message: "Model unavailable: a/b" } }]);
+assert.strictEqual(failed.of("finished")[0].reply.text, "Model unavailable: a/b");
+const missing = ClaudeCode.createState(CliAgents.agents["antigravity-cli"]);
+assert.ok(ClaudeCode.handleExit(missing, 127, false).text.includes("`agy` CLI installed"));
+'
+}
+
+test_other_cli_agents_cannot_write_or_run_commands() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "every run should carry the rules that keep the agent read-only" '
+const oc = CliAgents.replyCommand("opencode-cli", "- hi", "ses_1");
+const rules = JSON.parse(oc.find(a => a.startsWith("OPENCODE_CONFIG_CONTENT=")).replace(/^[^=]*=/, "")).permission;
+assert.strictEqual(rules["*"], "deny");
+assert.ok(!["bash", "shell", "edit", "write", "task"].some(t => t in rules));
+assert.ok(oc.includes("--standalone"), "a running opencode service would ignore the rules");
+assert.deepStrictEqual(oc.slice(-4), ["--session", "ses_1", "--", "- hi"]);
+
+const agy = CliAgents.replyCommand("antigravity-cli", "- hi", "c1");
+const deny = JSON.parse(agy[agy.indexOf("--settings") + 1]).permissions.deny;
+assert.ok(deny.includes("command(*)") && deny.includes("write_file(*)"));
+assert.deepStrictEqual(agy.slice(-3), ["--conversation", "c1", "--print=- hi"]);
+
+assert.ok(CliAgents.replyCommand("opencode-cli", "hi", "", "a/b").join(" ").includes(" --model a/b -- hi"));
+assert.ok(!CliAgents.replyCommand("antigravity-cli", "hi", "", "default").includes("--model"));
+assert.deepStrictEqual(CliAgents.parseModels("Fetching available models...\ndefault\tNeon (High)\nneon-low\tNeon (Low)\na/b\n"),
+    [{ id: "default", label: "default (Neon (High))" }, { id: "neon-low", label: "Neon (Low)" }, { id: "a/b", label: "a/b" }]);
 '
 }
 
