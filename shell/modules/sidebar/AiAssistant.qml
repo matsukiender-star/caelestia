@@ -2222,7 +2222,15 @@ Item {
                  verticalPadding: 4
                  Layout.preferredWidth: implicitWidth
 
-                 active: menuItems.find(m => m.modelData === root.activeModel()) ?? menuItems[0] ?? null
+                 // Picking an item assigns active, so its onClicked restores the binding. Bound
+                 // from here: a binding made in the item would die with it.
+                 readonly property MenuItem chosen: menuItems.find(m => m.modelData === root.activeModel()) ?? menuItems[0] ?? null
+
+                 function followChosen(): void {
+                     active = Qt.binding(() => chosen);
+                 }
+
+                 active: chosen
                  menu.onItemSelected: item => {
                      if (root.isClaudeCode) {
                          GlobalConfig.ai.defaultClaudeCodeModel = item.modelData;
@@ -2262,6 +2270,7 @@ Item {
                          required property string modelData
 
                          text: root.modelLabel(modelData)
+                         onClicked: modelSelector.followChosen()
                      }
                  }
              }
@@ -2370,7 +2379,13 @@ Item {
                  verticalPadding: 4
                  visible: root.isClaudeCode
 
-                 active: menuItems.find(m => m.modelData === ClaudeCode.effectivePermissionMode(root.claudeCodePermissionMode, GlobalConfig.ai.claudeCodeSkipPermissions)) ?? menuItems[0] ?? null
+                 readonly property MenuItem chosen: menuItems.find(m => m.modelData === ClaudeCode.effectivePermissionMode(root.claudeCodePermissionMode, GlobalConfig.ai.claudeCodeSkipPermissions)) ?? menuItems[0] ?? null
+
+                 function followChosen(): void {
+                     active = Qt.binding(() => chosen);
+                 }
+
+                 active: chosen
                  menu.onItemSelected: item => root.setClaudeCodePermissionMode(item.modelData)
 
                  menuItems: permissionVariants.instances
@@ -2388,6 +2403,7 @@ Item {
                          required property string modelData
 
                          text: root.permissionModeLabel(modelData)
+                         onClicked: permissionSelector.followChosen()
                      }
                  }
              }
