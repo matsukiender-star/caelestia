@@ -5,7 +5,8 @@
 
 // Neither CLI can ask for permission without a terminal, and both run commands
 // unasked by default (their plan modes only instruct the model). These rules
-// are enforced by the CLI itself: read and search, nothing else.
+// are enforced by the CLI itself: read and search, nothing else. The chat's
+// Auto mode lifts them.
 var opencodeConfig = {
     permission: {
         "*": "deny",
@@ -30,7 +31,7 @@ var agents = {
     "antigravity-cli": {
         name: "Antigravity CLI",
         bin: "agy",
-        models: "sed -n 's/^ *\"model\": *\"\\(.*\\)\".*/default\\t\\1/p' \"$HOME/.gemini/antigravity-cli/settings.json\"; agy models"
+        models: "sed -n -e 's/^ *\"model\": *\"\\(.*\\)\".*/default\\t\\1/p' -e 's/^ *\"\\(planner\\|executor\\)\": *\"\\(.*\\)\".*/default:\\1\\t\\2/p' \"$HOME/.gemini/antigravity-cli/settings.json\"; agy models"
     },
     "codex-cli": {
         name: "Codex CLI",
@@ -86,13 +87,36 @@ function codexModels(json) {
     return out;
 }
 
-// The command for one reply.
-function replyCommand(provider, prompt, sessionId, model) {
+// Antigravity's Orchestrator is two models: one plans, the other carries the
+// plan out. These are the families it accepts for each.
+var orchestratorRoles = { planner: /neon|carbon|argon|opus/, executor: /helium|hydrogen|neon|sonnet/ };
+
+function roleModels(models, role) {
+    return models.filter(m => orchestratorRoles[role].test(m.id) && !/orchestrator/.test(m.id));
+}
+
+// The id of the model a role has in the CLI's own settings, or "".
+function savedRoleModel(models, role) {
+    var saved = models.find(m => m.id === "default:" + role);
+    return (saved && roleModels(models, role).find(m => m.label === saved.label) || {}).id || "";
+}
+
+// The command for one reply. opts: { auto, orchestrator: { planner, executor } }.
+// Auto lets the agent edit files and run commands: Antigravity reviews the risky
+// ones, Codex is confined to the working directory, opencode allows everything
+// its own configuration does not deny.
+function replyCommand(provider, prompt, sessionId, model, opts) {
+    var auto = !!(opts && opts.auto);
     var cmd = launcher.slice();
     var modelArgs = model && model !== "default" ? ["--model", model] : [];
     if (provider === "antigravity-cli") {
-        cmd.push("agy", "--disable-slash-commands", "--settings", JSON.stringify(antigravitySettings),
+        var settings = auto ? {} : Object.assign({}, antigravitySettings);
+        if (opts && opts.orchestrator)
+            settings.orchestrator = opts.orchestrator;
+        cmd.push("agy", "--disable-slash-commands", "--settings", JSON.stringify(settings),
             "--output-format", "stream-json");
+        if (auto)
+            cmd.push("--mode", "auto");
         cmd = cmd.concat(modelArgs);
         if (sessionId)
             cmd.push("--conversation", sessionId);
@@ -100,7 +124,7 @@ function replyCommand(provider, prompt, sessionId, model) {
         return cmd;
     }
     if (provider === "codex-cli") {
-        cmd.push("codex", "exec", "--sandbox", "read-only", "--skip-git-repo-check", "--json");
+        cmd.push("codex", "exec", "--sandbox", auto ? "workspace-write" : "read-only", "--skip-git-repo-check", "--json");
         if (modelArgs.length > 0) {
             var pair = model.split(":");
             cmd.push("--model", pair[0], "-c", "model_reasoning_effort=" + pair[1]);
@@ -111,8 +135,11 @@ function replyCommand(provider, prompt, sessionId, model) {
         return cmd;
     }
     // A running opencode service would ignore the environment, hence --standalone.
-    cmd.push("env", "OPENCODE_CONFIG_CONTENT=" + JSON.stringify(opencodeConfig),
-        "opencode", "run", "--standalone", "--format", "json");
+    if (!auto)
+        cmd.push("env", "OPENCODE_CONFIG_CONTENT=" + JSON.stringify(opencodeConfig));
+    cmd.push("opencode", "run", "--standalone", "--format", "json");
+    if (auto)
+        cmd.push("--auto");
     cmd = cmd.concat(modelArgs);
     if (sessionId)
         cmd.push("--session", sessionId);

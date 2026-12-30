@@ -195,21 +195,33 @@ Item {
     // What each CLI offers, by provider: [{ id, label }].
     property var cliModels: ({})
 
-    readonly property var cliModel: {
+    // The models picked here, by provider, or "provider:role" for the two of
+    // Antigravity's Orchestrator.
+    readonly property var cliChoices: {
         try {
-            return JSON.parse(GlobalConfig.ai.cliAgentModelsJson)[provider] || "default";
+            return JSON.parse(GlobalConfig.ai.cliAgentModelsJson) || {};
         } catch (e) {
-            return "default";
+            return {};
         }
     }
 
-    function setCliModel(id) {
-        var chosen = {};
-        try {
-            chosen = JSON.parse(GlobalConfig.ai.cliAgentModelsJson) || {};
-        } catch (e) {}
-        chosen[provider] = id;
-        GlobalConfig.ai.cliAgentModelsJson = JSON.stringify(chosen);
+    readonly property string cliModel: cliChoices[provider] || "default"
+
+    readonly property bool usesOrchestrator: provider === "antigravity-cli" && /orchestrator/i.test(modelLabel(cliModel))
+
+    function setCliChoice(key, id) {
+        GlobalConfig.ai.cliAgentModelsJson = JSON.stringify(Object.assign({}, cliChoices, { [key]: id }));
+    }
+
+    function orchestratorModel(role) {
+        return cliChoices[provider + ":" + role] || CliAgents.savedRoleModel(cliModels[provider] || [], role);
+    }
+
+    // Both roles or none: the CLI resets the one that is missing.
+    function orchestratorPair() {
+        const planner = orchestratorModel("planner");
+        const executor = orchestratorModel("executor");
+        return usesOrchestrator && planner && executor ? { planner, executor } : undefined;
     }
 
     // Asked once per provider: starting these CLIs is slow, and two opencode
@@ -253,6 +265,9 @@ Item {
     function defaultClaudeCodePermissionMode() {
         return GlobalConfig.ai.claudeCodeSkipPermissions ? "bypassPermissions" : "default";
     }
+
+    // Auto is the one mode every CLI has; without it the others only read.
+    readonly property bool cliAuto: claudeCodePermissionMode === "auto"
 
     function permissionModeLabel(mode) {
         switch (mode) {
@@ -1012,7 +1027,10 @@ Item {
             "msgId": reply.msgId,
             "agent": provider,
             "workingDirectory": claudeCodeCwd(),
-            "command": CliAgents.replyCommand(provider, prompt, sid, cliModel)
+            "command": CliAgents.replyCommand(provider, prompt, sid, cliModel, {
+                "auto": cliAuto,
+                "orchestrator": orchestratorPair()
+            })
         });
     }
 
@@ -2210,7 +2228,7 @@ Item {
                          GlobalConfig.ai.defaultClaudeCodeModel = item.modelData;
                          GlobalConfig.ai.claudeCodeEffort = "default";
                      } else if (root.isCliAgent)
-                         root.setCliModel(item.modelData);
+                         root.setCliChoice(root.provider, item.modelData);
                      else if (root.isClaude)
                          GlobalConfig.ai.defaultClaudeModel = item.modelData;
                      else if (root.isOpenaiCompat)
@@ -2232,7 +2250,7 @@ Item {
                          if (root.isClaudeCode)
                              return root.claudeCodeModelsList;
                          if (root.isCliAgent)
-                             return Array.from(new Set((root.cliModels[root.provider] || CliAgents.parseModels("")).map(m => m.id).concat(root.cliModel)));
+                             return Array.from(new Set((root.cliModels[root.provider] || CliAgents.parseModels("")).map(m => m.id).filter(id => !id.startsWith("default:")).concat(root.cliModel)));
                          if (root.isClaude)
                              return root.claudeModelsList;
                          if (root.isOpenaiCompat)
@@ -2244,6 +2262,41 @@ Item {
                          required property string modelData
 
                          text: root.modelLabel(modelData)
+                     }
+                 }
+             }
+
+             Repeater {
+                 model: root.usesOrchestrator ? ["planner", "executor"] : []
+
+                 SplitButton {
+                     id: roleSelector
+
+                     required property string modelData
+
+                     type: SplitButton.Tonal
+                     verticalPadding: 4
+
+                     active: menuItems.find(m => m.modelData === root.orchestratorModel(modelData)) ?? null
+                     menu.onItemSelected: item => root.setCliChoice(root.provider + ":" + modelData, item.modelData)
+
+                     menuItems: roleVariants.instances
+
+                     fallbackIcon: modelData === "planner" ? "architecture" : "construction"
+                     fallbackText: modelData === "planner" ? qsTr("Planner") : qsTr("Executor")
+                     stateLayer.disabled: true
+
+                     Variants {
+                         id: roleVariants
+
+                         model: CliAgents.roleModels(root.cliModels[root.provider] || [], roleSelector.modelData).map(m => m.id)
+
+                         delegate: MenuItem {
+                             required property string modelData
+
+                             icon: roleSelector.fallbackIcon
+                             text: root.modelLabel(modelData)
+                         }
                      }
                  }
              }
@@ -2339,10 +2392,22 @@ Item {
                  }
              }
 
+             IconTextButton {
+                 visible: root.usesCli
+                 implicitHeight: providerSelector.height
+                 type: IconTextButton.Tonal
+                 isToggle: true
+                 checked: root.cliAuto
+                 icon: "bolt"
+                 text: qsTr("Auto")
+                 accessibleName: qsTr("Auto mode: edit files and run commands without asking")
+                 onClicked: root.setClaudeCodePermissionMode(root.cliAuto ? "default" : "auto")
+             }
+
              StyledRect {
                  id: cwdButton
 
-                 visible: root.isClaudeCode
+                 visible: root.usesCli
                  implicitWidth: Math.min(cwdRow.implicitWidth + Tokens.padding.medium * 2, 220)
                  implicitHeight: permissionSelector.height
                  radius: Tokens.rounding.full
@@ -2381,7 +2446,7 @@ Item {
                      id: cwdDialog
 
                      selectFolder: true
-                     title: qsTr("Claude Code working directory")
+                     title: qsTr("Working directory")
                      onAccepted: path => root.setClaudeCodeCwd(path)
                  }
              }

@@ -240,6 +240,43 @@ assert.deepStrictEqual(CliAgents.parseModels("Fetching available models...\ndefa
 '
 }
 
+test_auto_mode_lifts_the_read_only_rules() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "Auto should replace the read-only rules of every agent, and nothing else should" '
+const run = (p, opts) => CliAgents.replyCommand(p, "hi", "", "default", opts).join(" ");
+const off = { auto: false };
+assert.ok(run("opencode-cli", off).includes("OPENCODE_CONFIG_CONTENT=") && !run("opencode-cli", off).includes("--auto"));
+assert.ok(run("antigravity-cli", off).includes("write_file(*)") && !run("antigravity-cli", off).includes("--mode"));
+assert.ok(run("codex-cli", off).includes("--sandbox read-only"));
+
+const on = { auto: true };
+assert.ok(run("opencode-cli", on).includes("--auto") && !run("opencode-cli", on).includes("OPENCODE_CONFIG_CONTENT="));
+assert.ok(run("antigravity-cli", on).includes("--mode auto") && !run("antigravity-cli", on).includes("deny"));
+assert.ok(run("codex-cli", on).includes("--sandbox workspace-write"));
+'
+}
+
+test_the_orchestrator_pair_is_sent_with_the_rules() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "each role should offer its own models and keep the read-only rules" '
+const models = CliAgents.parseModels("default\tOrchestrator (Neon)\ndefault:planner\tNeon (Low)\ndefault:executor\tHelium (Low)\n" +
+    "g-neon-low\tNeon (Low)\ng-helium-low\tHelium (Low)\ng-pro-orchestrator-neon\tOrchestrator (Neon)\nclaude-opus\tOpus\nclaude-sonnet\tSonnet\n");
+const ids = role => CliAgents.roleModels(models, role).map(m => m.id);
+assert.deepStrictEqual(ids("planner"), ["g-neon-low", "claude-opus"]);
+assert.deepStrictEqual(ids("executor"), ["g-neon-low", "g-helium-low", "claude-sonnet"]);
+assert.strictEqual(CliAgents.savedRoleModel(models, "planner"), "g-neon-low");
+assert.strictEqual(CliAgents.savedRoleModel(models, "executor"), "g-helium-low");
+assert.strictEqual(CliAgents.savedRoleModel([], "planner"), "");
+
+const pair = { planner: "claude-opus", executor: "g-helium-low" };
+const cmd = CliAgents.replyCommand("antigravity-cli", "hi", "", "g-pro-orchestrator-neon", { orchestrator: pair });
+const settings = JSON.parse(cmd[cmd.indexOf("--settings") + 1]);
+assert.deepStrictEqual(settings.orchestrator, pair);
+assert.ok(settings.permissions.deny.includes("write_file(*)"));
+assert.ok(!("orchestrator" in CliAgents.antigravitySettings), "one reply must not change the next");
+'
+}
+
 test_the_command_line_follows_the_chat_settings() {
     have_node || { skip_test "node is not installed"; return 0; }
     check_ai_js "permission mode, model, effort, attachments and resume should map to CLI flags" '
