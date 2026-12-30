@@ -18,6 +18,9 @@ var opencodeConfig = {
         websearch: "allow"
     }
 };
+// What Auto adds. The MCP servers of the user's configuration stay denied:
+// opencode has no reviewer, and they can send mail or publish.
+var opencodeAuto = { edit: "allow", write: "allow", bash: "allow", shell: "allow", external_directory: "allow" };
 var antigravitySettings = {
     permissions: { deny: ["command(*)", "write_file(*)", "mcp(*)", "execute_url(*)"] }
 };
@@ -103,8 +106,7 @@ function savedRoleModel(models, role) {
 
 // The command for one reply. opts: { auto, orchestrator: { planner, executor } }.
 // Auto lets the agent edit files and run commands: Antigravity reviews the risky
-// ones, Codex is confined to the working directory, opencode allows everything
-// its own configuration does not deny.
+// ones, Codex is confined to the working directory, opencode asks nobody.
 function replyCommand(provider, prompt, sessionId, model, opts) {
     var auto = !!(opts && opts.auto);
     var cmd = launcher.slice();
@@ -135,11 +137,9 @@ function replyCommand(provider, prompt, sessionId, model, opts) {
         return cmd;
     }
     // A running opencode service would ignore the environment, hence --standalone.
-    if (!auto)
-        cmd.push("env", "OPENCODE_CONFIG_CONTENT=" + JSON.stringify(opencodeConfig));
-    cmd.push("opencode", "run", "--standalone", "--format", "json");
-    if (auto)
-        cmd.push("--auto");
+    var config = auto ? { permission: Object.assign({}, opencodeConfig.permission, opencodeAuto) } : opencodeConfig;
+    cmd.push("env", "OPENCODE_CONFIG_CONTENT=" + JSON.stringify(config),
+        "opencode", "run", "--standalone", "--format", "json");
     cmd = cmd.concat(modelArgs);
     if (sessionId)
         cmd.push("--session", sessionId);

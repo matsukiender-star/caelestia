@@ -259,12 +259,16 @@ test_auto_mode_lifts_the_read_only_rules() {
     check_ai_js "Auto should replace the read-only rules of every agent, and nothing else should" '
 const run = (p, opts) => CliAgents.replyCommand(p, "hi", "", "default", opts).join(" ");
 const off = { auto: false };
-assert.ok(run("opencode-cli", off).includes("OPENCODE_CONFIG_CONTENT=") && !run("opencode-cli", off).includes("--auto"));
+const rules = opts => JSON.parse(CliAgents.replyCommand("opencode-cli", "hi", "", "default", opts)
+    .find(a => a.startsWith("OPENCODE_CONFIG_CONTENT=")).replace(/^[^=]*=/, "")).permission;
+assert.ok(!("edit" in rules(off)) && !("shell" in rules(off)));
 assert.ok(run("antigravity-cli", off).includes("write_file(*)") && !run("antigravity-cli", off).includes("--mode"));
 assert.ok(run("codex-cli", off).includes("--sandbox read-only"));
 
 const on = { auto: true };
-assert.ok(run("opencode-cli", on).includes("--auto") && !run("opencode-cli", on).includes("OPENCODE_CONFIG_CONTENT="));
+assert.ok(rules(on).edit === "allow" && rules(on).shell === "allow");
+assert.strictEqual(rules(on)["*"], "deny", "MCP servers stay out of reach");
+assert.ok(!("edit" in rules(off)), "one reply must not change the next");
 assert.ok(run("antigravity-cli", on).includes("--mode auto") && !run("antigravity-cli", on).includes("deny"));
 assert.ok(run("codex-cli", on).includes("--sandbox workspace-write"));
 '
