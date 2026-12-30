@@ -31,6 +31,11 @@ var agents = {
         name: "Antigravity CLI",
         bin: "agy",
         models: "sed -n 's/^ *\"model\": *\"\\(.*\\)\".*/default\\t\\1/p' \"$HOME/.gemini/antigravity-cli/settings.json\"; agy models"
+    },
+    "codex-cli": {
+        name: "Codex CLI",
+        bin: "codex",
+        models: "sed -n 's/^model *= *\"\\(.*\\)\"/default\\t\\1/p' \"$HOME/.codex/config.toml\"; cat \"$HOME/.codex/models_cache.json\""
     }
 };
 
@@ -50,6 +55,11 @@ function modelsCommand(provider) {
 // [{ id, label }]. "default" is the model the CLI is configured with.
 function parseModels(text) {
     var models = [{ id: "default", label: "default" }];
+    var json = (text || "").search(/^\{/m);
+    if (json !== -1) {
+        models = models.concat(codexModels(text.substring(json)));
+        text = text.substring(0, json);
+    }
     var lines = (text || "").split("\n");
     for (var i = 0; i < lines.length; i++) {
         var parts = lines[i].trim().split("\t");
@@ -59,6 +69,21 @@ function parseModels(text) {
             models.push({ id: parts[0], label: parts[1] || parts[0] });
     }
     return models;
+}
+
+// Codex keeps the effort apart from the model; one "model:effort" id per pair
+// matches how the others list theirs.
+function codexModels(json) {
+    var out = [];
+    try {
+        JSON.parse(json).models.filter(m => m.visibility === "list").forEach(m => {
+            (m.supported_reasoning_levels || []).forEach(l => out.push({
+                id: m.slug + ":" + l.effort,
+                label: m.display_name + " (" + l.effort + ")"
+            }));
+        });
+    } catch (e) {}
+    return out;
 }
 
 // The command for one reply.
@@ -72,6 +97,17 @@ function replyCommand(provider, prompt, sessionId, model) {
         if (sessionId)
             cmd.push("--conversation", sessionId);
         cmd.push("--print=" + prompt);
+        return cmd;
+    }
+    if (provider === "codex-cli") {
+        cmd.push("codex", "exec", "--sandbox", "read-only", "--skip-git-repo-check", "--json");
+        if (modelArgs.length > 0) {
+            var pair = model.split(":");
+            cmd.push("--model", pair[0], "-c", "model_reasoning_effort=" + pair[1]);
+        }
+        if (sessionId)
+            cmd.push("resume", sessionId);
+        cmd.push("--", prompt);
         return cmd;
     }
     // A running opencode service would ignore the environment, hence --standalone.
@@ -98,6 +134,8 @@ function translate(provider, st, line) {
     }
     if (!evt || typeof evt !== "object")
         return [];
+    if (provider === "codex-cli")
+        return fromCodex(st, evt);
     return provider === "antigravity-cli" ? fromAntigravity(st, evt) : fromOpencode(st, evt);
 }
 
@@ -194,5 +232,27 @@ function fromAntigravity(st, evt) {
         if (step.state === "DONE" || step.state === "ERROR")
             out.push(toolResult(id, info.error ? info.error.message : String(info.output || ""), step.state === "ERROR"));
     }
+    return out;
+}
+
+function fromCodex(st, evt) {
+    if (evt.type === "thread.started")
+        return [{ type: "system", subtype: "init", session_id: evt.thread_id }];
+    if (evt.type === "turn.completed") {
+        // input_tokens already counts the cached ones.
+        var u = evt.usage || {};
+        return [{ type: "result", num_turns: 1, usage: { input_tokens: u.input_tokens, output_tokens: u.output_tokens } }];
+    }
+    if (evt.type === "turn.failed")
+        return [errorResult((evt.error || {}).message)];
+
+    var item = evt.item || {};
+    if (evt.type === "item.completed" && item.type === "agent_message")
+        return [messageStart(), textDelta(item.text || "")];
+    if (item.type !== "command_execution")
+        return [];
+    var out = [toolUse(item.id, "shell", { command: item.command })];
+    if (evt.type === "item.completed")
+        out.push(toolResult(item.id, item.aggregated_output || "", item.status === "failed"));
     return out;
 }

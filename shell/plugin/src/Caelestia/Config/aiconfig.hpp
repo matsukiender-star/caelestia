@@ -80,6 +80,7 @@ class AiConfig : public settings::ObjectNode {
 
     CONFIG_PROPERTY(bool, enableOpencodeCli, false)
     CONFIG_PROPERTY(bool, enableAntigravityCli, false)
+    CONFIG_PROPERTY(bool, enableCodexCli, false)
     CONFIG_PROPERTY(QString, cliAgentModelsJson, u"{}"_s)
 };
 

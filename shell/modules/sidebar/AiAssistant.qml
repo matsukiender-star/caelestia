@@ -690,6 +690,8 @@ Item {
             l.push("opencode-cli");
         if (GlobalConfig.ai.enableAntigravityCli)
             l.push("antigravity-cli");
+        if (GlobalConfig.ai.enableCodexCli)
+            l.push("codex-cli");
         if (l.length === 0)
             l.push("ollama");
         return l;

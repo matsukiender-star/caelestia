@@ -197,6 +197,13 @@ QtObject {
             subPage: "ai"
         },
         {
+            label: qsTr("Codex CLI"),
+            description: qsTr("Uses the codex CLI, its login and its model; read-only"),
+            section: qsTr("AI Assistant"),
+            pageIdx: 4,
+            subPage: "ai"
+        },
+        {
             label: qsTr("Log in to selected account"),
             section: qsTr("AI Assistant"),
             pageIdx: 4,
