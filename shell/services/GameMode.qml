@@ -122,6 +122,7 @@ Singleton {
     }
 
     onEnabledChanged: {
+        Notifs.setDndHold("gamemode", enabled);
         if (!enabled) {
             root.autoEnabled = false;
             if (root._wantAuto)
