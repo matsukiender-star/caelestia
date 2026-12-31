@@ -31,32 +31,16 @@ _notify() {
     notify-send -u "$urgency" -a "Caelestia Recorder" "$summary" "$body" 2>/dev/null || true
 }
 
-_is_recording() {
-    local recorder_name
-    recorder_name=$(basename -- "$RECORDER")
-
-    if [[ -f "$PID_FILE" ]]; then
-        local pid
-        pid=$(cat "$PID_FILE" 2>/dev/null || true)
-        if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
-            # Check /proc/$pid/cmdline to avoid the 15-character truncation limit
-            if grep -q -- "$recorder_name" "/proc/$pid/cmdline" 2>/dev/null; then
-                return 0
-            fi
-        fi
-    fi
-
-    # Fallback when the pid file is stale: a live recorder with a real output file
-    local current_path=""
-    [[ -f "$CURRENT_FILE" ]] && current_path=$(cat "$CURRENT_FILE" 2>/dev/null || true)
-    if [[ -n "$current_path" ]] && [[ -f "$current_path" ]]; then
-        if pgrep -u "$(id -u)" -f "$recorder_name" >/dev/null 2>&1; then
-            return 0
-        fi
-    fi
-
-    return 1
+# The recordings this helper started: only those carry its IPC socket. Another
+# gpu-screen-recorder, an instant replay for one, is never ours to count or to stop.
+_own_pids() {
+    pgrep -u "$(id -u)" -f -- "$(basename -- "$RECORDER") .*-ipc ${IPC_SOCK}( |\$)" 2>/dev/null
 }
+
+_is_recording() {
+    _own_pids >/dev/null
+}
+
 _get_focused_refresh_rate() {
     local rr=60  # fallback
     local active_output=""
@@ -104,35 +88,16 @@ _ensure_portals() {
 }
 
 _stop_recording() {
-    if [[ -f "$PID_FILE" ]]; then
-        local pid
-        pid=$(cat "$PID_FILE" 2>/dev/null || true)
-        if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
-            # SIGINT so gpu-screen-recorder finalizes the mp4 trailer
-            kill -INT "$pid" 2>/dev/null || true
-
-            # Wait up to 5s for clean shutdown
-            local waited=0
-            while kill -0 "$pid" 2>/dev/null && [[ $waited -lt 50 ]]; do
-                sleep 0.1
-                waited=$((waited + 1))
-            done
-
-            # Only force kill if it actually hung
-            if kill -0 "$pid" 2>/dev/null; then
-                kill -KILL "$pid" 2>/dev/null || true
-            fi
-        fi
-        rm -f "$PID_FILE"
-    fi
-
-    # Kill stray instances: use -f (full cmdline) to bypass kernel 15-char name truncation
-    local recorder_name
-    recorder_name=$(basename -- "$RECORDER")
-    while read -r pid; do
-        [[ -z "$pid" ]] && continue
-        kill -INT "$pid" 2>/dev/null || true
-    done < <(pgrep -u "$(id -u)" -f "$recorder_name" 2>/dev/null || true)
+    # SIGINT so gpu-screen-recorder finalizes the mp4 trailer, and time to write it: a
+    # long recording on a slow disk needs more than a few seconds.
+    _own_pids | xargs -r kill -INT 2>/dev/null || true
+    local waited=0
+    while _is_recording && [[ $waited -lt 300 ]]; do
+        sleep 0.1
+        waited=$((waited + 1))
+    done
+    _own_pids | xargs -r kill -KILL 2>/dev/null || true
+    rm -f "$PID_FILE"
 
     rm -f "$LOCK_FILE" "$CURRENT_FILE" "$MODE_FILE"
     rm -f "$IPC_SOCK"
@@ -245,8 +210,7 @@ case "$ACTION" in
 
         # A gpu-screen-recorder this helper did not start (an instant replay buffer, or one
         # launched from another tool) already holds the capture session.
-        recorder_name=$(basename -- "$RECORDER")
-        if pgrep -u "$(id -u)" -f "$recorder_name" >/dev/null 2>&1; then
+        if pidof -x -- "$(basename -- "$RECORDER")" >/dev/null 2>&1; then
             _notify critical "Recording unavailable" "gpu-screen-recorder is already running"
             exit 1
         fi

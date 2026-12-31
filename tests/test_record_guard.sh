@@ -15,7 +15,8 @@ test_record_refuses_to_start_while_another_recorder_runs() {
     bin="$tmp/bin"
     mkdir -p "$tmp/runtime"
     stub_bin "$bin" install 'mkdir -p "${@: -1}"'
-    stub_bin "$bin" pgrep 'printf "4242\n"; exit 0'
+    stub_bin "$bin" pgrep 'exit 1'
+    stub_bin "$bin" pidof 'printf "4242\n"; exit 0'
     stub_bin "$bin" systemctl 'exit 0'
     stub_bin "$bin" notify-send "printf '%s\n' \"\$*\" >> '$tmp/notified'"
     recording_stub "$bin" gpu-screen-recorder "$tmp/launched"
@@ -32,6 +33,49 @@ test_record_refuses_to_start_while_another_recorder_runs() {
     assert_file_missing "$tmp/launched" "no second gpu-screen-recorder is launched"
     assert_file_missing "$tmp/state/recorder.lock" "a refused start leaves no lock behind"
     assert_file_missing "$tmp/state/current_recording_path" "a refused start does not claim a recording file"
+}
+
+# A stand-in for gpu-screen-recorder: it creates the -o file and ends on SIGINT.
+make_fake_recorder() {
+    mkdir -p "$1"
+    # Python, because bash cannot trap the SIGINT a background job starts out ignoring.
+    cat > "$1/gpu-screen-recorder" <<'EOF'
+#!/usr/bin/env python3
+import signal, sys, time
+signal.signal(signal.SIGINT, lambda *_: sys.exit(0))
+if "-o" in sys.argv:
+    open(sys.argv[sys.argv.index("-o") + 1], "w").close()
+time.sleep(30)
+EOF
+    chmod +x "$1/gpu-screen-recorder"
+}
+
+test_stopping_leaves_other_recorders_alone() {
+    local tmp bin foreign
+    tmp="$(new_tmpdir)"
+    bin="$tmp/bin"
+    mkdir -p "$tmp/runtime"
+    make_fake_recorder "$bin"
+    stub_bin "$bin" systemctl 'exit 0'
+    stub_bin "$bin" pidof 'exit 1'
+    stub_bin "$bin" qdbus6 'exit 1'
+    stub_bin "$bin" notify-send "printf '%s\n' \"\$*\" >> '$tmp/notified'"
+    record() {
+        PATH="$bin:$PATH" STATE_DIR="$tmp/state" XDG_RUNTIME_DIR="$tmp/runtime" \
+            CAELESTIA_RECORDINGS_DIR="$tmp/recs" bash "$RECORD" "$@" >/dev/null 2>&1
+    }
+
+    "$bin/gpu-screen-recorder" -r 30 >/dev/null 2>&1 &
+    foreign=$!
+
+    record stop
+    assert_file_missing "$tmp/notified" "a foreign recorder is not a recording to stop"
+    record start
+    record stop
+    assert_eq "2" "$(grep -c "Recording started\|Recording saved" "$tmp/notified")" "the recording starts and is saved"
+    assert_eq "" "$(pgrep -f "gpu-screen-recorder .*$tmp/runtime" || true)" "its recorder is gone"
+    kill -0 "$foreign" 2>/dev/null || fail "the other recorder should still be running"
+    kill "$foreign" 2>/dev/null || true
 }
 
 test_the_shell_tells_its_own_recording_from_a_foreign_recorder() {
