@@ -22,6 +22,8 @@ Item {
 
     property bool thinking: false
 
+    readonly property real maxBubbleWidth: width * 0.85
+
     readonly property var tools: {
         if (!toolsJson)
             return [];
@@ -103,12 +105,10 @@ Item {
     StyledRect {
         id: bubbleRect
 
-        readonly property real maxBubbleWidth: root.width * 0.85
-
         anchors.right: root.isUser ? parent.right : undefined
         anchors.left: root.isUser ? undefined : parent.left
 
-        width: Math.min(maxBubbleWidth, bubbleLayout.implicitWidth + Tokens.padding.medium * 2 + 8)
+        width: Math.min(root.maxBubbleWidth, bubbleLayout.implicitWidth + Tokens.padding.medium * 2 + 8)
         height: bubbleLayout.implicitHeight + Tokens.padding.medium * 2
         radius: Tokens.rounding.large
         color: root.isUser ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainer
@@ -177,7 +177,7 @@ Item {
                     property string fullThought: bubbleLayout.delegateThought
                     property bool cursorVisible: true
 
-                    width: Math.min(implicitWidth, bubbleRect.maxBubbleWidth - Tokens.padding.medium * 2)
+                    width: Math.min(implicitWidth, root.maxBubbleWidth - Tokens.padding.medium * 2)
                     textFormat: Text.MarkdownText
                     text: root.isFinished ? fullThought : fullThought + (cursorVisible ? "▌" : "")
                     color: Colours.palette.m3onSurfaceVariant
@@ -226,7 +226,7 @@ Item {
                         visible: text !== ""
                         text: segmentItem.segment.text
                         showCursor: !root.isFinished && segmentItem.isLast
-                        maxWidth: bubbleRect.maxBubbleWidth - Tokens.padding.medium * 2
+                        maxWidth: root.maxBubbleWidth - Tokens.padding.medium * 2
                         color: root.isUser ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
                     }
 
@@ -236,7 +236,7 @@ Item {
                         ToolCard {
                             required property int index
 
-                            width: bubbleRect.maxBubbleWidth - Tokens.padding.medium * 2
+                            width: root.maxBubbleWidth - Tokens.padding.medium * 2
                             tool: segmentItem.segment.tools[index] || ({})
                             expanded: root.expandedToolIds.indexOf(tool.id) !== -1
                             onToggled: root.toggleTool(tool.id)
@@ -260,7 +260,7 @@ Item {
                     }
 
                     StyledText {
-                        width: Math.min(implicitWidth, bubbleRect.maxBubbleWidth - Tokens.padding.medium * 2 - 24)
+                        width: Math.min(implicitWidth, root.maxBubbleWidth - Tokens.padding.medium * 2 - 24)
                         text: parent.modelData.replace(/^.*\//, "")
                         color: root.isUser ? Colours.palette.m3onPrimary : Colours.palette.m3onSurfaceVariant
                         font: Tokens.font.label.small
@@ -271,7 +271,7 @@ Item {
 
             StyledText {
                 visible: !root.isUser && root.isFinished && root.usageText !== ""
-                width: Math.min(implicitWidth, bubbleRect.maxBubbleWidth - Tokens.padding.medium * 2)
+                width: Math.min(implicitWidth, root.maxBubbleWidth - Tokens.padding.medium * 2)
                 text: root.usageText
                 color: Colours.palette.m3outline
                 font: Tokens.font.label.small
