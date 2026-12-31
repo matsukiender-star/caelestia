@@ -2,6 +2,8 @@
 
 #include <qqmlintegration.h>
 
+#include <QHash>
+#include <QHostAddress>
 #include <QObject>
 #include <QPointer>
 #include <QTcpServer>
@@ -94,6 +96,7 @@ private:
 
     /// Live connections, so the listener can refuse more than maxConnections peers.
     int m_connectionCount = 0;
+    QHash<QHostAddress, int> m_connectionsByHost;
 };
 
 } // namespace caelestia::services

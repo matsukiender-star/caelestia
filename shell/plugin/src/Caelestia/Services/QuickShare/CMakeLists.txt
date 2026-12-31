@@ -46,3 +46,10 @@ target_include_directories(caelestia-quickshare PRIVATE ${CMAKE_CURRENT_BINARY_D
 # read from shell/scripts/quickshare-port at the plugin root, so the service, the setup
 # helper the shell runs and the install step all take it from one place.
 target_compile_definitions(caelestia-quickshare PRIVATE CAELESTIA_QUICKSHARE_PORT=${QUICKSHARE_PORT})
+
+if(CAELESTIA_BUILD_PORT_TESTS)
+    qt_add_executable(caelestia-quickshare-test ../../../../tests/quickshare-test.cpp)
+    target_include_directories(caelestia-quickshare-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}")
+    target_link_libraries(caelestia-quickshare-test PRIVATE caelestia-quickshare Qt6::DBus Qt6::Network Qt6::Qml Qt6::Test protobuf::libprotobuf OpenSSL::Crypto caelestia-cxx-flags)
+    add_test(NAME quickshare COMMAND caelestia-quickshare-test)
+endif()

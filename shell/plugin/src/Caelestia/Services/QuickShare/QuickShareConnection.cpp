@@ -347,6 +347,7 @@ void QuickShareConnection::sendFile(const QString& filePath) {
     m_outgoingFilePayloadId = filePayloadId;
     m_outgoingFilePath = filePath;
     m_outgoingFileSize = fileInfo.size();
+    restartIdleTimer();
 
     sendEncryptedSharingFrame(frame);
 }
@@ -467,8 +468,16 @@ void QuickShareConnection::rejectTransfer() {
 }
 
 void QuickShareConnection::onReadyRead() {
-    m_buffer.append(m_socket->readAll());
-    restartIdleTimer();
+    const QByteArray received = m_socket->readAll();
+    // Nothing a peer says after the end is part of a transfer.
+    if (m_finished)
+        return;
+
+    m_buffer.append(received);
+    // Only a transfer both people agreed to earns time with every byte. Until then the
+    // deadline is per step, or a peer dripping bytes would hold its slot for good.
+    if (m_incomingAccepted || m_sendConfirmed)
+        restartIdleTimer();
 
     // Parse in one pass over the newly arrived bytes, then drop the consumed
     // prefix once: removing per frame is quadratic in the number of frames.
@@ -770,6 +779,7 @@ void QuickShareConnection::handleSharingFrame(const sharing::nearby::Frame& fram
         m_incomingFileName = safeIncomingFileName(QString::fromStdString(metadata.name()));
         m_incomingFileSize = size;
         m_incomingAnnounced = true;
+        restartIdleTimer();
         emit transferRequested(m_incomingFileName, m_incomingFileSize);
         break;
     }

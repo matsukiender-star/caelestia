@@ -37,6 +37,9 @@ constexpr int connectionLingerMs = 2000;
 /// buffers, so an unauthenticated listener with no cap is a way to exhaust them.
 constexpr int maxConnections = 8;
 
+/// How many of those one host may have: a transfer, and the next one while the last lingers.
+constexpr int maxConnectionsPerHost = 2;
+
 constexpr quint16 quicksharePort = CAELESTIA_QUICKSHARE_PORT;
 
 void retire(QuickShareConnection* connection) {
@@ -288,10 +291,21 @@ void QuickShareService::onNewConnection() {
         return;
     }
 
+    const QHostAddress host = socket->peerAddress();
+    if (m_connectionsByHost.value(host) >= maxConnectionsPerHost) {
+        qWarning() << u"QuickShareService: refusing another connection from"_s << host;
+        socket->abort();
+        socket->deleteLater();
+        return;
+    }
+
     auto* connection = new QuickShareConnection(socket, this);
     ++m_connectionCount;
-    connect(connection, &QObject::destroyed, this, [this] {
+    ++m_connectionsByHost[host];
+    connect(connection, &QObject::destroyed, this, [this, host] {
         --m_connectionCount;
+        if (--m_connectionsByHost[host] <= 0)
+            m_connectionsByHost.remove(host);
     });
 
     connect(connection, &QuickShareConnection::transferRequested, this,

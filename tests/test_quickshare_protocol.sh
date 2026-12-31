@@ -59,8 +59,8 @@ test_a_peer_that_stops_talking_gives_its_slot_back() {
         "and so is a transfer that has stopped moving"
     assert_file_contains "$CONNECTION" 'm_idleTimer->start(idleTimeoutMs())' \
         "the deadline is restarted by progress"
-    assert_file_contains "$CONNECTION" 'm_buffer.append(m_socket->readAll());' \
-        "which starts with the bytes that arrived"
+    assert_file_contains "$CONNECTION" 'if (m_incomingAccepted || m_sendConfirmed)' \
+        "and bytes only count as progress once both people agreed; caelestia-quickshare-test drives it"
 }
 
 test_a_file_only_leaves_after_both_ends_agree() {
