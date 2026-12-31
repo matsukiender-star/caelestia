@@ -274,16 +274,6 @@ Item {
     }
 
     Timer {
-        id: mediaCheckTimer
-
-        interval: 500
-        running: GlobalConfig.background.videoWallpaperMuteOnMedia && audioLoader.active
-        repeat: true
-
-        onTriggered: checkMuteState()
-    }
-
-    Timer {
         id: checkTimer
 
         interval: 100
