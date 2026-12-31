@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VPN="$REPO_ROOT/shell/services/VPN.qml"
+PROVIDERS="$REPO_ROOT/shell/services/vpn/VpnProviders.qml"
 
 have_node() {
     command -v node >/dev/null 2>&1
@@ -22,7 +23,7 @@ run_vpn_harness() {
     cat > "$harness" <<'EOF'
 import { readFileSync } from "node:fs";
 
-const src = readFileSync(process.argv[2], "utf8");
+const src = readFileSync(process.argv[2], "utf8") + readFileSync(process.argv[3], "utf8");
 
 function qmlFn(name) {
     const marker = "    function " + name + "(";
@@ -219,6 +220,8 @@ function buildVpn(env) {
     Object.defineProperty(ctx, "statusCheckQueued", { get: () => _statusCheckQueued, set: v => { _statusCheckQueued = v; } });
     const compile = f => new Function("ctx", `with (ctx) { return function(${f.args}) { ${f.body} }; }`)(ctx);
 
+    ctx.offline = root.offline = compile(qmlFn("offline"));
+    ctx.clients = root;
     root.parseTailscaleStatus = compile(qmlFn("parseTailscaleStatus"));
     root.parseInterfaceStatus = compile(qmlFn("parseInterfaceStatus"));
     root.extractAuthUrl = compile(qmlFn("extractAuthUrl"));
@@ -312,7 +315,7 @@ function buildVpn(env) {
     return api;
 }
 
-const scenario = process.argv[3];
+const scenario = process.argv[4];
 const clock = makeClock();
 let ts = scenario === "first-status-switch-offline" ? "Stopped" : "Running";
 let wg = "down";
@@ -417,7 +420,7 @@ if (scenario === "disable") {
 }
 process.exit(0);
 EOF
-    if timeout 15 node "$harness" "$VPN" "$scenario"; then
+    if timeout 15 node "$harness" "$VPN" "$PROVIDERS" "$scenario"; then
         rm -f "$harness"
         return 0
     fi

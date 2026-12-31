@@ -1,5 +1,6 @@
 pragma Singleton
 
+import "./vpn"
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -11,13 +12,7 @@ Singleton {
     id: root
 
     property bool connected: false
-    property var status: ({
-            connected: false,
-            state: "disconnected",
-            reason: "",
-            authUrl: "",
-            server: ""
-        })
+    property var status: clients.offline()
 
     property bool connectPending: false
     property bool disconnectPending: false
@@ -45,33 +40,7 @@ Singleton {
 
     readonly property var selected: root.providers.find(p => p.id === root.selectedProvider) ?? null
 
-    readonly property var active: {
-        const custom = root.selected;
-        const name = custom ? (custom.name || "custom") : "wireguard";
-        const adapter = adapters.find(a => a.name === name) ?? null;
-        const iface = (custom ? custom.interface : "") || (adapter ? adapter.iface : "") || (adapter ? "" : name);
-        const resolve = c => typeof c === "function" ? c(iface) : c;
-        return {
-            name: name,
-            displayName: (custom ? custom.displayName : "") || resolve(adapter ? adapter.display : null) || name,
-            interface: iface,
-            connectCmd: (custom && custom.connectCmd.length > 0 ? custom.connectCmd : resolve(adapter ? adapter.connectCmd : null)) || [name, "up"],
-            disconnectCmd: (custom && custom.disconnectCmd.length > 0 ? custom.disconnectCmd : resolve(adapter ? adapter.disconnectCmd : null)) || [name, "down"],
-            statusCmd: (adapter ? adapter.statusCmd : null) || ["ip", "link", "show"],
-            parse: (adapter ? adapter.parse : null) || (out => root.parseInterfaceStatus(out, iface)),
-            service: adapter ? adapter.service : `${name}d`,
-            connectHint: adapter ? adapter.connectHint : null,
-            registerCmd: adapter ? adapter.registerCmd : null,
-            serverCmd: adapter ? adapter.serverCmd : null,
-            parseServer: adapter ? adapter.parseServer : null
-        };
-    }
-
-    readonly property string providerName: active.name
-    readonly property string interfaceName: active.interface
-    readonly property var currentConfig: active
-
-    readonly property var adapters: [wireguardAdapter, warpAdapter, netbirdAdapter, tailscaleAdapter]
+    readonly property var active: clients.resolve(root.selected)
 
     readonly property var providers: GlobalConfig.utilities.vpn.provider.values
 
@@ -221,10 +190,6 @@ Singleton {
         statusProc.running = true;
     }
 
-    function formatBytes(bytes: var): string {
-        return Units.formatBytes(bytes);
-    }
-
     function refreshStats(): void {
         if (!connected)
             return;
@@ -239,162 +204,6 @@ Singleton {
         }
         if (active.serverCmd && serverLocation.length === 0)
             serverProc.exec(active.serverCmd);
-    }
-
-    function parseTailscaleStatus(output: string): var {
-        const status = {
-            connected: false,
-            state: "disconnected",
-            reason: "",
-            authUrl: "",
-            server: ""
-        };
-
-        if (!output || output.trim().length === 0) {
-            return status;
-        }
-
-        if (output.includes("Logged out") || output.includes("Stopped") || output.includes("not running") || output.includes("Tailscale is not running")) {
-            status.state = "disconnected";
-            return status;
-        }
-
-        try {
-            const data = JSON.parse(output);
-            const backendState = data.BackendState || "";
-
-            if (backendState === "Running") {
-                status.connected = true;
-                status.state = "connected";
-
-                try {
-                    const peers = data.Peer || {};
-                    for (const key in peers) {
-                        const p = peers[key];
-                        if (p && p.ExitNode) {
-                            status.server = (p.DNSName || p.HostName || "").replace(/\.$/, "");
-                            break;
-                        }
-                    }
-                } catch (e2) {}
-            } else if (backendState === "Starting") {
-                status.state = "connecting";
-            } else if (backendState === "NeedsLogin" || backendState === "NeedsMachineAuth") {
-                status.state = "needs-auth";
-                status.reason = backendState === "NeedsLogin" ? qsTr("Login required") : qsTr("Machine authorization required");
-                status.authUrl = data.AuthURL || "";
-            }
-        } catch (e) {
-            if (output.includes("error") || output.includes("Error") || output.includes("failed")) {
-                status.state = "disconnected";
-                status.reason = qsTr("Tailscale may not be running");
-            } else {
-                status.state = "disconnected";
-            }
-        }
-        return status;
-    }
-
-    function parseNetBirdStatus(output: string): var {
-        const status = {
-            connected: false,
-            state: "disconnected",
-            reason: "",
-            authUrl: "",
-            server: ""
-        };
-        try {
-            const data = JSON.parse(output);
-            const mgmtConnected = data.management?.connected;
-            const signalConnected = data.signal?.connected;
-
-            if (mgmtConnected && signalConnected) {
-                status.connected = true;
-                status.state = "connected";
-                const url = data.management?.url || data.management?.URL || "";
-                if (url)
-                    status.server = url.replace(/^https?:\/\//, "").replace(/:\d+$/, "");
-            } else if (data.management?.error) {
-                const error = data.management.error;
-                if (error.includes("auth") || error.includes("login")) {
-                    status.state = "needs-auth";
-                    status.reason = qsTr("Authentication required");
-                } else {
-                    status.reason = error;
-                }
-            }
-        } catch (e) {
-            status.state = "error";
-            status.reason = "Failed to parse status";
-        }
-        return status;
-    }
-
-    function parseWarpStatus(output: string): var {
-        const status = {
-            connected: false,
-            state: "disconnected",
-            reason: "",
-            authUrl: "",
-            server: ""
-        };
-
-        if (output.includes("Registration Missing") || output.includes("registration") || output.includes("register") || output.includes("Unable to connect")) {
-            status.state = "needs-auth";
-            status.reason = "WARP registration required";
-        } else if (output.includes("Disconnected")) {
-            status.state = "disconnected";
-        } else if (output.includes("Connecting")) {
-            status.state = "connecting";
-        } else if (output.includes("Connected")) {
-            status.connected = true;
-            status.state = "connected";
-        } else {
-            status.state = "error";
-            status.reason = "Unknown WARP status";
-        }
-        return status;
-    }
-
-    function parseInterfaceStatus(output: string, iface: string): var {
-        const status = {
-            connected: false,
-            state: "disconnected",
-            reason: "",
-            authUrl: "",
-            server: ""
-        };
-
-        if (iface && output.includes(iface + ":")) {
-            status.connected = true;
-            status.state = "connected";
-        }
-        return status;
-    }
-
-    function parseWarpServer(output: string): string {
-        const lines = output.split("\n");
-        for (const line of lines) {
-            const m = line.match(/Endpoint[^\d]*([\d.]+)/i);
-            if (m)
-                return m[1];
-        }
-        return "";
-    }
-
-    function extractAuthUrl(text: string): string {
-        const urlMatch = text.match(/(https?:\/\/[^\s]+)/);
-        return urlMatch ? urlMatch[1] : "";
-    }
-
-    function createAuthStatus(authUrl: string): var {
-        return {
-            connected: false,
-            state: "needs-auth",
-            reason: qsTr("Authentication required"),
-            authUrl: authUrl,
-            server: ""
-        };
     }
 
     function updateStatus(newStatus: var): void {
@@ -495,13 +304,7 @@ Singleton {
 
     onSelectedProviderChanged: {
         statusGen++;
-        status = {
-            connected: false,
-            state: "disconnected",
-            reason: "",
-            authUrl: "",
-            server: ""
-        };
+        status = clients.offline();
         root.connected = false;
         root.connectPending = false;
         root.disconnectPending = false;
@@ -521,60 +324,9 @@ Singleton {
         }
     }
 
-
-    Adapter {
-        id: wireguardAdapter
-
-        name: "wireguard"
-        display: iface => iface
-        connectCmd: iface => ["pkexec", "wg-quick", "up", iface]
-        disconnectCmd: iface => ["pkexec", "wg-quick", "down", iface]
-        connectHint: error => error.includes("Unknown device type") || error.includes("Protocol not supported") ? "WireGuard module not loaded. Run: sudo modprobe wireguard" : ""
+    VpnProviders {
+        id: clients
     }
-
-    Adapter {
-        id: warpAdapter
-
-        name: "warp"
-        display: "Warp"
-        iface: "CloudflareWARP"
-        service: "warp-svc"
-        connectCmd: ["warp-cli", "connect"]
-        disconnectCmd: ["warp-cli", "disconnect"]
-        statusCmd: ["warp-cli", "status"]
-        parse: out => root.parseWarpStatus(out)
-        registerCmd: ["warp-cli", "registration", "new"]
-        serverCmd: ["warp-cli", "tunnel", "stats"]
-        parseServer: out => root.parseWarpServer(out)
-    }
-
-    Adapter {
-        id: netbirdAdapter
-
-        name: "netbird"
-        display: "NetBird"
-        iface: "wt0"
-        service: "netbird"
-        connectCmd: ["netbird", "up", "--no-browser"]
-        disconnectCmd: ["netbird", "down"]
-        statusCmd: ["netbird", "status", "--json"]
-        parse: out => root.parseNetBirdStatus(out)
-    }
-
-    Adapter {
-        id: tailscaleAdapter
-
-        name: "tailscale"
-        display: "Tailscale"
-        iface: "tailscale0"
-        service: "tailscaled"
-        connectCmd: ["tailscale", "up"]
-        disconnectCmd: ["tailscale", "down"]
-        statusCmd: ["tailscale", "status", "--json"]
-        parse: out => root.parseTailscaleStatus(out)
-        connectHint: error => error.includes("Access denied") || error.includes("checkprefs access denied") ? "Permission denied. Run in terminal: sudo tailscale set --operator=$USER" : ""
-    }
-
 
     Process {
         id: nmMonitor
@@ -624,13 +376,7 @@ Singleton {
 
                 const daemonDown = text.includes("doesn't appear to be running") || text.includes("failed to connect") || text.includes("daemon is not running") || (text.includes("not running") && root.active.service);
                 if (daemonDown && root.active.service) {
-                    root.updateStatus({
-                        connected: false,
-                        state: "disconnected",
-                        reason: `Service not running (run: sudo systemctl start ${root.active.service})`,
-                        authUrl: "",
-                        server: ""
-                    });
+                    root.updateStatus(clients.offline("disconnected", `Service not running (run: sudo systemctl start ${root.active.service})`));
                 }
             }
         }
@@ -669,9 +415,9 @@ Singleton {
         }
         stdout: SplitParser {
             onRead: data => {
-                const authUrl = root.extractAuthUrl(data);
+                const authUrl = clients.extractAuthUrl(data);
                 if (authUrl) {
-                    root.updateStatus(root.createAuthStatus(authUrl));
+                    root.updateStatus(clients.createAuthStatus(authUrl));
                 }
             }
         }
@@ -681,20 +427,14 @@ Singleton {
 
                 const hint = root.active.connectHint ? root.active.connectHint(error) : "";
                 if (hint) {
-                    root.updateStatus({
-                        connected: false,
-                        state: "disconnected",
-                        reason: hint,
-                        authUrl: "",
-                        server: ""
-                    });
+                    root.updateStatus(clients.offline("disconnected", hint));
                     return;
                 }
 
-                const authUrl = root.extractAuthUrl(error);
+                const authUrl = clients.extractAuthUrl(error);
 
                 if (authUrl) {
-                    root.updateStatus(root.createAuthStatus(authUrl));
+                    root.updateStatus(clients.createAuthStatus(authUrl));
                 } else if (error.includes("already exists")) {
                     root.connectPending = false;
                     root.connected = true;
@@ -749,8 +489,8 @@ Singleton {
             onStreamFinished: {
                 const nums = text.trim().split("\n").map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n));
                 if (nums.length >= 2) {
-                    root.bytesIn = root.formatBytes(nums[0]);
-                    root.bytesOut = root.formatBytes(nums[1]);
+                    root.bytesIn = Units.formatBytes(nums[0]);
+                    root.bytesOut = Units.formatBytes(nums[1]);
                 }
             }
         }
@@ -797,20 +537,5 @@ Singleton {
 
         name: "caelestia.qml.services.vpn"
         defaultLogLevel: LoggingCategory.Info
-    }
-
-    component Adapter: QtObject {
-        required property string name
-        property var display
-        property string iface
-        property string service
-        property var connectCmd
-        property var disconnectCmd
-        property var statusCmd
-        property var parse
-        property var connectHint
-        property var registerCmd
-        property var serverCmd
-        property var parseServer
     }
 }
