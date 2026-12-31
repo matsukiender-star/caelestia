@@ -275,7 +275,7 @@ test_press_and_lift_scales_are_named() {
     assert_file_contains "$SHELL_DIR/modules/nexus/pages/desktop/ContextMenuPage.qml" \
         'scale: NexusStyle.dragScale' \
         "the reorder drag should use the named lift"
-    assert_file_contains "$SHELL_DIR/modules/nexus/pages/panels/taskbar/BarComponents.qml" \
+    assert_file_contains "$SHELL_DIR/modules/nexus/pages/panels/taskbar/BarRowItem.qml" \
         'scale: NexusStyle.dragScale' \
         "so should the bar widget drag"
 }

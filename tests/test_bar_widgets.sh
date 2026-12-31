@@ -162,7 +162,7 @@ test_resetting_the_layout_asks_the_schema_for_its_defaults() {
         "the reset button has to go back to the schema's own defaults"
     assert_file_not_contains "$EDITOR" '{ id: "dock", enabled: true, zone: "middle" }' \
         "and must not grow another copy of the default layout - that copy is how resetting lost media"
-    assert_file_contains "$EDITOR" 'BarPlacements.declaredZone(id)' \
+    assert_file_contains "$EDITOR" 'push(id, false, BarPlacements.declaredZone)' \
         "a widget dragged out of the bar keeps the zone it had, or it comes back on the left"
 }
 
