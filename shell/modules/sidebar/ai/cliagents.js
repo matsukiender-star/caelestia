@@ -154,8 +154,12 @@ function replyCommand(provider, prompt, sessionId, model, opts) {
             var pair = model.split(":");
             cmd.push("--model", pair[0], "-c", "model_reasoning_effort=" + pair[1]);
         }
-        if (sessionId)
+        if (sessionId) {
             cmd.push("resume", sessionId);
+            // Resumed from an earlier run of the shell.
+            if (!codexTotals[sessionId])
+                codexTotals[sessionId] = null;
+        }
         cmd.push("--", prompt);
         return cmd;
     }
@@ -308,14 +312,29 @@ function fromAntigravity(st, evt) {
     return out;
 }
 
+// Codex reports the totals of the whole conversation, so each reply takes away
+// the ones before it: by session, null when they are not known.
+var codexTotals = {};
+
+function codexUsage(thread, usage) {
+    var last = codexTotals[thread];
+    codexTotals[thread] = usage;
+    if (last === null)
+        return undefined;
+    // input_tokens already counts the cached ones.
+    return {
+        input_tokens: usage.input_tokens - (last ? last.input_tokens : 0),
+        output_tokens: usage.output_tokens - (last ? last.output_tokens : 0)
+    };
+}
+
 function fromCodex(st, evt) {
-    if (evt.type === "thread.started")
+    if (evt.type === "thread.started") {
+        st.thread = evt.thread_id;
         return [{ type: "system", subtype: "init", session_id: evt.thread_id }];
-    if (evt.type === "turn.completed") {
-        // input_tokens already counts the cached ones.
-        var u = evt.usage || {};
-        return [{ type: "result", num_turns: 1, usage: { input_tokens: u.input_tokens, output_tokens: u.output_tokens } }];
     }
+    if (evt.type === "turn.completed")
+        return [{ type: "result", num_turns: 1, usage: evt.usage ? codexUsage(st.thread, evt.usage) : undefined }];
     if (evt.type === "turn.failed")
         return [errorResult((evt.error || {}).message)];
 

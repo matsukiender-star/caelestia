@@ -306,6 +306,24 @@ assert.ok(!("orchestrator" in CliAgents.antigravitySettings), "one reply must no
 '
 }
 
+test_codex_tokens_are_those_of_one_reply() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "Codex reports the totals of the conversation, not of the reply" '
+const turn = (id, input, output) => {
+    const st = CliAgents.createState();
+    const feed = e => CliAgents.translate("codex-cli", st, JSON.stringify(e));
+    feed({ type: "thread.started", thread_id: id });
+    return feed({ type: "turn.completed", usage: { input_tokens: input, output_tokens: output } })[0].usage;
+};
+assert.deepStrictEqual(turn("a", 100, 5), { input_tokens: 100, output_tokens: 5 });
+CliAgents.replyCommand("codex-cli", "hi", "a", "default");
+assert.deepStrictEqual(turn("a", 250, 9), { input_tokens: 150, output_tokens: 4 });
+CliAgents.replyCommand("codex-cli", "hi", "old", "default");
+assert.strictEqual(turn("old", 900, 90), undefined, "the totals before a restart are not known");
+assert.deepStrictEqual(turn("old", 1000, 95), { input_tokens: 100, output_tokens: 5 });
+'
+}
+
 test_the_command_line_follows_the_chat_settings() {
     have_node || { skip_test "node is not installed"; return 0; }
     check_ai_js "permission mode, model, effort, attachments and resume should map to CLI flags" '
