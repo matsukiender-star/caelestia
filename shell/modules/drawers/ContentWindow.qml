@@ -1,33 +1,23 @@
 pragma ComponentBehavior: Bound
 
-import "blur"
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
-import Caelestia.Blobs
 import Caelestia.Config
 import Caelestia.Port
 import Caelestia.Services
 import qs.components
 import qs.components.containers
 import qs.services
-import qs.utils
-import qs.modules.background
 import qs.modules.bar
 import qs.modules.dock
 import qs.modules.overview as Overview
 import qs.modules.bar.components as BarComponents
-import qs.modules.background.desktopicons
 
 StyledWindow {
     id: root
 
-    property real blurOffsetTop: 0
-    property real blurOffsetBottom: 0
-    property real blurOffsetLeft: 0
-    property real blurOffsetRight: 0
     property alias overviewAnimConfig: animConfig
     readonly property alias bar: bar
     readonly property alias dockPanel: dockPanel
@@ -42,10 +32,8 @@ StyledWindow {
         void DesktopPort.monitors.fullscreenOutputs;
         return DesktopPort.monitors.hasFullscreenOn(screen?.name ?? "");
     }
-    readonly property var desktopMenus: [desktopContextMenu, desktopIconContextMenu, dropMenu]
-    readonly property var desktopPopups: [viewOptions, widgetGallery, widgetSettings]
-    readonly property bool transientOverlayOpen: panels.popouts.isDetached || panels.popouts.isContextPopout || (panels.popouts.staysOpen && panels.popouts.hasCurrent) || (panels.popouts.hasCurrent && !panels.popouts.isDockPopout) || root.desktopMenus.some(menu => menu.expanded) || root.desktopPopups.some(popup => popup.open) || visibilities.overview || (Visibilities.launcherOpen && Config.launcher.enabled) || (Config.dashboard.enabled && visibilities.dashboard) || (Config.session.enabled && visibilities.session) || (Config.utilities.enabled && visibilities.utilities)
-    readonly property bool hasOpenOverlay: focusGrabState.active || transientOverlayOpen || (Config.sidebar.enabled && visibilities.sidebar)
+    readonly property bool transientOverlayOpen: panels.popouts.isDetached || panels.popouts.isContextPopout || (panels.popouts.staysOpen && panels.popouts.hasCurrent) || (panels.popouts.hasCurrent && !panels.popouts.isDockPopout) || desktopMenus.menuOpen || desktopMenus.popupOpen || visibilities.overview || (Visibilities.launcherOpen && Config.launcher.enabled) || (Config.dashboard.enabled && visibilities.dashboard) || (Config.session.enabled && visibilities.session) || (Config.utilities.enabled && visibilities.utilities)
+    readonly property bool hasOpenOverlay: focusGrab.active || transientOverlayOpen || (Config.sidebar.enabled && visibilities.sidebar)
     readonly property bool shellOwnsInput: Boolean(panels.popouts.hasCurrent && root.active)
     readonly property bool hasFullscreen: actualFullscreen && !hasOpenOverlay && !shellOwnsInput
     // The launcher is one panel across outputs: a screen that does not show it
@@ -85,7 +73,7 @@ StyledWindow {
     readonly property real edgeThicknessBottom: Math.max(bar.position === "bottom" ? bar.implicitHeight : 0, root.borderThickness)
     property color surfaceColour: Colours.tPalette.m3surface
     readonly property int dragMaskPadding: {
-        if (focusGrabState.active || panels.popouts.isDetached)
+        if (focusGrab.active || panels.popouts.isDetached)
             return 0;
         if (!monitor || !monitor.name)
             return 0;
@@ -108,7 +96,7 @@ StyledWindow {
         return Math.max(...thresholds);
     }
 
-    readonly property bool wantsKeyboard: panels.wantsKeyboard || widgetSettings.open
+    readonly property bool wantsKeyboard: panels.wantsKeyboard || desktopMenus.wantsKeyboard
 
     function commitLayerSurface(): void {
         if (root.actualFullscreen && root.visible)
@@ -213,6 +201,10 @@ StyledWindow {
         target: root.visibilities
     }
 
+    BarPlacement {
+        bar: bar
+    }
+
     Overview.Anim {
         id: animConfig
     }
@@ -255,398 +247,31 @@ StyledWindow {
         width: root.width
         height: root.height
     }
-    QtObject {
-        id: focusGrabState
+    FocusGrab {
+        id: focusGrab
 
-        property bool active: (visibilities.launcher && Config.launcher.enabled) || (visibilities.session && Config.session.enabled) || (visibilities.sidebar && Config.sidebar.enabled) || (!Config.dashboard.showOnHover && visibilities.dashboard && Config.dashboard.enabled) || (!Config.utilities.showOnHover && visibilities.utilities && Config.utilities.enabled) || (TrayRegistry.isTrayPopout(panels.popouts.currentName) && (panels.popouts.current as StackView)?.depth > 1)
-
-        function clear(forceSidebar = false) {
-            visibilities.launcher = false;
-            visibilities.session = false;
-
-            if (forceSidebar)
-                GlobalConfig.sidebar.pinned = false;
-            if (forceSidebar || !Visibilities.sidebarPinned)
-                visibilities.sidebar = false;
-            visibilities.dashboard = false;
-            visibilities.utilities = false;
-            Visibilities.setOverview(false);
-            Visibilities.closeContextPopouts();
-            panels.popouts.close();
-            bar.closeTray();
-        }
-
-        onActiveChanged: {
-        }
+        win: root
+        bar: bar
+        panels: panels
+        visibilities: visibilities
     }
-    StyledRect {
-        property bool _wasActive: false
+    OverviewWallpaper {
+        id: overviewWallpaper
 
         anchors.fill: parent
-        opacity: (visibilities.session && Config.session.enabled) || panels.popouts.detachedMode !== "" ? 0.5 : 0
-        color: Colours.palette.m3scrim
-
-        Timer {
-            id: kdeFocusGrab
-
-            interval: 100
-            repeat: true
-            running: focusGrabState.active || panels.popouts.isDetached
-            onRunningChanged: {
-                if (!running) {
-                    parent._wasActive = false;
-                }
-            }
-            onTriggered: {
-                if (Visibilities.openDialogs > 0) {
-                    parent._wasActive = false;
-                    return;
-                }
-
-                let anyActive = root.active || root.activeFocusItem !== null;
-
-                if (anyActive) {
-                    parent._wasActive = true;
-                } else if (parent._wasActive && !anyActive) {
-                    parent._wasActive = false;
-                    focusGrabState.clear();
-                    if (panels.popouts.isDetached) panels.popouts.close();
-                }
-            }
-        }
-        Behavior on opacity {
-            Anim {
-                type: Anim.SlowEffects
-            }
-        }
+        win: root
+        visibilities: visibilities
     }
-    Item {
-        id: overviewWallpaperLayer
+    PanelBackgrounds {
+        id: backgrounds
 
         anchors.fill: parent
-        visible: wallpaperLoader.active
-        layer.enabled: visible && Config.overview.disableWallpaperBlur && opacity > 0 && opacity < 1
-        opacity: visibilities.overview && wallpaperLoader.item?.ready ? 1 : 0
-
-        Behavior on opacity { NumberAnimation { duration: animConfig.wallpaperDuration; easing.type: animConfig.easingType } }
-
-        // The mask and blur retain screen-sized textures while hidden.
-        // Destroy them with the image once the close animation finishes.
-        Loader {
-            id: wallpaperLoader
-
-            anchors.fill: parent
-            asynchronous: true
-            active: visibilities.overview || overviewWallpaperLayer.opacity > 0
-            sourceComponent: Item {
-                readonly property bool ready: wallpaperImage.status === Image.Ready
-
-                Item {
-                    id: scaledWallpaperContainer
-
-                    anchors.fill: parent
-
-                    Image {
-                        id: wallpaperImage
-
-                        readonly property string rawSource: {
-                            const cur = Wallpapers.forScreen(root.screen?.name ?? "") || Wallpapers.actualCurrent;
-                            if (Images.isVideo(cur)) {
-                                const hifi = Wallpapers.thumbHifi(cur);
-                                return hifi !== "" ? hifi : Wallpapers.getThumbnailHifiPath(cur);
-                            }
-                            return cur;
-                        }
-
-                        anchors.fill: parent
-                        scale: 1.0 + (root.dynamicBorderThickness / Math.max(1, root.overviewBorderThickness)) * 0.1
-                        asynchronous: true
-                        cache: false
-                        fillMode: root.fillMode !== undefined ? root.fillMode : Image.PreserveAspectCrop
-                        source: rawSource ? (rawSource.startsWith("file://") ? rawSource : `file://${rawSource}`) : ""
-                        sourceSize: {
-                            const dpr = root.screen?.devicePixelRatio ?? 1;
-                            return Qt.size(Math.max(1, Math.round(root.width * dpr)), Math.max(1, Math.round(root.height * dpr)));
-                        }
-                    }
-                }
-                Item {
-                    id: maskContainer
-
-                    anchors.fill: parent
-
-                    BlobGroup {
-                        id: overviewBlurMask
-
-                        color: "white"
-                    }
-                    BlobInvertedRect {
-                        anchors.fill: parent
-                        anchors.margins: -50
-                        group: overviewBlurMask
-                        radius: root.borderRounding
-                        borderLeft: root.edgeThicknessLeft - anchors.margins - root.sdfBorderOffset
-                        borderRight: root.edgeThicknessRight - anchors.margins - root.sdfBorderOffset
-                        borderTop: root.edgeThicknessTop - root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
-                        borderBottom: root.edgeThicknessBottom + root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
-                        Config.screen: root.screen.name
-                    }
-                }
-                ShaderEffectSource {
-                    id: overviewWallpaperSource
-
-                    sourceItem: scaledWallpaperContainer
-                    anchors.fill: parent
-                    hideSource: !Config.overview.disableWallpaperBlur
-                    visible: false
-                }
-                MultiEffect {
-                    anchors.fill: parent
-                    source: overviewWallpaperSource
-                    autoPaddingEnabled: false
-                    maskEnabled: Config.overview.disableWallpaperBlur
-                    maskSource: ShaderEffectSource {
-                        sourceItem: maskContainer
-                        hideSource: true
-                    }
-                    blurEnabled: GlobalConfig.appearance.blur && (Config.overview.enableOverviewBlur || !Config.overview.disableWallpaperBlur)
-                    blurMax: Config.overview.blurMax
-                    blur: 1.0
-                }
-            }
-        }
-    }
-    Item {
-        id: layoutContainer
-
-        anchors.fill: parent
-        opacity: GlobalConfig.appearance.pitchBlack ? 1 : (Colours.transparency.enabled ? Colours.transparency.base : 1.0)
-        layer.enabled: root.shadowOpacity > 0.01
-        layer.effect: MultiEffect {
-            shadowEnabled: true
-            blurMax: 15
-            shadowColor: Qt.alpha(Colours.palette.m3shadow, Math.max(0, root.shadowOpacity))
-        }
-
-        BlobGroup {
-            id: blobGroup
-
-            color: GlobalConfig.appearance.pitchBlack ? "#000000" : root.surfaceColour
-            smoothing: Config.border.smoothing
-        }
-        BlobInvertedRect {
-            anchors.fill: parent
-            anchors.margins: -50
-            group: bar.isIsland ? null : blobGroup
-            visible: !bar.isIsland
-            radius: root.borderRounding
-            borderLeft: root.edgeThicknessLeft - anchors.margins - root.sdfBorderOffset
-            borderRight: root.edgeThicknessRight - anchors.margins - root.sdfBorderOffset
-            borderTop: root.edgeThicknessTop - root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
-            borderBottom: root.edgeThicknessBottom + root.overviewVerticalOffset - anchors.margins - root.sdfBorderOffset
-            Config.screen: root.screen.name
-        }
-        BlobRect {
-            id: islandBarBg
-
-            visible: bar.isIsland && !visibilities.overview
-            group: (bar.isIsland && !visibilities.overview) ? blobGroup : null
-            x: bar.x
-            y: bar.y
-            implicitWidth: bar.width
-            implicitHeight: bar.height
-            radius: Tokens.rounding.extraLarge
-            deformScale: (GlobalConfig.appearance.blurMask || !GlobalConfig.appearance.transparency.enabled) ? ((0.1 * Config.appearance.deformScale) / 10000) : 0
-        }
-        BlobRect {
-            visible: dockPanel.visible && !visibilities.overview
-            group: (!visibilities.overview && dockPanel.visible) ? blobGroup : null
-            x: dockPanel.x
-            y: dockPanel.y
-            implicitWidth: dockPanel.width
-            implicitHeight: dockPanel.height
-            radius: Tokens.rounding.extraLarge
-            deformScale: (GlobalConfig.appearance.blurMask || !GlobalConfig.appearance.transparency.enabled) ? ((0.1 * Config.appearance.deformScale) / 10000) : 0
-        }
-        PanelBg {
-            id: dashBg
-
-            panel: panels.dashboard
-            deformAmount: 0.1
-            y: panel.y + panels.topMargin - (panels.dashboard.hasEdgePanelTop ? 5 * panels.dashboard.offsetScale : 0)
-        }
-        PanelBg {
-            id: launcherBg
-
-            panel: panels.launcher
-            deformAmount: 0.1
-            y: panel.y + panels.topMargin + (panels.launcher.vAnchor === "top" ? -5 : (panels.launcher.vAnchor === "bottom" ? 5 : 0)) * panels.launcher.offsetScale
-        }
-        PanelBg {
-            id: sessionBg
-
-            panel: panels.sessionWrapper
-            deformAmount: 0.2
-            x: panels.sessionWrapper.x + panels.leftMargin
-            implicitWidth: panels.sessionWrapper.width
-        }
-        PanelBg {
-            id: sidebarBg
-
-            property bool connectedToPopout: (bar.position === "top" || bar.position === "bottom") && panels.popoutsWrapper.activePanel === bar && panels.popouts.sidebarOpen && panels.popouts.implicitWidth <= Visibilities.sidebarWidthFor(Tokens.sizes.sidebar.width) + 1 && !panels.popouts.isDockPopout
-
-            panel: panels.sidebar
-            deformAmount: Visibilities.sidebarResizing ? 0 : 0.03
-            implicitHeight: panel.height * (1 / rawDeformMatrix.m22) + 2
-            exclude: {
-                let arr = [];
-                if (panels.sidebar.offsetScale <= 0.08) arr.push(utilsBg);
-                if (connectedToPopout) arr.push(popoutBg);
-                return arr;
-            }
-            topLeftRadius: bar.isIsland ? radius : ((bar.position === "top" && connectedToPopout) ? 0 : (bar.position === "bottom" ? Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius : radius))
-            topRightRadius: bar.isIsland ? radius : ((bar.position === "top" && connectedToPopout) ? 0 : (bar.position === "bottom" ? Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius : radius))
-            bottomLeftRadius: bar.isIsland ? radius : ((bar.position === "bottom" && connectedToPopout) ? 0 : (bar.position === "right" ? radius : Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius))
-            bottomRightRadius: bar.isIsland ? radius : ((bar.position === "bottom" && connectedToPopout) ? 0 : (bar.position === "right" ? Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius : radius))
-        }
-        PanelBg {
-            id: osdBg
-
-            panel: panels.osdWrapper
-            deformAmount: 0.25
-            x: panels.osdWrapper.x + panels.leftMargin
-            implicitWidth: panels.osdWrapper.width
-        }
-        PanelBg {
-            id: notifsBg
-
-            panel: panels.notifications
-            exclude: [utilsBg, popoutBg]
-        }
-        PanelBg {
-            id: utilsBg
-
-            panel: panels.utilities
-            deformAmount: panels.sidebar.visible ? 0.1 : 0.15
-            exclude: panels.sidebar.offsetScale > 0.08 ? [] : [sidebarBg]
-            topLeftRadius: bar.isIsland ? radius : (bar.position === "right" ? radius : (bar.position === "bottom" ? radius : Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius))
-            topRightRadius: bar.isIsland ? radius : (bar.position === "right" ? Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius : (bar.position === "bottom" ? radius : Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius))
-            bottomLeftRadius: bar.isIsland ? radius : (bar.position === "bottom" ? Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius : radius)
-            bottomRightRadius: bar.isIsland ? radius : (bar.position === "bottom" ? Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius : radius)
-        }
-        PanelBg {
-            id: contextMenuBg
-
-            // Squared off while the panel beside it shares one of its edges, so that
-            // the two meet on a single straight line instead of leaving a notch.
-            readonly property bool attachedTop: contextSubmenuBg.attachedTop
-            readonly property bool attachedBottom: contextSubmenuBg.attachedBottom
-
-            panel: desktopContextMenu.backgroundItem
-            visible: desktopContextMenu.visible && panel.width > 0
-            x: panel.x
-            y: panel.y
-            // Held out of the fusion: blended together, the edges the two panels share
-            // swell where they meet, which reads as a bump on an otherwise straight line.
-            exclude: contextSubmenuBg.seamed ? [contextSubmenuBg] : []
-            topRightRadius: attachedTop && contextSubmenuBg.opensRight ? 0 : radius
-            topLeftRadius: attachedTop && !contextSubmenuBg.opensRight ? 0 : radius
-            bottomRightRadius: attachedBottom && contextSubmenuBg.opensRight ? 0 : radius
-            bottomLeftRadius: attachedBottom && !contextSubmenuBg.opensRight ? 0 : radius
-        }
-        PanelBg {
-            id: contextSubmenuBg
-
-            // qmllint disable missing-property
-            readonly property bool attachedTop: seamed && desktopContextMenu.submenuPanel.flushTop
-            readonly property bool attachedBottom: seamed && desktopContextMenu.submenuPanel.flushBottom
-            readonly property bool opensRight: !seamed || desktopContextMenu.submenuPanel.opensRight
-            // qmllint enable missing-property
-            // Stays on while the panel is still on screen, its closing animation
-            // included: the corners flipping back mid-animation would show the two
-            // fused again, with the bump that comes with it.
-            readonly property bool seamed: desktopContextMenu.submenuOpen || desktopContextMenu.submenuPanel.hScale > 0
-
-            panel: desktopContextMenu.submenuPanel
-            visible: desktopContextMenu.visible && panel.width > 0
-            x: panel.x
-            y: panel.y
-            exclude: seamed ? [contextMenuBg] : []
-            excludeCorners: seamed ? [contextMenuBg] : []
-            topLeftRadius: opensRight ? 0 : radius
-            bottomLeftRadius: opensRight ? 0 : radius
-            topRightRadius: opensRight ? radius : 0
-            bottomRightRadius: opensRight ? radius : 0
-        }
-        PanelBg {
-            id: popoutBg
-
-            readonly property var activePanel: panels.popoutsWrapper.activePanel
-            readonly property bool ownsSurface: panels.popouts.currentOwnsSurface
-            readonly property bool isFloatingTray: panels.popouts.currentName === "trayOverflow"
-            readonly property real trayMargin: isFloatingTray ? (panels.popouts.currentMargin * (panels.popouts.current?.scaleOffset ?? 1)) : 0
-            readonly property real trayHInset: isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayMargin : trayMargin * (1 - panels.popoutsWrapper.offsetScale)) : 0
-            readonly property real trayVInset: isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayMargin * (1 - panels.popoutsWrapper.offsetScale) : trayMargin) : 0
-            property real extraShift: (panels.popouts.isDetached || activePanel.isIsland) ? 0 : 0.2
-            property bool connectedToSidebar: activePanel === bar && (activePanel.position === "top" || activePanel.position === "bottom") && panels.popouts.sidebarOpen && panels.popouts.implicitWidth <= Visibilities.sidebarWidthFor(Tokens.sizes.sidebar.width) + 1 && !panels.popouts.isDockPopout
-
-            readonly property bool shown: panel.visible && !popoutBg.ownsSurface
-            readonly property real closeTuck: (panels.popouts.isDetached ? 0 : ((activePanel === dockPanel || activePanel.isIsland) ? Config.border.smoothing + 10 : Config.border.smoothing / 4)) * panels.popoutsWrapper.offsetScale
-
-            visible: popoutBg.shown
-            group: popoutBg.shown ? blobGroup : null
-
-            panel: panels.popoutsWrapper
-            deformAmount: connectedToSidebar ? 0.03 : (panels.popouts.isDetached ? 0.05 : 0.1)
-            exclude: connectedToSidebar ? [sidebarBg] : (isFloatingTray && bar.isIsland && panels.popoutsWrapper.offsetScale <= 0.08 ? [islandBarBg] : [])
-            x: {
-                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
-                const baseX = panels.popoutsWrapper.x + panels.leftMargin + trayHInset;
-                const tuck = popoutBg.closeTuck;
-                if (activePanel.position === "left")
-                    return baseX - panels.popoutsWrapper.width * shift - tuck;
-                if (activePanel.position === "right")
-                    return baseX + tuck;
-                return baseX;
-            }
-            implicitWidth: {
-                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
-                const baseW = Math.max(0, panels.popoutsWrapper.width - trayHInset * 2);
-                if (activePanel.position === "left" || activePanel.position === "right")
-                    return baseW * (1 + shift);
-                return baseW;
-            }
-            bottomLeftRadius: activePanel.isIsland ? radius : ((activePanel.position === "top" && connectedToSidebar) ? 0 : radius)
-            bottomRightRadius: activePanel.isIsland ? radius : ((activePanel.position === "top" && connectedToSidebar) ? 0 : radius)
-            topLeftRadius: activePanel.isIsland ? radius : ((activePanel.position === "bottom" && connectedToSidebar) ? 0 : radius)
-            topRightRadius: activePanel.isIsland ? radius : ((activePanel.position === "bottom" && connectedToSidebar) ? 0 : radius)
-            y: {
-                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
-                const baseY = panels.popoutsWrapper.y + panels.topMargin + trayVInset;
-                const tuck = popoutBg.closeTuck;
-                if (activePanel.position === "top")
-                    return baseY - panels.popoutsWrapper.height * shift - tuck;
-                if (activePanel.position === "bottom")
-                    return (connectedToSidebar ? baseY - Tokens.spacing.extraLarge - 10 : baseY) + tuck;
-                return baseY;
-            }
-            implicitHeight: {
-                const shift = activePanel.isIsland ? 0 : (isFloatingTray ? extraShift * panels.popoutsWrapper.offsetScale : extraShift);
-                const baseH = Math.max(0, panels.popoutsWrapper.height - trayVInset * 2);
-                if (activePanel.position === "top" || activePanel.position === "bottom") {
-                    let h = baseH * (1 + shift);
-                    if (connectedToSidebar) h += Tokens.spacing.extraLarge + 10;
-                    return h;
-                }
-                return baseH;
-            }
-
-            Behavior on extraShift {
-                Anim {
-                    type: Anim.DefaultSpatial
-                }
-            }
-        }
+        win: root
+        bar: bar
+        dockPanel: dockPanel
+        panels: panels
+        visibilities: visibilities
+        contextMenu: desktopMenus.contextMenu
     }
     DrawerVisibilities {
         id: visibilities
@@ -672,93 +297,7 @@ StyledWindow {
         borderThickness: root.borderLayoutThickness
         fullscreen: root.hasFullscreen
         capturesDismissClick: root.capturesOverlayInput
-        focusGrab: focusGrabState
-        states: [
-            State {
-                name: "left"
-                when: bar.position === "left"
-
-                AnchorChanges {
-                    target: bar
-                    anchors.left: parent.left
-                    anchors.right: undefined
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                }
-                PropertyChanges {
-                    target: bar
-                    width: bar.implicitWidth
-                    height: undefined
-                    anchors.topMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.bottomMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.leftMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.rightMargin: 0
-                }
-            },
-            State {
-                name: "right"
-                when: bar.position === "right"
-
-                AnchorChanges {
-                    target: bar
-                    anchors.left: undefined
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                }
-                PropertyChanges {
-                    target: bar
-                    width: bar.implicitWidth
-                    height: undefined
-                    anchors.topMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.bottomMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.leftMargin: 0
-                    anchors.rightMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                }
-            },
-            State {
-                name: "top"
-                when: bar.position === "top"
-
-                AnchorChanges {
-                    target: bar
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.bottom: undefined
-                }
-                PropertyChanges {
-                    target: bar
-                    width: undefined
-                    height: bar.implicitHeight
-                    anchors.leftMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.rightMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.topMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.bottomMargin: 0
-                }
-            },
-            State {
-                name: "bottom"
-                when: bar.position === "bottom"
-
-                AnchorChanges {
-                    target: bar
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: undefined
-                    anchors.bottom: parent.bottom
-                }
-                PropertyChanges {
-                    target: bar
-                    width: undefined
-                    height: bar.implicitHeight
-                    anchors.leftMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.rightMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.bottomMargin: bar.isIsland ? Tokens.spacing.extraLarge : 0
-                    anchors.topMargin: 0
-                }
-            }
-        ]
+        focusGrab: focusGrab
 
         MouseArea {
             anchors.fill: parent
@@ -776,31 +315,31 @@ StyledWindow {
             borderThickness: root.borderThickness
             overviewBorderThickness: root.overviewBorderThickness
             overviewAnimConfig: root.overviewAnimConfig
-            utilities.horizontalStretch: (sidebarBg.rawDeformMatrix.m11 - 1) / 2 + 1
-            utilities.deformMatrix: utilsBg.rawDeformMatrix
+            utilities.horizontalStretch: (backgrounds.sidebar.rawDeformMatrix.m11 - 1) / 2 + 1
+            utilities.deformMatrix: backgrounds.utils.rawDeformMatrix
             dashboard.transform: Matrix4x4 {
-                matrix: dashBg.deformMatrix
+                matrix: backgrounds.dash.deformMatrix
             }
             launcher.transform: Matrix4x4 {
-                matrix: launcherBg.deformMatrix
+                matrix: backgrounds.launcher.deformMatrix
             }
             session.transform: Matrix4x4 {
-                matrix: sessionBg.deformMatrix
+                matrix: backgrounds.session.deformMatrix
             }
             sidebar.transform: Matrix4x4 {
-                matrix: sidebarBg.deformMatrix
+                matrix: backgrounds.sidebar.deformMatrix
             }
             osd.transform: Matrix4x4 {
-                matrix: osdBg.deformMatrix
+                matrix: backgrounds.osd.deformMatrix
             }
             notifications.transform: Matrix4x4 {
-                matrix: notifsBg.deformMatrix
+                matrix: backgrounds.notifs.deformMatrix
             }
             utilities.transform: Matrix4x4 {
-                matrix: utilsBg.deformMatrix
+                matrix: backgrounds.utils.deformMatrix
             }
             popouts.transform: Matrix4x4 {
-                matrix: popoutBg.deformMatrix
+                matrix: backgrounds.popout.deformMatrix
             }
             cursorPos: Qt.point(interactions.mouseX, interactions.mouseY)
         }
@@ -809,50 +348,36 @@ StyledWindow {
 
             property string vAnchor: (bar.position === "left" || bar.position === "right") ? "both" : (bar.position === "top" ? "top" : "bottom")
             property string hAnchor: (bar.position === "top" || bar.position === "bottom") ? "both" : (bar.position === "left" ? "left" : "right")
+            readonly property real islandGap: isIsland ? Tokens.spacing.extraLarge : 0
 
             screen: root.screen
             visibilities: visibilities
             popouts: panels.popouts
             fullscreen: root.hasFullscreen
+            anchors.leftMargin: position !== "right" ? islandGap : 0
+            anchors.rightMargin: position !== "left" ? islandGap : 0
+            anchors.topMargin: position !== "bottom" ? islandGap : 0
+            anchors.bottomMargin: position !== "top" ? islandGap : 0
             Component.onCompleted: Visibilities.registerBar(root.screen, this)
         }
         DockWrapper {
             id: dockPanel
 
+            readonly property bool horizontal: position === "top" || position === "bottom"
             property string vAnchor: (dockPanel.position === "left" || dockPanel.position === "right") ? "none" : (dockPanel.position === "top" ? "top" : "bottom")
             property string hAnchor: (dockPanel.position === "top" || dockPanel.position === "bottom") ? "none" : (dockPanel.position === "left" ? "left" : "right")
 
-            x: {
-                if (dockPanel.position === "left") {
-                    return (bar.position === "left" ? bar.implicitWidth + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0);
-                } else if (dockPanel.position === "right") {
-                    return parent.width - width - ((bar.position === "right" ? bar.implicitWidth + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0));
-                } else {
-                    if (Config.dockPanel.alignment === "start") {
-                        return (bar.position === "left" ? bar.implicitWidth + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0);
-                    } else if (Config.dockPanel.alignment === "end") {
-                        return parent.width - width - ((bar.position === "right" ? bar.implicitWidth + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0));
-                    } else {
-                        return Math.round((parent.width - width) / 2);
-                    }
-                }
+            // Where the dock starts along one axis, clear of the bar when it is on that side.
+            function placed(align: string, startEdge: string, endEdge: string, barSize: real, available: real, size: real): real {
+                if (align !== "start" && align !== "end")
+                    return Math.round((available - size) / 2);
+                const gap = isIsland ? Config.dockPanel.floatingMargin : 0;
+                const taken = bar.position === (align === "start" ? startEdge : endEdge) ? barSize + bar.islandGap : 0;
+                return align === "start" ? taken + gap : available - size - taken - gap;
             }
 
-            y: {
-                if (dockPanel.position === "top") {
-                    return (bar.position === "top" ? bar.implicitHeight + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0);
-                } else if (dockPanel.position === "bottom") {
-                    return parent.height - height - ((bar.position === "bottom" ? bar.implicitHeight + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0));
-                } else {
-                    if (Config.dockPanel.alignment === "start") {
-                        return (bar.position === "top" ? bar.implicitHeight + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0);
-                    } else if (Config.dockPanel.alignment === "end") {
-                        return parent.height - height - ((bar.position === "bottom" ? bar.implicitHeight + (bar.isIsland ? Tokens.spacing.extraLarge : 0) : 0) + (dockPanel.isIsland ? Config.dockPanel.floatingMargin : 0));
-                    } else {
-                        return Math.round((parent.height - height) / 2);
-                    }
-                }
-            }
+            x: placed(horizontal ? Config.dockPanel.alignment : (position === "left" ? "start" : "end"), "left", "right", bar.implicitWidth, parent.width, width)
+            y: placed(!horizontal ? Config.dockPanel.alignment : (position === "top" ? "start" : "end"), "top", "bottom", bar.implicitHeight, parent.height, height)
 
             screen: root.screen
             visibilities: visibilities
@@ -861,351 +386,25 @@ StyledWindow {
             Component.onCompleted: Visibilities.registerDockPanel(root.screen, this)
             Component.onDestruction: Visibilities.unregisterDockPanel(root.screen)
         }
-        Connections {
-            function onOpenDesktopContextMenu(x, y, screenName) {
-                if (ContextMenuStore.editMode || Config.background.disableQuickshellDesktop)
-                    return;
-                if (root.screen.name === screenName) {
-                    desktopContextMenuAnchor.x = x;
-                    desktopContextMenuAnchor.y = y;
-                    if (desktopContextMenu.expanded)
-                        desktopContextMenu.reopen();
-                    else
-                        desktopContextMenu.expanded = true;
-                }
-            }
+        DesktopMenus {
+            id: desktopMenus
 
-            target: ContextMenuStore
-        }
-        Connections {
-            function onOpenIconContextMenu(screenName: string, x: real, y: real, keys: var, inGroup: string): void {
-                if (root.screen.name === screenName) {
-                    desktopIconContextMenu.openAt(x, y, keys, inGroup);
-                }
-            }
-
-            function onOpenDropMenu(screenName: string, x: real, y: real, urls: var, target: string, cell: var): void {
-                if (root.screen.name === screenName) {
-                    dropMenu.openAt(x, y, urls, target, cell);
-                }
-            }
-
-            function onViewOptionsRequested(screenName: string, x: real, y: real): void {
-                if (root.screen.name === screenName) {
-                    viewOptions.openAt(x, y);
-                }
-            }
-
-            function onAddWidgetRequested(screenName: string, x: real, y: real): void {
-                if (root.screen.name === screenName) {
-                    const ctrl = DesktopLayout.controllerFor(screenName);
-                    widgetGallery.openAt(x, y, ctrl ? ctrl.cellAt(x, y) : null);
-                }
-            }
-
-            function onWidgetSettingsRequested(screenName: string, rect: var, id: string): void {
-                if (root.screen.name === screenName)
-                    widgetSettings.openAt(rect, id);
-            }
-
-            target: DesktopLayout
-        }
-        Item {
-            id: desktopContextMenuAnchor
-        }
-        DesktopContextMenu {
-            id: desktopContextMenu
-
-            attachTo: desktopContextMenuAnchor
+            anchors.fill: parent
+            z: 10000
             screenName: root.screen.name
-            z: 9999
-        }
-        DesktopIconContextMenu {
-            id: desktopIconContextMenu
-
-            controller: DesktopLayout.controllerFor(root.screen.name)
-            z: 9999
-        }
-        DropMenu {
-            id: dropMenu
-
-            controller: DesktopLayout.controllerFor(root.screen.name)
-            z: 9999
-        }
-        ViewOptions {
-            id: viewOptions
-
-            controller: DesktopLayout.controllerFor(root.screen.name)
-            screenName: root.screen.name
-            z: 10000
-        }
-        WidgetGallery {
-            id: widgetGallery
-
-            controller: DesktopLayout.controllerFor(root.screen.name)
-            z: 10000
-        }
-        WidgetSettings {
-            id: widgetSettings
-
-            controller: DesktopLayout.controllerFor(root.screen.name)
-            z: 10000
         }
     }
 
     Config.screen: screen.name
-    BackgroundEffect.blurRegion: Region {
-        Region { x: -10; y: -10; width: 1; height: 1 }
-        Region {
-            x: root.edgeThicknessLeft
-            y: root.edgeThicknessTop
-            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            intersection: Intersection.Combine
-        }
-        Region {
-            x: root.width - root.edgeThicknessRight - root.borderRounding
-            y: root.edgeThicknessTop
-            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            intersection: Intersection.Combine
-        }
-        Region {
-            x: root.edgeThicknessLeft
-            y: root.height - root.edgeThicknessBottom - root.borderRounding
-            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            intersection: Intersection.Combine
-        }
-        Region {
-            x: root.width - root.edgeThicknessRight - root.borderRounding
-            y: root.height - root.edgeThicknessBottom - root.borderRounding
-            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur && GlobalConfig.appearance.blurMask) ? root.borderRounding : 0
-            intersection: Intersection.Combine
-        }
-        // Cut 2px into the border at each corner so the arc's anti-aliased edge
-        // blends against the unblurred backdrop instead of tracing the blur
-        // region's whole-pixel steps. The bands follow so the cut cannot notch them.
-        RoundedRegion {
-            intersection: Intersection.Subtract
-            active: GlobalConfig.appearance.blurMask
-            inLeft: root.edgeThicknessLeft + root.borderRounding
-            inRight: root.width - root.edgeThicknessRight - root.borderRounding
-            inTop: root.edgeThicknessTop + root.borderRounding
-            inBottom: root.height - root.edgeThicknessBottom - root.borderRounding
-            rTop: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
-            rBottom: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
-            rLeft: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
-            rRight: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible) ? root.borderRounding + 2 : 0
-        }
-        Region {
-            x: 0; y: 0
-            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessLeft : 0
-            height: root.height
-            intersection: Intersection.Combine
-        }
-        Region {
-            x: root.width - root.edgeThicknessRight; y: 0
-            width: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessRight : 0
-            height: root.height
-            intersection: Intersection.Combine
-        }
-        Region {
-            x: 0; y: 0
-            width: root.width
-            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessTop : 0
-            intersection: Intersection.Combine
-        }
-        Region {
-            x: 0; y: root.height - root.edgeThicknessBottom
-            width: root.width
-            height: (!bar.isIsland && !visibilities.overview && !overviewWallpaperLayer.visible && GlobalConfig.appearance.blur) ? root.edgeThicknessBottom : 0
-            intersection: Intersection.Combine
-        }
-        BlurMask {
-            target: bar
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: bar.vAnchor
-            hAnchor: bar.hAnchor
-        }
-        BlurMask {
-            target: dockPanel
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: dockPanel.vAnchor
-            hAnchor: dockPanel.hAnchor
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-        }
-        BlurMask {
-            target: panels.sidebar
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.sidebar.vAnchor
-            hAnchor: panels.sidebar.hAnchor
-            offsetScale: panels.sidebar.offsetScale
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-            deformMatrix: sidebarBg.deformMatrix
-        }
-        BlurMask {
-            target: panels.notifications
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.notifications.popoutInset > 0 ? "none" : panels.notifications.vAnchor
-            hAnchor: panels.notifications.hAnchor
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-            deformMatrix: notifsBg.deformMatrix
-        }
-        BlurMask {
-            target: panels.osdWrapper
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.osdWrapper.vAnchor
-            hAnchor: panels.osdWrapper.hAnchor
-            offsetScale: panels.osd.offsetScale
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-            deformMatrix: osdBg.deformMatrix
-        }
-        BlurMask {
-            target: panels.sessionWrapper
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.sessionWrapper.vAnchor
-            hAnchor: panels.sessionWrapper.hAnchor
-            offsetScale: panels.session.offsetScale
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-            deformMatrix: sessionBg.deformMatrix
-        }
-        BlurMask {
-            target: panels.launcher
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.launcher.vAnchor
-            hAnchor: panels.launcher.hAnchor
-            offsetScale: panels.launcher.offsetScale
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-            deformMatrix: launcherBg.deformMatrix
-        }
-        BlurMask {
-            target: panels.dashboard
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.dashboard.vAnchor
-            hAnchor: panels.dashboard.hAnchor
-            offsetScale: panels.dashboard.offsetScale
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-            deformMatrix: dashBg.deformMatrix
-        }
-        BlurMask {
-            readonly property real trayInset: popoutBg.isFloatingTray ? (panels.popouts.currentMargin * (panels.popouts.current?.scaleOffset ?? 1)) : 0
-            readonly property real trayAnimScale: Math.max(0.01, 1 - panels.popoutsWrapper.offsetScale)
-            readonly property real trayHInset: popoutBg.isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayInset / trayAnimScale : trayInset) : 0
-            readonly property real trayVInset: popoutBg.isFloatingTray ? (panels.popoutsWrapper.isHorizontal ? trayInset : trayInset / trayAnimScale) : 0
-
-            target: panels.popoutsWrapper
-            live: popoutBg.shown
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop + trayVInset - (popoutBg.connectedToSidebar ? Tokens.spacing.extraLarge + 10 + Tokens.rounding.extraLarge : 0)
-            blurOffsetBottom: root.blurOffsetBottom + trayVInset
-            blurOffsetLeft: root.blurOffsetLeft + trayHInset
-            blurOffsetRight: root.blurOffsetRight + trayHInset
-            tuckX: panels.popoutsWrapper.activePanel.position === "left" ? -popoutBg.closeTuck : (panels.popoutsWrapper.activePanel.position === "right" ? popoutBg.closeTuck : 0)
-            tuckY: panels.popoutsWrapper.activePanel.position === "top" ? -popoutBg.closeTuck : (panels.popoutsWrapper.activePanel.position === "bottom" ? popoutBg.closeTuck : 0)
-            vAnchor: popoutBg.isFloatingTray ? "none" : panels.popoutsWrapper.vAnchor
-            hAnchor: popoutBg.isFloatingTray ? "none" : panels.popoutsWrapper.hAnchor
-            offsetScale: panels.popoutsWrapper.offsetScale
-            radius: Surface.panelRounding
-            invertedRadius: popoutBg.activePanel.isIsland ? 0 : Config.border.smoothing
-            filletClipLeft: popoutBg.activePanel === dockPanel ? dockPanel.x : -1e9
-            filletClipRight: popoutBg.activePanel === dockPanel ? dockPanel.x + dockPanel.width : 1e9
-            filletClipTop: popoutBg.activePanel === dockPanel ? dockPanel.y : -1e9
-            filletClipBottom: popoutBg.activePanel === dockPanel ? dockPanel.y + dockPanel.height : 1e9
-            deformMatrix: popoutBg.deformMatrix
-        }
-        BlurMask {
-            target: panels.utilities
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: panels.utilities.vAnchor
-            hAnchor: panels.utilities.hAnchor
-            offsetScale: panels.utilities.offsetScale
-            invertedRadius: bar.isIsland ? 0 : Config.border.smoothing
-            deformMatrix: utilsBg.deformMatrix
-        }
-        BlurMask {
-            target: desktopContextMenu.visible ? desktopContextMenu.backgroundItem : null
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft + 1
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: desktopContextMenu.backgroundItem.vAnchor
-            hAnchor: desktopContextMenu.backgroundItem.hAnchor
-            offsetScale: desktopContextMenu.backgroundItem.offsetScale
-            radius: Surface.panelRounding
-            deformMatrix: contextMenuBg.deformMatrix
-        }
-        BlurMask {
-            target: (visibilities.overview && !Config.overview.disableWallpaperBlur && overviewWallpaperLayer.opacity <= 0.01 && !wallpaperLoader.active) ? panels.overview : null
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: "both"
-            hAnchor: "both"
-        }
-        BlurMask {
-            target: desktopContextMenu.visible && (desktopContextMenu.submenuOpen || desktopContextMenu.submenuPanel.hScale > 0) ? desktopContextMenu.submenuPanel : null
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: desktopContextMenu.submenuPanel.vAnchor
-            hAnchor: desktopContextMenu.submenuPanel.hAnchor
-            radius: Surface.panelRounding
-            deformMatrix: contextSubmenuBg.deformMatrix
-        }
-        BlurMask {
-            target: (panels.floatingOsd.active && panels.floatingOsd.contentLoader.item && panels.floatingOsd.contentLoader.scale > 0.001) ? panels.floatingOsd.panelItem : null
-            contentItem: root.contentItem
-            blurOffsetTop: root.blurOffsetTop
-            blurOffsetBottom: root.blurOffsetBottom
-            blurOffsetLeft: root.blurOffsetLeft
-            blurOffsetRight: root.blurOffsetRight
-            vAnchor: "none"
-            hAnchor: "none"
-            offsetScale: panels.floatingOsd.offsetScale
-        }
+    BackgroundEffect.blurRegion: BlurRegions {
+        win: root
+        bar: bar
+        dockPanel: dockPanel
+        panels: panels
+        visibilities: visibilities
+        backgrounds: backgrounds
+        overviewWallpaper: overviewWallpaper
+        contextMenu: desktopMenus.contextMenu
     }
 
     BarComponents.TrayDragGhost {}
@@ -1222,59 +421,5 @@ StyledWindow {
         source: "dockPanel"
         position: Config.dockPanel.position
         active: DockManager.isShown("dockPanel")
-    }
-
-    component DockEdgeAnchor: PanelWindow {
-        id: edgeWin
-
-        required property string source
-        required property string position
-        required property bool active
-
-        visible: edgeWin.active
-        WlrLayershell.namespace: "dock"
-        WlrLayershell.layer: WlrLayer.Bottom
-        WlrLayershell.exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-        color: "transparent"
-        mask: Region {}
-        implicitWidth: 1
-        implicitHeight: 1
-
-        anchors {
-            left: edgeWin.position === "left" || edgeWin.position === "top" || edgeWin.position === "bottom"
-            right: edgeWin.position === "right" || edgeWin.position === "top" || edgeWin.position === "bottom"
-            top: edgeWin.position === "top" || edgeWin.position === "left" || edgeWin.position === "right"
-            bottom: edgeWin.position === "bottom" || edgeWin.position === "left" || edgeWin.position === "right"
-        }
-
-        onVisibleChanged: {
-            if (edgeWin.visible)
-                DockManager.minimizeGeometriesDirty(edgeWin.screen.name, edgeWin.source);
-        }
-
-        Component.onCompleted: DockManager.registerMinimizeAnchor(edgeWin.screen.name, edgeWin.source, anchorItem)
-        Component.onDestruction: DockManager.registerMinimizeAnchor(edgeWin.screen.name, edgeWin.source, null)
-
-        Item {
-            id: anchorItem
-
-            anchors.fill: parent
-        }
-    }
-
-    component PanelBg: BlobRect {
-        required property Item panel
-        property real deformAmount: 0.15
-
-        group: panel.visible ? blobGroup : null
-        visible: panel.visible
-        x: panel.x + panels.leftMargin
-        y: panel.y + panels.topMargin
-        implicitWidth: panel.width
-        implicitHeight: panel.height
-        radius: Surface.panelRounding
-        deformScale: (GlobalConfig.appearance.blurMask || !GlobalConfig.appearance.transparency.enabled) ? ((deformAmount * Config.appearance.deformScale) / 10000) : 0
-        Config.screen: root.screen.name
     }
 }

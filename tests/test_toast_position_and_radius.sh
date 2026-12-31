@@ -12,6 +12,8 @@ PANELS="$REPO_ROOT/shell/modules/drawers/Panels.qml"
 PAGE="$REPO_ROOT/shell/modules/nexus/pages/services/ToastPreferencesPage.qml"
 SCHEMA="$REPO_ROOT/shell/plugin/src/Caelestia/Config/utilitiesconfig.hpp"
 WINDOW="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
+BACKGROUNDS="$REPO_ROOT/shell/modules/drawers/PanelBackgrounds.qml"
+OVERVIEW="$REPO_ROOT/shell/modules/drawers/OverviewWallpaper.qml"
 
 check_corner() { check_js "$1" "$CORNER" Corner "$2"; }
 
@@ -85,9 +87,9 @@ test_the_drawer_frame_and_its_surface_share_one_radius() {
         "the radius has a single owner"
     assert_eq "1" "$(find "$WINDOW" -type f -exec grep -c 'readonly property real borderRounding' {} \;)" \
         "and it is defined once"
-    assert_eq "yes" "$([[ "$(find "$WINDOW" -type f -exec grep -c 'radius: root.borderRounding' {} \;)" -ge 2 ]] && echo yes || echo no)" \
+    assert_eq "yes" "$([[ "$(cat "$BACKGROUNDS" "$OVERVIEW" | grep -c 'radius: root.win.borderRounding')" -ge 2 ]] && echo yes || echo no)" \
         "the frame and the surface both read it, so they cannot disagree"
-    assert_file_contains "$WINDOW" 'radius: Tokens.rounding.extraLarge' \
+    assert_file_contains "$BACKGROUNDS" 'radius: Tokens.rounding.extraLarge' \
         "the island keeps the corner of an island"
 }
 

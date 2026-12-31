@@ -45,7 +45,7 @@ test_the_stack_takes_one_room_measurement() {
 
 test_the_two_panels_are_kept_out_of_one_blob_once() {
     local window
-    window="$(cat "$WINDOW")"
+    window="$(cat "$REPO_ROOT/shell/modules/drawers/PanelBackgrounds.qml")"
 
     assert_contains "$window" 'exclude: [utilsBg, popoutBg]' \
         "a notification background must not bridge into the drawer's behind it, or a popout over it"

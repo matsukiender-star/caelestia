@@ -28,7 +28,7 @@ if (!match) {
 const body = match[1];
 const paddingFor = (windows) => {
     const root = {
-        focusGrabState: { active: false },
+        focusGrab: { active: false },
         panels: { popouts: { isDetached: false } },
         monitor: { name: "HDMI-A-2" }
     };
@@ -62,8 +62,8 @@ const paddingFor = (windows) => {
         session: { enabled: false, dragThreshold: 20 },
         sidebar: { enabled: true, dragThreshold: 30 }
     };
-    return new Function("DesktopPort", "Config", "monitor", "focusGrabState", "panels", body)(
-        DesktopPort, Config, root.monitor, root.focusGrabState, root.panels);
+    return new Function("DesktopPort", "Config", "monitor", "focusGrab", "panels", body)(
+        DesktopPort, Config, root.monitor, root.focusGrab, root.panels);
 };
 
 assert.strictEqual(paddingFor([]), 50, "an empty desktop keeps the edge drag band");

@@ -19,6 +19,7 @@ MENU="$DESKTOP/DesktopIconContextMenu.qml"
 CONTROLS_MENU="$REPO_ROOT/shell/components/controls/Menu.qml"
 LAYOUT="$REPO_ROOT/shell/services/DesktopLayout.qml"
 WINDOW="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
+MENUS="$REPO_ROOT/shell/modules/drawers/DesktopMenus.qml"
 WIDGETS="$DESKTOP/desktopicons/widgets"
 
 function_body() {
@@ -154,9 +155,9 @@ test_the_panel_opens_away_from_the_widget_it_edits() {
 }
 
 test_the_panel_is_in_the_window_s_input_mask() {
-    assert_file_contains "$WINDOW" 'readonly property var desktopPopups: [viewOptions, widgetGallery, widgetSettings]' "the panels report being open through one list"
-    assert_file_contains "$WINDOW" 'root.desktopPopups.some(popup => popup.open)' "and the window asks all of them at once"
-    assert_file_contains "$WINDOW" 'root.desktopMenus.some(menu => menu.expanded)' "the desktop's menus the same way"
+    assert_file_contains "$MENUS" 'readonly property bool popupOpen: [viewOptions, widgetGallery, widgetSettings].some(popup => popup.open)' "the panels report being open through one list"
+    assert_file_contains "$WINDOW" 'desktopMenus.menuOpen || desktopMenus.popupOpen' "and the window asks all of them at once"
+    assert_file_contains "$MENUS" '.some(menu => menu.expanded)' "the desktop's menus the same way"
 }
 
 test_the_panel_is_only_as_tall_as_its_fields() {
@@ -252,7 +253,7 @@ test_the_sticker_plays_an_animated_image() {
 }
 
 test_the_panel_requests_keyboard_focus_when_open() {
-    assert_file_contains "$WINDOW" 'readonly property bool wantsKeyboard: panels.wantsKeyboard || widgetSettings.open' "the window must request keyboard focus while widget settings are open"
+    assert_file_contains "$WINDOW" 'readonly property bool wantsKeyboard: panels.wantsKeyboard || desktopMenus.wantsKeyboard' "the window must request keyboard focus while widget settings are open"
 }
 
 test_image_file_dialog_uses_valid_extensions() {
@@ -288,7 +289,7 @@ test_settings_are_reachable_from_the_card_and_the_menu() {
     assert_contains "$(function_body "$WIDGETS_QML" openWidgetSettings)" 'DesktopLayout.widgetSettingsRequested(' "the screen must not open the panel itself"
     assert_contains "$(function_body "$KEYBOARD_QML" editModeKey)" 'openWidgetSettings(picked[0])' "a picked widget must open its settings from the keyboard too"
     assert_file_contains "$MENU" 'onClicked: root.controller?.widgetActions.openWidgetSettings(root.firstKey)' "the widget's menu must offer the same panel"
-    assert_file_contains "$WINDOW" 'widgetSettings.openAt(rect, id)' "one panel per screen must follow the request"
+    assert_file_contains "$MENUS" 'widgetSettings.openAt(rect, id)' "one panel per screen must follow the request"
 }
 
 test_the_panel_goes_when_what_it_edits_goes() {
@@ -336,7 +337,7 @@ test_a_second_right_click_closes_and_reopens_the_desktop_menu() {
     assert_file_not_contains "$menu" 'replayReveal' "replaying the reveal leaves the old panel on screen"
     assert_file_contains "$CONTROLS_MENU" 'rightClickReposition ? Qt.LeftButton | Qt.RightButton' "the catcher must take the right button, or the click never reaches the menu"
     assert_file_contains "$CONTROLS_MENU" 'rightClickedAt(mouse.x, mouse.y)' "and report where it happened"
-    assert_file_contains "$WINDOW" 'desktopContextMenu.reopen()' "the window asks the open menu to reopen at the new spot"
+    assert_file_contains "$MENUS" 'desktopContextMenu.reopen()' "the window asks the open menu to reopen at the new spot"
 }
 
 run_tests

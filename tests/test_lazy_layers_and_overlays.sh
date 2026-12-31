@@ -28,10 +28,10 @@ test_edit_mode_overlay_is_lazy_loaded_and_lockfrost_removed() {
 
 test_content_window_gates_shadow_layer() {
     local cw_src
-    cw_src="$(cat "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
+    cw_src="$(cat "$SHELL_DIR/modules/drawers/PanelBackgrounds.qml")"
 
-    assert_contains "$cw_src" 'layer.enabled: root.shadowOpacity > 0.01' \
-        "ContentWindow layoutContainer layer must disable when shadowOpacity is zero"
+    assert_contains "$cw_src" 'layer.enabled: root.win.shadowOpacity > 0.01' \
+        "the panel background layer must disable when shadowOpacity is zero"
 }
 
 test_only_background_instantiates_desktop_wallpaper() {
@@ -42,17 +42,17 @@ test_only_background_instantiates_desktop_wallpaper() {
     assert_eq "$expected" "$callers" \
         "only Background.qml may instantiate the full desktop Wallpaper component"
 
-    cw_src="$(cat "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
+    cw_src="$(cat "$SHELL_DIR/modules/drawers/OverviewWallpaper.qml")"
     assert_contains "$cw_src" 'id: wallpaperLoader' \
-        "ContentWindow overview must keep wallpaperLoader"
+        "the overview wallpaper must keep wallpaperLoader"
     local loader
-    loader="$(sed -n '/id: wallpaperLoader/,/^        }/p' "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
-    assert_contains "$loader" 'active: visibilities.overview || overviewWallpaperLayer.opacity > 0' \
+    loader="$(sed -n '/id: wallpaperLoader/,/^    }/p' "$SHELL_DIR/modules/drawers/OverviewWallpaper.qml")"
+    assert_contains "$loader" 'active: root.visibilities.overview || root.opacity > 0' \
         "Overview should keep its resources only through the fade"
     assert_contains "$loader" 'id: overviewBlurMask' "the loader must own the mask"
     assert_contains "$loader" 'source: overviewWallpaperSource' "the loader must own the blur"
     assert_not_contains "$cw_src" 'Wallpaper {' \
-        "ContentWindow overview must use a lightweight Image instead of Wallpaper"
+        "the overview wallpaper must use a lightweight Image instead of Wallpaper"
 }
 
 test_keepalive_and_bar_layers_gate_on_visible() {
@@ -84,16 +84,16 @@ test_continuous_rotations_use_render_thread_animator() {
 
 test_overview_blur_max_is_configurable_and_layer_gated() {
     local cw_src panel_src cfg_src
-    cw_src="$(cat "$SHELL_DIR/modules/drawers/ContentWindow.qml")"
+    cw_src="$(cat "$SHELL_DIR/modules/drawers/OverviewWallpaper.qml")"
     panel_src="$(cat "$SHELL_DIR/modules/nexus/pages/panels/OverviewPanel.qml")"
     cfg_src="$(cat "$SHELL_DIR/plugin/src/Caelestia/Config/overviewconfig.hpp")"
 
     assert_contains "$cfg_src" 'CONFIG_PROPERTY(int, blurMax, 32)' \
         "OverviewConfig must define blurMax with default 32"
     assert_contains "$cw_src" 'blurMax: Config.overview.blurMax' \
-        "ContentWindow overview MultiEffect must bind blurMax to Config.overview.blurMax"
+        "the overview wallpaper MultiEffect must bind blurMax to Config.overview.blurMax"
     assert_contains "$cw_src" 'layer.enabled: visible && Config.overview.disableWallpaperBlur' \
-        "overviewWallpaperLayer must skip redundant group layer when full blur is active"
+        "the overview wallpaper must skip redundant group layer when full blur is active"
     assert_contains "$panel_src" 'setting: "blurMax"' \
         "OverviewPanel must expose a StepperRow for blurMax"
 }

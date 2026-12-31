@@ -9,7 +9,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LAUNCHER_WRAPPER="$REPO_ROOT/shell/modules/launcher/Wrapper.qml"
 LAUNCHER_CONTENT="$REPO_ROOT/shell/modules/launcher/Content.qml"
 PANELS="$REPO_ROOT/shell/modules/drawers/Panels.qml"
-CONTENT_WINDOW="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
+BACKGROUNDS="$REPO_ROOT/shell/modules/drawers/PanelBackgrounds.qml"
 BLOB_FRAG="$REPO_ROOT/shell/plugin/src/Caelestia/Blobs/shaders/blob.frag"
 CACHING_IMAGE="$REPO_ROOT/shell/components/images/CachingImage.qml"
 USER_AVATAR_HPP="$REPO_ROOT/shell/plugin/src/Caelestia/Services/useravatar.hpp"
@@ -37,7 +37,7 @@ test_launcher_collapses_to_bottom_and_handles_os_logo() {
         "Panels must use launcher.collapsesToBottom to avoid double-collapsing on top bar + bottom dock"
     assert_not_contains "$panels" \
         '5 * offsetScale' \
-        "edge tuck must live in ContentWindow PanelBg instead of being duplicated in Panels.qml"
+        "edge tuck must live in PanelBackgrounds instead of being duplicated in Panels.qml"
 }
 
 test_launcher_avatar_gates_layers_image_and_fallback() {
@@ -59,17 +59,17 @@ test_launcher_avatar_gates_layers_image_and_fallback() {
 
 test_panel_bg_applies_uniform_tuck_and_deform() {
     local window
-    window="$(cat "$CONTENT_WINDOW")"
+    window="$(cat "$BACKGROUNDS")"
 
     local dash_block launcher_block popout_block
-    dash_block="$(awk '/id: dashBg/,/}/' "$CONTENT_WINDOW")"
-    launcher_block="$(awk '/id: launcherBg/,/}/' "$CONTENT_WINDOW")"
-    popout_block="$(awk '/id: popoutBg/,/implicitHeight:/' "$CONTENT_WINDOW")"
+    dash_block="$(awk '/id: dashBg/,/}/' "$BACKGROUNDS")"
+    launcher_block="$(awk '/id: launcherBg/,/}/' "$BACKGROUNDS")"
+    popout_block="$(awk '/id: popoutBg/,/implicitHeight:/' "$BACKGROUNDS")"
 
     assert_contains "$dash_block" 'deformAmount: 0.1' \
         "dashBg keeps constant deformAmount 0.1"
     assert_contains "$dash_block" \
-        'y: panel.y + panels.topMargin - (panels.dashboard.hasEdgePanelTop ? 5 * panels.dashboard.offsetScale : 0)' \
+        'y: panel.y + root.panels.topMargin - (root.panels.dashboard.hasEdgePanelTop ? 5 * root.panels.dashboard.offsetScale : 0)' \
         "dashBg tucks 5px into a top edge panel while closing"
 
     assert_contains "$launcher_block" 'deformAmount: 0.1' \
@@ -77,32 +77,32 @@ test_panel_bg_applies_uniform_tuck_and_deform() {
     assert_not_contains "$launcher_block" 'offsetScale > 0 ?' \
         "launcherBg deformAmount must not zero out while open"
     assert_contains "$launcher_block" \
-        'y: panel.y + panels.topMargin + (panels.launcher.vAnchor === "top" ? -5 : (panels.launcher.vAnchor === "bottom" ? 5 : 0)) * panels.launcher.offsetScale' \
+        'y: panel.y + root.panels.topMargin + (root.panels.launcher.vAnchor === "top" ? -5 : (root.panels.launcher.vAnchor === "bottom" ? 5 : 0)) * root.panels.launcher.offsetScale' \
         "launcherBg tucks 5px into top/bottom edge while closing"
 
     assert_contains "$popout_block" \
-        'deformAmount: connectedToSidebar ? 0.03 : (panels.popouts.isDetached ? 0.05 : 0.1)' \
+        'deformAmount: connectedToSidebar ? 0.03 : (root.panels.popouts.isDetached ? 0.05 : 0.1)' \
         "popoutBg uses consistent deformAmount 0.1 for standard popouts"
     assert_contains "$popout_block" \
-        'readonly property real closeTuck: (panels.popouts.isDetached ? 0 : ((activePanel === dockPanel || activePanel.isIsland) ? Config.border.smoothing + 10 : Config.border.smoothing / 4)) * panels.popoutsWrapper.offsetScale' \
+        'readonly property real closeTuck: (root.panels.popouts.isDetached ? 0 : ((activePanel === root.dockPanel || activePanel.isIsland) ? Config.border.smoothing + 10 : Config.border.smoothing / 4)) * root.panels.popoutsWrapper.offsetScale' \
         "popoutBg scales tuck by host type (BlobRect vs BlobInvertedRect)"
     assert_contains "$popout_block" \
         'const tuck = popoutBg.closeTuck;' \
         "popoutBg reuses closeTuck on x and y"
     assert_contains "$popout_block" \
-        'return baseX - panels.popoutsWrapper.width * shift - tuck;' \
+        'return baseX - root.panels.popoutsWrapper.width * shift - tuck;' \
         "left popoutBg tucks left into the edge panel"
     assert_contains "$popout_block" \
         'return baseX + tuck;' \
         "right popoutBg tucks right into the edge panel"
     assert_contains "$popout_block" \
-        'return baseY - panels.popoutsWrapper.height * shift - tuck;' \
+        'return baseY - root.panels.popoutsWrapper.height * shift - tuck;' \
         "top popoutBg tucks up into the edge panel"
     assert_contains "$popout_block" \
         'return (connectedToSidebar ? baseY - Tokens.spacing.extraLarge - 10 : baseY) + tuck;' \
         "bottom popoutBg tucks down into the edge panel"
     assert_contains "$window" 'deformAmount: 0.1' \
-        "ContentWindow defines the unified deformAmount"
+        "PanelBackgrounds defines the unified deformAmount"
 }
 
 test_blob_shader_preserves_full_fillet_flare() {

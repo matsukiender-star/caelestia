@@ -919,15 +919,15 @@ test_the_box_is_the_size_its_cells_are() {
         "so the box opens at that margin instead of at a panel's, and does not shrink to it mid-animation"
     assert_file_contains "$popouts_content" 'fadeType: Anim.DefaultSpatial' \
         "and its icons fade in on the same curve as the frame that is opening around them"
-    local content_window="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
-    assert_file_contains "$content_window" 'readonly property bool isFloatingTray: panels.popouts.currentName === "trayOverflow"' \
+    local backgrounds="$REPO_ROOT/shell/modules/drawers/PanelBackgrounds.qml"
+    assert_file_contains "$backgrounds" 'readonly property bool isFloatingTray: root.panels.popouts.currentName === "trayOverflow"' \
         "the box uses popoutBg in blobGroup with a floating inset when open"
-    assert_file_contains "$content_window" 'exclude: connectedToSidebar ? [sidebarBg] : (isFloatingTray && bar.isIsland && panels.popoutsWrapper.offsetScale <= 0.08 ? [islandBarBg] : [])' \
+    assert_file_contains "$backgrounds" 'exclude: connectedToSidebar ? [sidebarBg] : (isFloatingTray && root.bar.isIsland && root.panels.popoutsWrapper.offsetScale <= 0.08 ? [islandBarBg] : [])' \
         "keeping it detached from the bar while open and morphing into the bar when opening or closing"
     local clip_wrapper="$REPO_ROOT/shell/modules/bar/popouts/ClipWrapper.qml"
     assert_file_contains "$clip_wrapper" 'readonly property real floatingGap:' \
         "pushing the floating tray box past blobGroup smoothing when open"
-    assert_file_contains "$content_window" 'vAnchor: popoutBg.isFloatingTray ? "none" : panels.popoutsWrapper.vAnchor' \
+    assert_file_contains "$REPO_ROOT/shell/modules/drawers/BlurRegions.qml" 'vAnchor: root.backgrounds.popout.isFloatingTray ? "none" : root.panels.popoutsWrapper.vAnchor' \
         "blurring all four rounded corners of the floating box"
     local wrapper="$REPO_ROOT/shell/modules/bar/popouts/Wrapper.qml"
     assert_file_contains "$wrapper" 'readonly property bool blocksHoverNames: hasCurrent && !currentOwnsSurface && currentName !== "trayOverflow"' \

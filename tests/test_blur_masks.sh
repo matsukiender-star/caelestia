@@ -7,7 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BLUR_DIR="$REPO_ROOT/shell/modules/drawers/blur"
-CONTENT_WINDOW="$REPO_ROOT/shell/modules/drawers/ContentWindow.qml"
+BLUR_REGIONS="$REPO_ROOT/shell/modules/drawers/BlurRegions.qml"
 
 test_blur_mask_is_one_native_rounded_region() {
     local qml
@@ -61,12 +61,12 @@ test_blur_inverted_corners_use_native_ellipse_fillets() {
 test_rounded_region_helper_serves_the_corner_cutout() {
     local helper content appearance
     helper="$(cat "$BLUR_DIR/RoundedRegion.qml")"
-    content="$(cat "$CONTENT_WINDOW")"
+    content="$(cat "$BLUR_REGIONS")"
     appearance="$(cat "$REPO_ROOT/shell/modules/nexus/pages/wallandstyle/AppearancePage.qml")"
 
     assert_contains "$helper" "readonly property real rTL: Math.min(rTop, rLeft)" "the helper computes the effective corner radii"
     assert_contains "$helper" "topLeftRadius: (active && rTL >= 1) ? rTL : 0" "the helper uses native Region radii"
-    assert_contains "$content" "RoundedRegion {" "ContentWindow uses the rounded Region for its corner cut-out"
+    assert_contains "$content" "RoundedRegion {" "the blur uses the rounded Region for its corner cut-out"
     assert_contains "$content" "active: GlobalConfig.appearance.blurMask" "the corner cut-out follows the mask setting"
     assert_not_contains "$appearance" "Blur corner quality" "the obsolete blur quality control is removed from settings"
 }
@@ -91,19 +91,19 @@ assert.equal(anchor(0, 630, 1675, "bottom", false), "center", "a launcher not at
 
 test_content_window_blob_drawers_and_context_menu_blur_masks() {
     local qml
-    qml="$(cat "$CONTENT_WINDOW")"
+    qml="$(cat "$BLUR_REGIONS")"
 
     local inverted_count
-    inverted_count="$(printf '%s\n' "$qml" | grep -c 'invertedRadius: .*isIsland ? 0 : Config\.border\.smoothing')"
+    inverted_count="$(printf '%s\n' "$qml" | grep -c -E 'invertedRadius: (root\.fillet|.*isIsland \? 0 : root\.Config\.border\.smoothing)')"
     assert_eq "9" "$inverted_count" "only the 9 blobGroup-attached drawers should set invertedRadius"
 
     local ctx_block
-    ctx_block="$(awk '/target: desktopContextMenu\.visible \? desktopContextMenu\.backgroundItem : null/,/deformMatrix: contextMenuBg\.deformMatrix/' "$CONTENT_WINDOW")"
+    ctx_block="$(awk '/target: root\.contextMenu\.visible \? root\.contextMenu\.backgroundItem : null/,/deformMatrix: root\.backgrounds\.context\.deformMatrix/' "$BLUR_REGIONS")"
     assert_contains "$ctx_block" "radius: Surface.panelRounding" "desktopContextMenu BlurMask must match PanelBg rounding"
     assert_not_contains "$ctx_block" "invertedRadius" "floating desktopContextMenu BlurMask must not set invertedRadius"
 
     local sub_block
-    sub_block="$(awk '/target: desktopContextMenu\.visible && \(desktopContextMenu\.submenuOpen/,/deformMatrix: contextSubmenuBg\.deformMatrix/' "$CONTENT_WINDOW")"
+    sub_block="$(awk '/target: root\.contextMenu\.visible && \(root\.contextMenu\.submenuOpen/,/deformMatrix: root\.backgrounds\.contextSubmenu\.deformMatrix/' "$BLUR_REGIONS")"
     assert_contains "$sub_block" "radius: Surface.panelRounding" "desktopContextMenu submenu BlurMask must match PanelBg rounding"
     assert_not_contains "$sub_block" "invertedRadius" "seamed submenu BlurMask must not set invertedRadius"
 }
