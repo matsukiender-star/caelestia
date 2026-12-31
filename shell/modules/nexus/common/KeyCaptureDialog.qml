@@ -402,7 +402,7 @@ Popup {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: qsTr("Hold Escape to cancel").arg((1.5 * (1 - root.escHoldProgress)).toFixed(1))
+                    text: qsTr("Hold Escape to cancel")
                     color: Colours.palette.m3error
                     font: NexusStyle.secondaryFont
                 }
@@ -441,7 +441,7 @@ Popup {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: qsTr("Hold Enter to accept").arg((1.5 * (1 - root.enterHoldProgress)).toFixed(1))
+                    text: qsTr("Hold Enter to accept")
                     color: Colours.palette.m3primary
                     font: NexusStyle.secondaryFont
                 }
