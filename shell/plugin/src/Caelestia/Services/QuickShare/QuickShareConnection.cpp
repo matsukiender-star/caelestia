@@ -704,6 +704,15 @@ bool QuickShareConnection::openIncomingFile() {
 }
 
 void QuickShareConnection::finishIncomingFile() {
+    if (m_incomingOffset != m_acceptedFileSize) {
+        failTransfer(u"the file ended before the accepted size"_s);
+        return;
+    }
+    if (!m_incomingHandle.flush()) {
+        failTransfer(u"failed to write %1"_s.arg(m_incomingSavedPath));
+        return;
+    }
+
     m_incomingHandle.close();
     m_incomingFilePath = m_incomingSavedPath;
     finishTransfer(true);
