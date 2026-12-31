@@ -92,7 +92,7 @@ Item {
             var dateMatch = dateRegex.exec(itemContent);
 
             if (titleMatch && linkMatch && dateMatch) {
-                var title = titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#039;/g, "'");
+                var title = titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
                 var dateStr = dateMatch[1];
 
                 var dateObj = new Date(dateStr);
