@@ -586,9 +586,7 @@ Item {
             Text {
                 id: badgeLabel
 
-                anchors.fill: parent
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
+                anchors.centerIn: parent
                 visible: !countBadge.asDot
                 text: {
                     const count = delegateItem.badge?.count ?? 0;
