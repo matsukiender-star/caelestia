@@ -15,11 +15,21 @@ Item {
     property var popouts
     property var utilities
     property string activeTab: "notifications"
+    // Tabs load on first use and then stay, so switching back is instant.
+    property bool aiOpened: false
+    property bool newsOpened: false
 
     readonly property bool isBarHorizontal: Config.bar.position === "top" || Config.bar.position === "bottom"
     readonly property bool showPopoutSeparator: isBarHorizontal && root.visibilities.sidebar && popouts && popouts.hasCurrent && popouts.currentName !== "dockhover" && popouts.currentName !== "dockcontext" && popouts.currentName !== "activewindow" && popouts.currentName !== "greeter" && popouts.currentName !== "greetercontext" && popouts.currentName !== "github"
     readonly property bool keepLoaded: (aiLoader.item?.busy ?? false) || Visibilities.openDialogs > 0
     readonly property bool aiEnabled: GlobalConfig.ai.enableAiAssistant && (GlobalConfig.ai.enableOllama || GlobalConfig.ai.enableClaudeCode || GlobalConfig.ai.enableClaude || GlobalConfig.ai.enableOpenai || GlobalConfig.ai.enableGemini || GlobalConfig.ai.enableOpenrouter || GlobalConfig.ai.enableOpencode || GlobalConfig.ai.enableOpencodeGo || GlobalConfig.ai.enableCheaperInference)
+
+    function markTabOpened(): void {
+        if (root.activeTab === "ai")
+            root.aiOpened = true;
+        else if (root.activeTab === "news")
+            root.newsOpened = true;
+    }
 
     function checkAiTab(): void {
         if (!root.aiEnabled && root.activeTab === "ai") {
@@ -36,8 +46,10 @@ Item {
             Visibilities.initialSidebarTab = "";
         }
         checkAiTab();
+        markTabOpened();
     }
     onActiveTabChanged: {
+        markTabOpened();
         if (root.visibilities.sidebar)
             Visibilities.lastSidebarTab = activeTab;
     }
@@ -258,31 +270,30 @@ Item {
                     Loader {
                         id: aiLoader
 
-                        property bool hasBeenActive: false
-
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
                         width: parent.width
                         x: root.activeTab === "ai" ? 0 : (indicator.activeIndex < 1 ? width : -width)
                         opacity: root.activeTab === "ai" ? 1 : 0
                         visible: opacity > 0
-                        active: hasBeenActive || root.activeTab === "ai"
+                        active: root.aiOpened
                         sourceComponent: AiAssistant {
                             anchors.fill: parent
                         }
-                        onActiveChanged: if (active) hasBeenActive = true
 
                         Behavior on x { Anim { type: Anim.DefaultSpatial } }
                         Behavior on opacity { Anim { type: Anim.DefaultSpatial } }
                     }
 
-                    News {
+                    Loader {
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
                         width: parent.width
                         x: root.activeTab === "news" ? 0 : width
                         opacity: root.activeTab === "news" ? 1 : 0
                         visible: opacity > 0
+                        active: root.newsOpened
+                        sourceComponent: News {}
 
                         Behavior on x { Anim { type: Anim.DefaultSpatial } }
                         Behavior on opacity { Anim { type: Anim.DefaultSpatial } }

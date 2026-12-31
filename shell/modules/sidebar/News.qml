@@ -12,7 +12,18 @@ import qs.utils
 Item {
     id: root
 
-    property bool isFetching: false
+    property var request: null
+    readonly property bool isFetching: root.request !== null
+
+    readonly property var feeds: ({
+            fedora: "https://fedoramagazine.org/feed/",
+            arch: "https://archlinux.org/feeds/news/",
+            ubuntu: "https://ubuntu.com/blog/feed",
+            debian: "https://www.debian.org/News/news.en.rss",
+            opensuse: "https://news.opensuse.org/feed/"
+        })
+    // A derivative without its own feed reads the one of the distro it is built on.
+    readonly property string distroId: [SysInfo.osId, ...SysInfo.osIdLike].find(id => id in root.feeds) ?? "arch"
     property string errorMessage: ""
 
     readonly property color cBgHigh: Colours.tPalette.m3surfaceContainerHigh
@@ -21,7 +32,7 @@ Item {
     readonly property color cOnSurfaceVariant: Colours.palette.m3onSurfaceVariant
     readonly property color cError: Colours.palette.m3error
     readonly property string newsTitle: {
-        switch (root._distroId) {
+        switch (root.distroId) {
         case "fedora":
             return qsTr("Fedora News");
         case "ubuntu":
@@ -36,69 +47,30 @@ Item {
     }
 
     Component.onCompleted: fetchNews()
-
-    function newsFeedUrl() {
-        var process = Qt.createQmlObject(
-            'import QtQuick\n' +
-            'import Quickshell.Io\n' +
-            'Process {\n' +
-            '    id: p\n' +
-            '    command: ["sh", "-c", \'. /etc/os-release 2>/dev/null && echo "$ID"\']\n' +
-            '    stdout: StdioCollector { }\n' +
-            '}', root, "osReleaseProc");
-        return process;
+    // The answer can arrive after the sidebar closed and took this page with it.
+    Component.onDestruction: {
+        const pending = root.request;
+        root.request = null;
+        pending?.abort();
     }
 
-    property string _distroId: ""
+    function fetchNews(): void {
+        if (root.request)
+            return;
 
-    function fetchNews() {
-        if (isFetching) return;
-        isFetching = true;
-        errorMessage = "";
+        root.errorMessage = "";
 
-        var feedUrl = "https://archlinux.org/feeds/news/";
-        if (_distroId === "") {
-            var proc = newsFeedUrl();
-            if (proc && proc.stdout) {
-                proc.stdout.streamFinished.connect(function() {
-                    var id = (proc.stdout.text || "").trim();
-                    _distroId = id;
-                    doFetch(id);
-                    if (proc) proc.destroy();
-                });
-                proc.running = true;
+        const xhr = new XMLHttpRequest();
+        root.request = xhr;
+        xhr.open("GET", root.feeds[root.distroId]);
+        xhr.onreadystatechange = () => {
+            if (xhr.readyState !== XMLHttpRequest.DONE || root.request !== xhr)
                 return;
-            }
-        }
-        doFetch(_distroId);
-    }
-
-    function doFetch(distroId) {
-        var feedUrl = "https://archlinux.org/feeds/news/";
-        var feedMap = {
-            "fedora": "https://fedoramagazine.org/feed/",
-            "arch": "https://archlinux.org/feeds/news/",
-            "cachyos": "https://archlinux.org/feeds/news/",
-            "endeavouros": "https://archlinux.org/feeds/news/",
-            "manjaro": "https://archlinux.org/feeds/news/",
-            "ubuntu": "https://ubuntu.com/blog/feed",
-            "debian": "https://www.debian.org/News/news.en.rss",
-            "opensuse": "https://news.opensuse.org/feed/",
-        };
-        if (feedMap[distroId])
-            feedUrl = feedMap[distroId];
-
-        var xhr = new XMLHttpRequest();
-        xhr.open("GET", feedUrl);
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === XMLHttpRequest.DONE) {
-                isFetching = false;
-                if (xhr.status === 200) {
-                    parseNews(xhr.responseText);
-                } else {
-                    errorMessage = qsTr("Failed to fetch news (Status: %1)").arg(xhr.status);
-                }
-            }
+            root.request = null;
+            if (xhr.status === 200)
+                root.parseNews(xhr.responseText);
+            else
+                root.errorMessage = qsTr("Failed to fetch news (Status: %1)").arg(xhr.status);
         };
         xhr.send();
     }
@@ -162,7 +134,7 @@ Item {
 
             IconButton {
                 icon: "refresh"
-                onClicked: fetchNews()
+                onClicked: root.fetchNews()
             }
         }
 
