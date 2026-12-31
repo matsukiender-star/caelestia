@@ -87,7 +87,7 @@ test_the_shell_tells_its_own_recording_from_a_foreign_recorder() {
         "only caelestia-record's own recording carries its IPC socket argument"
     assert_contains "$qml" 'root.blocked = (code === 2)' \
         "an external gpu-screen-recorder blocks new recordings instead of reading as a live one"
-    assert_contains "$qml" 'if (root.blocked)' \
+    assert_contains "$qml" '} else if (root.needsStart && root.blocked) {' \
         "start requests are dropped while another recorder holds the capture session"
     assert_contains "$capture" 'disabled: Recorder.blocked' \
         "the record button is disabled while another recorder is running"

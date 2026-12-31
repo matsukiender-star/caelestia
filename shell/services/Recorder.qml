@@ -17,8 +17,8 @@ Singleton {
     // launched from elsewhere) holds the capture session, so a recording cannot start.
     property bool blocked: false
     readonly property bool probing: running || needsStart || needsStop || needsPause || _starting
-    // Claimed by UI that is showing the recorder state, so the probe can poll
-    // quickly while someone is watching it and slowly when nobody is.
+    // Claimed by UI that is showing the recorder state, so the probe only polls while
+    // someone is watching it or there is a recording to follow.
     property int refCount: 0
     property bool needsStart
     property list<string> startArgs
@@ -27,6 +27,7 @@ Singleton {
     // A start can block on a region selection before the recorder exists, so
     // keep the probe quick until it appears or the selection is abandoned.
     property bool _starting: false
+    property bool _watching: false
 
     function start(extraArgs = []): void {
         root.startRecording(extraArgs);
@@ -39,10 +40,6 @@ Singleton {
     // Asking for a recording starts a fresh clock; a recording that was already live
     // before the shell started keeps the elapsed time the persisted state holds.
     function startRecording(args: var): void {
-        if (root.blocked) {
-            root.notifyBlocked();
-            return;
-        }
         props.elapsed = 0;
         props.paused = false;
         needsStart = true;
@@ -92,6 +89,7 @@ Singleton {
         // this shell did not start is holding the capture session; 1: nothing is running.
         // Only caelestia-record's own recording carries its IPC socket argument.
         command: ["bash", "-c", `
+mkdir -p "$HOME/.local/state/caelestia/record"
 pids=$(pidof gpu-screen-recorder 2>/dev/null) || exit 1
 own=0
 foreign=0
@@ -108,6 +106,7 @@ done
 exit 1
 `]
         onExited: code => { // qmllint disable signal-handler-parameters
+            root._watching = true;
             let isRunning = (code === 0);
             root.blocked = (code === 2);
 
@@ -130,7 +129,11 @@ exit 1
                     Launch.exec([root.recordBin, "--pause"]);
                     props.paused = !props.paused;
                 }
-            } else if (root.needsStart && !root.blocked) {
+            } else if (root.needsStart && root.blocked) {
+                root._starting = false;
+                startGrace.stop();
+                root.notifyBlocked();
+            } else if (root.needsStart) {
                 Launch.exec([root.recordBin, ...root.startArgs]);
             }
 
@@ -140,10 +143,25 @@ exit 1
         }
     }
 
+    // A recording started outside the shell, from a terminal for one, shows up as this file.
+    // The first probe makes sure its directory is there to be watched.
+    FileView {
+        path: root._watching ? `${Paths.home}/.local/state/caelestia/record/recorder.pid` : ""
+        watchChanges: true
+        printErrors: false
+        onFileChanged: {
+            reload();
+            root.probeRecording();
+            probeSoon.restart();
+        }
+    }
+
+    Component.onCompleted: root.probeRecording()
+
     Timer {
-        interval: root.probing || root.refCount > 0 ? 500 : 10000
+        interval: 500
         repeat: true
-        running: true
+        running: root.probing || root.refCount > 0
         triggeredOnStart: true
         onTriggered: {
             if (!checkProc.running) {
