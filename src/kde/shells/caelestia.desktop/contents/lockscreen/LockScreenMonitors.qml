@@ -56,6 +56,10 @@ QtObject {
         // session locked with no prompt.
         if (!root.hasOutputInfo || root.targetOutputName.length === 0)
             return true;
+        // The layout is read once: unplugging the chosen monitor afterwards would leave
+        // the prompt on a screen that is no longer there.
+        if (!Qt.application.screens.some(screen => root.outputNameAt(screen.name, screen.virtualX, screen.virtualY) === root.targetOutputName))
+            return true;
         const here = root.outputNameAt(screenName, screenX, screenY);
         return here.length === 0 || here === root.targetOutputName;
     }

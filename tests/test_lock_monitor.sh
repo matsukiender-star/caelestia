@@ -101,6 +101,8 @@ test_monitor_resolution_is_shared_once_per_greeter() {
         "only the chosen output reports itself as the lock screen output"
     assert_contains "$monitors" 'if (!root.hasOutputInfo || root.targetOutputName.length === 0)' \
         "an unreadable layout or missing target falls back to showing the prompt everywhere"
+    assert_contains "$monitors" 'if (!Qt.application.screens.some(' \
+        "and so does a target whose monitor was unplugged while locked"
 }
 
 test_the_greeter_view_picks_its_output_and_wallpaper() {
