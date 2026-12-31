@@ -458,8 +458,11 @@ void ClipboardManager::clearHistory() {
     if (m_listProc && m_listProc->state() != QProcess::NotRunning) {
         m_listProc->kill();
         m_listProc->waitForFinished(200);
-        m_listProc->deleteLater();
-        m_listProc = nullptr;
+        // Its finished handler runs during the wait and has already let go of it.
+        if (m_listProc) {
+            m_listProc->deleteLater();
+            m_listProc = nullptr;
+        }
     }
 
     if (m_wipeProc && m_wipeProc->state() != QProcess::NotRunning) {
