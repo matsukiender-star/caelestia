@@ -2,21 +2,11 @@
 
 CONFIG_FILE="$HOME/.config/caelestia/shell.json"
 
-if [[ -f "$CONFIG_FILE" ]]; then
-    if grep -q '"wallpaperFillMode":' "$CONFIG_FILE"; then
-        sed -i 's/"wallpaperFillMode": [0-9]*/"wallpaperFillMode": 2/g' "$CONFIG_FILE"
-    else
-        sed -i '/"background": {/a \        "wallpaperFillMode": 2,' "$CONFIG_FILE"
-    fi
-else
-    mkdir -p "$(dirname "$CONFIG_FILE")"
-    cat <<EOF > "$CONFIG_FILE"
-{
-    "background": {
-        "wallpaperFillMode": 2
-    }
-}
-EOF
+mkdir -p "$(dirname "$CONFIG_FILE")"
+[[ -s "$CONFIG_FILE" ]] || echo '{}' >"$CONFIG_FILE"
+if ! updated=$(jq '.background.wallpaperFillMode = 2' "$CONFIG_FILE") || ! printf '%s\n' "$updated" >"$CONFIG_FILE.tmp" || ! mv "$CONFIG_FILE.tmp" "$CONFIG_FILE"; then
+    echo "StartupTasks: Could not set wallpaperFillMode in $CONFIG_FILE" >&2
+    exit 1
 fi
 
 echo "StartupTasks: Set Caelestia wallpaperFillMode to 2"
