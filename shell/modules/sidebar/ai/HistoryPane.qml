@@ -654,7 +654,10 @@ Item {
         readonly property int clearableCount: root.total - root.pinnedCount
         readonly property string clearIdleLabel: root.pinnedCount > 0 ? qsTr("Clear unpinned") : qsTr("Clear all")
         readonly property string clearHoldLabel: qsTr("Hold to clear")
-        readonly property real buttonWidth: Math.max(clearAllIcon.implicitWidth + Tokens.spacing.small + Math.max(idleLabelMetrics.advanceWidth, holdLabelMetrics.advanceWidth), newChatLayout.implicitWidth) + Tokens.padding.large * 2
+        readonly property real newChatWidth: newChatLayout.implicitWidth + Tokens.padding.large * 2
+        readonly property real buttonWidth: Math.max(clearAllIcon.implicitWidth + Tokens.spacing.small + Math.max(idleLabelMetrics.advanceWidth, holdLabelMetrics.advanceWidth) + Tokens.padding.large * 2, newChatWidth)
+        // Long translations must not push the second button past the edge.
+        readonly property real clearWidth: Math.min(buttonWidth, width - newChatWidth - spacing * 2)
 
         anchors.bottom: parent.bottom
         anchors.left: parent.left
@@ -684,7 +687,7 @@ Item {
             property real holdProgress: 0
             property bool showHoldHint: false
 
-            Layout.preferredWidth: historyActions.buttonWidth
+            Layout.preferredWidth: historyActions.clearWidth
             Layout.preferredHeight: 32
             radius: Tokens.rounding.full
             visible: historyActions.clearableCount > 0
@@ -759,6 +762,8 @@ Item {
                     text: clearAllButton.holding || clearAllButton.showHoldHint ? historyActions.clearHoldLabel : historyActions.clearIdleLabel
                     color: clearAllButton.holding ? Colours.palette.m3onErrorContainer : Colours.palette.m3error
                     font: Tokens.font.body.small
+                    elide: Text.ElideRight
+                    Layout.maximumWidth: clearAllButton.width - clearAllIcon.implicitWidth - Tokens.spacing.small - Tokens.padding.medium * 2
                 }
             }
 
@@ -775,7 +780,7 @@ Item {
         StyledRect {
             id: newChatButton
 
-            Layout.preferredWidth: historyActions.buttonWidth
+            Layout.preferredWidth: clearAllButton.visible ? Math.min(historyActions.buttonWidth, historyActions.width - historyActions.clearWidth - historyActions.spacing * 2) : historyActions.buttonWidth
             Layout.preferredHeight: 32
             radius: Tokens.rounding.full
             color: Colours.palette.m3primaryContainer
