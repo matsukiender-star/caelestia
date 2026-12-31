@@ -17,7 +17,6 @@
 #include <sstream>
 #include <poll.h>
 #include <string>
-#include <sys/ioctl.h>
 #include <sys/socket.h>
 #include <sys/random.h>
 #include <sys/stat.h>
@@ -365,6 +364,112 @@ int wait_status_to_exit(int status) {
     return 1;
 }
 
+// Answers sudo's one password question. sudo asks through a helper that reads a pipe in a
+// private directory, so the password never shares a channel with the command's input: a
+// sudo that needs none (a face, a fingerprint, a NOPASSWD rule) simply does not ask.
+class Askpass {
+public:
+    ~Askpass() {
+        if (m_dir.empty())
+            return;
+        unlink((m_dir + "/password").c_str());
+        unlink((m_dir + "/askpass").c_str());
+        rmdir(m_dir.c_str());
+    }
+
+    bool prepare() {
+        if (!make_shim_dir(m_dir) || mkfifo((m_dir + "/password").c_str(), 0600) != 0)
+            return false;
+        int fd = open((m_dir + "/askpass").c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0700);
+        if (fd < 0)
+            return false;
+        const string script = "#!/bin/sh\nexec cat -- \"${0%/*}/password\"\n";
+        const bool written = write_all(fd, script.data(), script.size());
+        close(fd);
+        return written;
+    }
+
+    string helper() const { return m_dir + "/askpass"; }
+
+    // Hands the password over if the helper is waiting for it. Only once: sudo asking
+    // again means it was wrong, and with the pipe gone the helper fails and sudo gives up.
+    void answer(const string& password) {
+        if (m_answered)
+            return;
+        const string pipe_path = m_dir + "/password";
+        int fd = open(pipe_path.c_str(), O_WRONLY | O_NONBLOCK | O_CLOEXEC);
+        if (fd < 0)
+            return;
+        m_answered = true;
+        unlink(pipe_path.c_str());
+        string line = password + "\n";
+        (void)write_all(fd, line.data(), line.size());
+        close(fd);
+        explicit_bzero(line.data(), line.size());
+    }
+
+private:
+    string m_dir;
+    bool m_answered = false;
+};
+
+// Runs sudo with the caller's own descriptors. There is no deadline: a sudo waiting for a
+// finger and a package transaction look the same from here, and only one may be cut short.
+int run_sudo(const string& sudo_path, vector<string> args, const int client_fds[3], const string* password) {
+    Askpass askpass;
+    if (password && !askpass.prepare())
+        return 1;
+
+    vector<char*> argv;
+    argv.reserve(args.size() + 1);
+    for (string& a : args)
+        argv.push_back(a.data());
+    argv.push_back(nullptr);
+
+    pid_t child = fork();
+    if (child < 0)
+        return 1;
+    if (child == 0) {
+        int input = client_fds[0];
+        if (password) {
+            setenv("SUDO_ASKPASS", askpass.helper().c_str(), 1);
+            // Only piped or redirected input belongs to the command; the terminal is the
+            // installer's.
+            struct stat st {};
+            if (fstat(input, &st) != 0 || !(S_ISFIFO(st.st_mode) || S_ISREG(st.st_mode)))
+                input = open("/dev/null", O_RDONLY | O_CLOEXEC);
+        }
+        if (dup2(input, STDIN_FILENO) < 0)
+            _exit(127);
+        if (dup2(client_fds[1], STDOUT_FILENO) < 0)
+            _exit(127);
+        if (dup2(client_fds[2], STDERR_FILENO) < 0)
+            _exit(127);
+        for (int fd : {client_fds[0], client_fds[1], client_fds[2]}) {
+            if (fd > 2)
+                close(fd);
+        }
+        execv(sudo_path.c_str(), argv.data());
+        _exit(127);
+    }
+
+    int status = 0;
+    if (password) {
+        for (;;) {
+            pid_t done = waitpid(child, &status, WNOHANG);
+            if (done == child)
+                return wait_status_to_exit(status);
+            if (done < 0 && errno != EINTR)
+                return 1;
+            askpass.answer(*password);
+            this_thread::sleep_for(chrono::milliseconds(20));
+        }
+    }
+    if (!wait_child(child, status))
+        return 1;
+    return wait_status_to_exit(status);
+}
+
 int run_mediated_command(const vector<string>& args, const int client_fds[3]) {
     string sudo_path = find_sudo_path();
     if (sudo_path.empty())
@@ -388,134 +493,14 @@ int run_mediated_command(const vector<string>& args, const int client_fds[3]) {
     if (passwordless)
         prepared_args = {"sudo", "-n"};
     else
-        prepared_args = {"sudo", "-S", "-k", "-p", ""};
+        prepared_args = {"sudo", "-A", "-k"};
     vector<string> sanitized = sanitize_sudo_args(args);
     prepared_args.insert(prepared_args.end(), sanitized.begin(), sanitized.end());
 
-    vector<char*> argv;
-    argv.reserve(prepared_args.size() + 1);
-    for (string& a : prepared_args)
-        argv.push_back(a.data());
-    argv.push_back(nullptr);
-
-    if (passwordless) {
-        pid_t child = fork();
-        if (child < 0)
-            return 1;
-        if (child == 0) {
-            if (dup2(client_fds[0], STDIN_FILENO) < 0)
-                _exit(127);
-            if (dup2(client_fds[1], STDOUT_FILENO) < 0)
-                _exit(127);
-            if (dup2(client_fds[2], STDERR_FILENO) < 0)
-                _exit(127);
-            for (int fd : {client_fds[0], client_fds[1], client_fds[2]}) {
-                if (fd > 2)
-                    close(fd);
-            }
-            execv(sudo_path.c_str(), argv.data());
-            _exit(127);
-        }
-        int status = 0;
-        if (!wait_child(child, status))
-            status = 1 << 8;
-        if (!g_password.empty())
-            invalidate_sudo_cache();
-        return wait_status_to_exit(status);
-    }
-
-    int pw_pipe[2];
-    if (pipe(pw_pipe) != 0)
-        return 1;
-
-    pid_t child = fork();
-    if (child < 0) {
-        close(pw_pipe[0]);
-        close(pw_pipe[1]);
-        return 1;
-    }
-    if (child == 0) {
-        close(pw_pipe[1]);
-        if (dup2(pw_pipe[0], STDIN_FILENO) < 0)
-            _exit(127);
-        if (dup2(client_fds[1], STDOUT_FILENO) < 0)
-            _exit(127);
-        if (dup2(client_fds[2], STDERR_FILENO) < 0)
-            _exit(127);
-        for (int fd : {pw_pipe[0], client_fds[0], client_fds[1], client_fds[2]}) {
-            if (fd > 2)
-                close(fd);
-        }
-        execv(sudo_path.c_str(), argv.data());
-        _exit(127);
-    }
-
-    string line = g_password + "\n";
-    if (!write_all(pw_pipe[1], line.data(), line.size())) {
-        line.assign(line.size(), '\0');
-    }
-
-    int status = 0;
-    bool reaped = false;
-    auto deadline = chrono::steady_clock::now() + chrono::seconds(10);
-    while (chrono::steady_clock::now() < deadline) {
-        pid_t done = waitpid(child, &status, WNOHANG);
-        if (done == child) {
-            reaped = true;
-            break;
-        }
-        int available = 0;
-        if (ioctl(pw_pipe[0], FIONREAD, &available) == 0 && available == 0)
-            break;
-        this_thread::sleep_for(chrono::milliseconds(1));
-    }
-    // The loop also stops early once sudo has taken the password, so only a clock
-    // past the deadline means sudo itself never returned.
-    const bool timed_out = !reaped && chrono::steady_clock::now() >= deadline;
-
-    struct stat st {};
-    if (!timed_out && fstat(client_fds[0], &st) == 0 &&
-        (S_ISFIFO(st.st_mode) || S_ISREG(st.st_mode))) {
-        char buf[16384];
-        for (;;) {
-            ssize_t n = read(client_fds[0], buf, sizeof(buf));
-            if (n < 0) {
-                if (errno == EINTR)
-                    continue;
-                break;
-            }
-            if (n == 0)
-                break;
-            if (!write_all(pw_pipe[1], buf, static_cast<size_t>(n)))
-                break;
-        }
-    }
-
-    close(pw_pipe[1]);
-    close(pw_pipe[0]);
-
-    if (!reaped) {
-        if (timed_out) {
-            // A sudo that never comes back would hold the request mutex below for
-            // ever, so end it rather than waiting without a bound.
-            kill(child, SIGTERM);
-            for (int i = 0; i < 20 && !reaped; ++i) {
-                if (waitpid(child, &status, WNOHANG) == child) {
-                    reaped = true;
-                    break;
-                }
-                this_thread::sleep_for(chrono::milliseconds(10));
-            }
-            if (!reaped) {
-                kill(child, SIGKILL);
-                wait_child(child, status);
-            }
-        } else if (!wait_child(child, status)) {
-            status = 1 << 8;
-        }
-    }
-    invalidate_sudo_cache();
-    return wait_status_to_exit(status);
+    const int code = run_sudo(sudo_path, std::move(prepared_args), client_fds, passwordless ? nullptr : &g_password);
+    if (!g_password.empty())
+        invalidate_sudo_cache();
+    return code;
 }
 
 bool read_fd_to_string(int fd, string& out) {

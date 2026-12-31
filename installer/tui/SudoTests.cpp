@@ -192,6 +192,47 @@ void test_shim_connects_without_a_token_pipe() {
     std::error_code ignored;
     std::filesystem::remove_all(base, ignored);
 }
+
+// Runs a stand-in for sudo whose arguments are the command, with `input` piped in, and
+// returns the exit code and everything the command printed.
+int run_fake_sudo(const std::string& sudo, const std::string& input, const std::string& command, std::string& out) {
+    int in[2];
+    if (pipe(in) != 0)
+        return -1;
+    write_all(in[1], input.data(), input.size());
+    close(in[1]);
+    int out_fd = open_scratch_fd();
+    int fds[3] = {in[0], out_fd, out_fd};
+    const std::string password = "s3cret pass";
+    int code = run_sudo(sudo, {"sudo", "bash", "-c", command}, fds, &password);
+    close(in[0]);
+    lseek(out_fd, 0, SEEK_SET);
+    read_fd_to_string(out_fd, out);
+    close(out_fd);
+    return code;
+}
+
+void test_the_password_never_reaches_the_command() {
+    std::string base = temp_dir();
+    check(!base.empty(), "sudo tests need a temporary directory");
+    const std::string asks = base + "/asks", trusts = base + "/trusts", rejects = base + "/rejects";
+    write_file(asks, "#!/bin/bash\n[[ \"$(\"$SUDO_ASKPASS\")\" == 's3cret pass' ]] || exit 9\nexec \"$@\"\n", 0755);
+    write_file(trusts, "#!/bin/bash\nexec \"$@\"\n", 0755);
+    write_file(rejects, "#!/bin/bash\n\"$SUDO_ASKPASS\" >/dev/null\n\"$SUDO_ASKPASS\" 2>/dev/null && exit 8\nexit 1\n", 0755);
+
+    std::string out;
+    check(run_fake_sudo(asks, "echo from stdin\n", "bash -s", out) == 0, "a sudo that asks gets the password");
+    check(out == "from stdin\n", "and the command gets its own input whole");
+    out.clear();
+    check(run_fake_sudo(trusts, "echo from stdin\n", "bash -s", out) == 0, "a sudo that does not ask still runs");
+    check(out == "from stdin\n", "and the command never sees the password");
+    out.clear();
+    check(run_fake_sudo(trusts, "", "exit 3", out) == 3, "the command's exit status comes back");
+    check(run_fake_sudo(rejects, "", "true", out) == 1, "a wrong password is offered once");
+
+    std::error_code ignored;
+    std::filesystem::remove_all(base, ignored);
+}
 } // namespace
 
 int main(int argc, char** argv) {
@@ -205,6 +246,7 @@ int main(int argc, char** argv) {
 
     test_nested_trusted_script_is_authorized();
     test_shim_connects_without_a_token_pipe();
+    test_the_password_never_reaches_the_command();
     if (failures > 0) {
         std::cerr << failures << " sudo test check(s) failed\n";
         return 1;
