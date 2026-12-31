@@ -172,6 +172,22 @@ Flow {
         }
     }
 
+    RoundButton {
+        visible: root.chat.isClaudeCode
+        color: root.cli.currentLive?.connected ? Colours.palette.m3primary : Colours.tPalette.m3secondaryContainer
+        opacity: root.cli.currentLive || !root.chat.typing ? 1 : 0.5
+        Accessible.role: Accessible.Button
+        Accessible.name: qsTr("Remote Control")
+        onClicked: root.cli.toggleRemote()
+
+        MaterialIcon {
+            anchors.centerIn: parent
+            text: root.cli.currentLive ? "phonelink_ring" : "smartphone"
+            color: root.cli.currentLive?.connected ? Colours.palette.m3onPrimary : Colours.palette.m3onSecondaryContainer
+            font: Tokens.font.icon.small
+        }
+    }
+
     UsageRing {
         id: usageRing
 

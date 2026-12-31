@@ -96,10 +96,21 @@ Item {
                         attachments: assistant.attachments
                     }
 
+                    CommandMenu {
+                        id: commandMenu
+
+                        width: parent.width
+                        commands: assistant.commands
+                        typed: input.text
+                        enabledHere: assistant.chat.isClaudeCode
+                        onPicked: command => input.run(command)
+                    }
+
                     ChatInput {
                         id: input
 
                         width: parent.width
+                        menu: commandMenu
                         assistant: assistant
                     }
                 }
@@ -115,6 +126,7 @@ Item {
                 onRemoving: chatIds => {
                     assistant.api.cancelRetry();
                     assistant.cli.stop(chatIds);
+                    assistant.cli.hangUp(chatIds);
                 }
                 onSwitchChat: chatId => {
                     assistant.openChat(chatId);

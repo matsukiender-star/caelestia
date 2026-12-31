@@ -5,6 +5,7 @@ import Quickshell
 import Caelestia.Config
 import qs.utils
 import "claudecode.js" as ClaudeCode
+import "claudelive.js" as Live
 import "cliagents.js" as CliAgents
 import "providers.js" as Providers
 
@@ -19,7 +20,10 @@ Scope {
 
     property var runs: ({})
     readonly property var currentRun: runs[chat.chatId] ?? null
-    readonly property bool active: Object.keys(root.runs).length > 0
+    // The chats on Remote Control, each with a Claude Code of its own that stays open.
+    property var lives: ({})
+    readonly property var currentLive: lives[chat.chatId] ?? null
+    readonly property bool active: Object.keys(root.runs).length > 0 || Object.keys(root.lives).length > 0
 
     property int elapsed: 0
 
@@ -55,8 +59,10 @@ Scope {
         const dir = (path || "").replace(/\/+$/, "") || "/";
         // The old session lives under the previous directory's project, so --resume
         // would fail; the next send seeds a fresh session with the transcript instead.
-        if (dir !== root.workingDirectory)
-            root.chat.store.setChatProps(root.chat.chatId, { claudeCodeCwd: dir, claudeCodeSessionId: "", cliSession: null, contextUsage: null });
+        if (dir === root.workingDirectory)
+            return;
+        root.hangUp([root.chat.chatId]);
+        root.chat.store.setChatProps(root.chat.chatId, { claudeCodeCwd: dir, claudeCodeSessionId: "", cliSession: null, contextUsage: null });
     }
 
     function claudeSession(chatId: string): string {
@@ -82,17 +88,18 @@ Scope {
         // A fresh session is seeded with the transcript, so the conversation carries over.
         const text = session === "" ? ClaudeCode.transcript(chat.messages) || prompt : prompt;
 
-        const command = root.chat.isClaudeCode ? ClaudeCode.replyCommand({
-            bin: root.accounts.bin,
+        const live = root.chat.isClaudeCode ? root.currentLive : null;
+        if (live) {
+            root.follow(live, reply);
+            live.say(text, GlobalConfig.ai.defaultClaudeCodeModel || "default", GlobalConfig.ai.claudeCodeEffort || "default", root.mode);
+            return;
+        }
+
+        const command = root.chat.isClaudeCode ? ClaudeCode.replyCommand(Object.assign(root.claudeOptions(session), {
             prompt: text,
             attachments,
-            permissionMode: root.claudeMode,
-            bypassAllowed: root.bypassAllowed,
-            allowedTools: ["Bash", "WebFetch", "WebSearch", "Read"],
-            model: GlobalConfig.ai.defaultClaudeCodeModel,
-            effort: GlobalConfig.ai.claudeCodeEffort,
-            sessionId: session
-        }) : CliAgents.replyCommand(provider, text, session, root.models.current, {
+            allowedTools: ["Bash", "WebFetch", "WebSearch", "Read"]
+        })) : CliAgents.replyCommand(provider, text, session, root.models.current, {
             mode: root.mode,
             orchestrator: root.models.orchestrator
         });
@@ -118,6 +125,73 @@ Scope {
         run.running = true;
     }
 
+    function claudeOptions(session: string): var {
+        return {
+            bin: root.accounts.bin,
+            permissionMode: root.claudeMode,
+            bypassAllowed: root.bypassAllowed,
+            model: GlobalConfig.ai.defaultClaudeCodeModel,
+            effort: GlobalConfig.ai.claudeCodeEffort,
+            sessionId: session
+        };
+    }
+
+    // Opens the open chat to the user's other devices, or closes it to them.
+    function toggleRemote(): void {
+        const chatId = root.chat.chatId;
+        if (root.currentLive) {
+            root.hangUp([chatId]);
+            root.note(chatId, qsTr("Remote Control is off."));
+            return;
+        }
+        if (root.currentRun)
+            return;
+        const live = liveComponent.createObject(root, {
+            chatId,
+            title: root.chat.store.session(chatId).title,
+            workingDirectory: root.workingDirectory,
+            environment: root.accounts.environment,
+            command: ClaudeCode.liveCommand(root.claudeOptions(root.claudeSession(chatId)))
+        });
+        root.lives = root.withEntry(root.lives, chatId, live);
+        live.running = true;
+    }
+
+    function hangUp(chatIds: var): void {
+        for (const id of chatIds) {
+            root.lives[id]?.close();
+            root.lives = root.withEntry(root.lives, id, null);
+        }
+    }
+
+    function note(chatId: string, text: string): void {
+        root.chat.store.append(chatId, { text });
+        if (chatId === root.chat.chatId)
+            root.chat.scrollToEnd();
+    }
+
+    // Has a reply written from what a session on Remote Control says next.
+    function follow(live: var, reply: var): void {
+        root.setRun(reply.chatId, sessionComponent.createObject(root, {
+            chatId: reply.chatId,
+            msgId: reply.msgId,
+            agent: "",
+            live,
+            startedAt: Date.now()
+        }));
+    }
+
+    // The same for an answer nobody asked for in this panel.
+    function followRemote(live: var): void {
+        if (live.chatId !== root.chat.chatId) {
+            root.follow(live, { chatId: live.chatId, msgId: root.chat.store.append(live.chatId, { isFinished: false }) });
+            return;
+        }
+        root.elapsed = 0;
+        root.chat.begin(root.chat.randomVerb());
+        root.follow(live, root.chat.startReply());
+    }
+
     // Picks up the status line of a chat whose reply is still being written.
     function resume(): void {
         const run = root.currentRun;
@@ -135,12 +209,16 @@ Scope {
     }
 
     function setRun(chatId: string, run: var): void {
-        const runs = Object.assign({}, root.runs);
-        if (run)
-            runs[chatId] = run;
+        root.runs = root.withEntry(root.runs, chatId, run);
+    }
+
+    function withEntry(map: var, key: string, value: var): var {
+        const copy = Object.assign({}, map);
+        if (value)
+            copy[key] = value;
         else
-            delete runs[chatId];
-        root.runs = runs;
+            delete copy[key];
+        return copy;
     }
 
     function tick(): void {
@@ -158,8 +236,9 @@ Scope {
         if (reply.context)
             props.contextUsage = Object.assign({ provider }, reply.context);
         store.setChatProps(run.chatId, props);
+        const refused = run.agent ? "" : Live.refusedCommand(reply.text);
         store.update(run.chatId, run.msgId, {
-            text: reply.text || (reply.tools.length > 0 ? "" : run.stopped ? qsTr("(stopped)") : "(no output)"),
+            text: refused ? qsTr("%1 only works in a terminal. The terminal button above opens this chat there.").arg("`" + refused + "`") : reply.text || (reply.tools.length > 0 ? "" : run.stopped ? qsTr("(stopped)") : "(no output)"),
             toolsJson: reply.tools.length > 0 ? JSON.stringify(reply.tools) : "",
             usageText: reply.usage,
             isFinished: true
@@ -184,6 +263,45 @@ Scope {
         repeat: true
         running: root.chat.usesCli && root.chat.typing && !(root.currentRun?.toolRunning ?? false)
         onTriggered: root.chat.action = root.chat.randomVerb()
+    }
+
+    Connections {
+        function onActiveChanged(): void {
+            root.hangUp(Object.keys(root.lives));
+        }
+
+        target: root.accounts
+    }
+
+    Component {
+        id: liveComponent
+
+        ClaudeLive {
+            id: live
+
+            turn: root.runs[chatId]?.live === live ? root.runs[chatId] : null
+
+            onOpened: url => root.note(chatId, qsTr("Remote Control is on. Go on with this chat in the Claude app, under Code, or here: %1").arg(url))
+            onFailed: reason => {
+                root.hangUp([chatId]);
+                root.note(chatId, "⚠️ " + qsTr("Remote Control could not start: %1").arg(reason));
+            }
+            onRemoteMessage: text => {
+                root.chat.store.append(chatId, { isUser: true, text });
+                root.chat.store.setChatProps(chatId, { provider: "claude-code" });
+                if (!turn)
+                    root.followRemote(live);
+            }
+            onAnswerStarted: root.followRemote(live)
+            onEnded: code => {
+                turn?.close(code);
+                if (!closing) {
+                    root.lives = root.withEntry(root.lives, chatId, null);
+                    root.note(chatId, "⚠️ " + qsTr("Remote Control was cut off. Turn it on again with /rc."));
+                }
+                destroy();
+            }
+        }
     }
 
     Component {

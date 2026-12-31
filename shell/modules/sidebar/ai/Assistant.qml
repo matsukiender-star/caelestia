@@ -1,7 +1,9 @@
 import QtQuick
 import Quickshell
+import Caelestia.Config
 import qs.services
 import "claudecode.js" as ClaudeCode
+import "claudelive.js" as Live
 
 // The assistant without its looks: the parts that answer a chat, and what
 // sending, stopping and switching chats means for them.
@@ -38,6 +40,10 @@ Scope {
         cli: root.cli
     }
     readonly property Attachments attachments: Attachments {}
+    readonly property SlashCommands commands: SlashCommands {
+        accounts: root.accounts
+        cli: root.cli
+    }
 
     // Emitted when another chat is on screen.
     signal chatShown
@@ -45,6 +51,8 @@ Scope {
     function send(text: string): void {
         const paths = root.chat.isClaudeCode ? root.attachments.pending.map(a => a.path) : [];
         if (text.trim() === "" && paths.length === 0)
+            return;
+        if (root.chat.isClaudeCode && paths.length === 0 && root.runCommand(text))
             return;
         root.attachments.take();
         root.suggester.clear();
@@ -58,6 +66,34 @@ Scope {
         }
         root.chat.begin("Thinking...");
         root.cli.send(root.chat.isClaudeCode ? ClaudeCode.withAttachmentList(text, paths) : text, paths);
+    }
+
+    // The commands that act on the panel rather than on the session.
+    function runCommand(text: string): bool {
+        const typed = Live.split(text);
+        const command = typed && root.commands.own.find(c => c.name === typed.name || c.aliases?.includes(typed.name));
+        switch (command?.name) {
+        case "remote-control":
+            root.cli.toggleRemote();
+            return true;
+        case "clear":
+            root.newChat();
+            return true;
+        case "model":
+            root.choose(root.models.available, typed.arg, id => root.models.choose(id));
+            return true;
+        case "effort":
+            root.choose(root.models.efforts, typed.arg, id => GlobalConfig.ai.claudeCodeEffort = id);
+            return true;
+        }
+        return false;
+    }
+
+    function choose(options: var, arg: string, chosen: var): void {
+        const id = Live.pick(options, arg);
+        if (id !== "")
+            chosen(id);
+        root.chat.say(id !== "" ? qsTr("Now using %1.").arg("`" + id + "`") : qsTr("Choose one of: %1").arg(options.map(o => "`" + o + "`").join(", ")));
     }
 
     // Ends whatever the open chat is waiting for.

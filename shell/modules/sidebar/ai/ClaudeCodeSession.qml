@@ -12,6 +12,8 @@ Process {
     // A provider from cliagents.js, or empty for Claude Code.
     property string agent
     property bool stopped: false
+    // The ClaudeLive that reads for this reply; without one it runs its own process.
+    property var live: null
     readonly property var stream: ClaudeCode.createState(CliAgents.agents[agent])
     readonly property var agentState: CliAgents.createState()
     property real startedAt: 0
@@ -31,7 +33,27 @@ Process {
 
     function stop(): void {
         stopped = true;
-        running = false;
+        if (live) {
+            live.interrupt();
+            close(0);
+        } else {
+            running = false;
+        }
+    }
+
+    function read(line: string): void {
+        const lines = root.agent === "" ? [line] : CliAgents.translate(root.agent, root.agentState, line).map(e => JSON.stringify(e));
+        for (let i = 0; i < lines.length; i++)
+            root.dispatch(ClaudeCode.handleLine(root.stream, lines[i]));
+        if (root.live && root.stream.done)
+            root.ended();
+    }
+
+    function close(code: int): void {
+        const reply = ClaudeCode.handleExit(root.stream, code, root.stopped);
+        if (reply)
+            completed(reply);
+        ended();
     }
 
     function dispatch(updates: var): void {
@@ -52,11 +74,7 @@ Process {
     }
 
     stdout: SplitParser {
-        onRead: line => {
-            const lines = root.agent === "" ? [line] : CliAgents.translate(root.agent, root.agentState, line).map(e => JSON.stringify(e));
-            for (let i = 0; i < lines.length; i++)
-                root.dispatch(ClaudeCode.handleLine(root.stream, lines[i]));
-        }
+        onRead: line => root.read(line)
     }
     stderr: SplitParser {
         onRead: line => {
@@ -68,10 +86,5 @@ Process {
         }
     }
 
-    onExited: code => {
-        const reply = ClaudeCode.handleExit(root.stream, code, root.stopped);
-        if (reply)
-            completed(reply);
-        ended();
-    }
+    onExited: code => root.close(code)
 }

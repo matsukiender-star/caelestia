@@ -2063,6 +2063,19 @@
     </message>
 </context>
 <context>
+    <name>Assistant</name>
+    <message>
+        <location filename="../modules/sidebar/ai/Assistant.qml" line="+96"/>
+        <source>Now using %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Choose one of: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Audio</name>
     <message>
         <location filename="../modules/bar/popouts/Audio.qml" line="+81"/>
@@ -4773,7 +4786,7 @@
 <context>
     <name>ChatInput</name>
     <message>
-        <location filename="../modules/sidebar/ai/ChatInput.qml" line="+48"/>
+        <location filename="../modules/sidebar/ai/ChatInput.qml" line="+84"/>
         <source>Attach a file</source>
         <translation>Прикрепить файл</translation>
     </message>
@@ -4890,6 +4903,11 @@
     <message>
         <location line="+36"/>
         <source>Working directory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Remote Control</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5036,9 +5054,34 @@
 <context>
     <name>CliRuns</name>
     <message>
-        <location filename="../modules/sidebar/ai/CliRuns.qml" line="+162"/>
+        <location filename="../modules/sidebar/ai/CliRuns.qml" line="+144"/>
+        <source>Remote Control is off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+97"/>
         <source>(stopped)</source>
         <translation>(остановлено)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 only works in a terminal. The terminal button above opens this chat there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>Remote Control is on. Go on with this chat in the Claude app, under Code, or here: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Remote Control could not start: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Remote Control was cut off. Turn it on again with /rc.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11758,7 +11801,7 @@ Click to continue</source>
 <context>
     <name>News</name>
     <message>
-        <location filename="../modules/sidebar/News.qml" line="+71"/>
+        <location filename="../modules/sidebar/News.qml" line="+77"/>
         <source>Failed to fetch news (Status: %1)</source>
         <translation>Не удалось получить новости (статус: %1)</translation>
     </message>
@@ -11768,7 +11811,7 @@ Click to continue</source>
         <translation>Новости не найдены.</translation>
     </message>
     <message>
-        <location line="-66"/>
+        <location line="-72"/>
         <source>Arch Linux News</source>
         <translation>Новости Arch Linux</translation>
     </message>
@@ -11793,7 +11836,7 @@ Click to continue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+119"/>
         <source>Fetching latest news...</source>
         <translation>Загрузка последних новостей...</translation>
     </message>
@@ -23030,6 +23073,39 @@ Check that %1 shows this code before accepting: %2</source>
         <location line="+1"/>
         <source>Tab shown when the sidebar opens</source>
         <translation>Вкладка, открываемая с боковой панелью</translation>
+    </message>
+</context>
+<context>
+    <name>SlashCommands</name>
+    <message>
+        <location filename="../modules/sidebar/ai/SlashCommands.qml" line="+14"/>
+        <source>Go on with this chat from your phone or the browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&lt;model&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Change the model</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&lt;level&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Change how much the model thinks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Start a new chat</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

@@ -118,6 +118,22 @@ function replyCommand(opts) {
     cmd = cmd.concat(["--output-format", "stream-json", "--verbose", "--include-partial-messages"]);
     cmd = cmd.concat(permissionArgs(opts.permissionMode, opts.bypassAllowed, opts.allowedTools || []));
 
+    return cmd.concat(sessionArgs(opts));
+}
+
+// The command for a session that stays open and is written to. Accepting edits
+// does not allow commands here as it does for one reply: the mode can change
+// while it runs, and what was allowed at the start could not be taken back.
+function liveCommand(opts) {
+    var cmd = [opts.bin, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+        "--include-partial-messages", "--replay-user-messages", "--permission-mode", effectivePermissionMode(opts.permissionMode, opts.bypassAllowed)];
+    if (opts.bypassAllowed)
+        cmd.push("--allow-dangerously-skip-permissions");
+    return cmd.concat(sessionArgs(opts));
+}
+
+function sessionArgs(opts) {
+    var cmd = [];
     var model = opts.model || "default";
     if (model !== "default")
         cmd.push("--model", model);

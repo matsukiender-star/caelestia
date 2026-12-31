@@ -12,6 +12,8 @@ StyledRect {
     id: root
 
     required property Assistant assistant
+    required property CommandMenu menu
+    readonly property alias text: input.text
 
     readonly property ChatState chat: root.assistant.chat
     readonly property Attachments attachments: root.assistant.attachments
@@ -19,6 +21,7 @@ StyledRect {
 
     function write(text: string): void {
         input.text = text;
+        input.cursorPosition = text.length;
         input.forceActiveFocus();
     }
 
@@ -28,6 +31,39 @@ StyledRect {
         const text = input.text;
         input.clear();
         root.assistant.send(text);
+    }
+
+    // Runs the command, or leaves it ready for what it needs to be told.
+    function run(command: var): void {
+        root.write("/" + command.name + (command.hint ? " " : ""));
+        if (!command.hint)
+            root.submit();
+    }
+
+    // Whether the open menu took the key.
+    function menuKey(event: var): bool {
+        if (!root.menu.visible)
+            return false;
+        switch (event.key) {
+        case Qt.Key_Up:
+            root.menu.move(-1);
+            return true;
+        case Qt.Key_Down:
+            root.menu.move(1);
+            return true;
+        case Qt.Key_Tab:
+            root.write("/" + root.menu.selected.name + " ");
+            return true;
+        case Qt.Key_Escape:
+            root.menu.dismissed = root.text;
+            return true;
+        case Qt.Key_Return:
+            if (event.modifiers & Qt.ShiftModifier)
+                return false;
+            root.run(root.menu.selected);
+            return true;
+        }
+        return false;
     }
 
     implicitHeight: Math.max(48, input.implicitHeight + Tokens.padding.medium * 2)
@@ -94,7 +130,9 @@ StyledRect {
                 background: null
 
                 Keys.onPressed: event => {
-                    if (event.key === Qt.Key_Return && !(event.modifiers & Qt.ShiftModifier)) {
+                    if (root.menuKey(event)) {
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_Return && !(event.modifiers & Qt.ShiftModifier)) {
                         event.accepted = true;
                         root.submit();
                     } else if (root.chat.isClaudeCode && event.matches(StandardKey.Paste)) {

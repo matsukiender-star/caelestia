@@ -8,7 +8,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SIDEBAR="$REPO_ROOT/shell/modules/sidebar"
 
 # The assistant's logic that does not need Qt lives in .pragma library files
-# (shell/modules/sidebar/ai/*.js). run_ai_js loads them as ClaudeCode, Sessions,
+# (shell/modules/sidebar/ai/*.js). run_ai_js loads them as ClaudeCode, Live, Sessions,
 # Attachments, CliAgents, Usage, Providers and ChatApi, runs the given script with node's assert, and prints "ok"
 # when every assertion held.
 JS_PRELUDE='
@@ -20,6 +20,7 @@ function load(file) {
     return new Function(src + "\nreturn {" + names.join(",") + "};")();
 }
 const ClaudeCode = load("claudecode.js");
+const Live = load("claudelive.js");
 const Sessions = load("chatsessions.js");
 const Attachments = load("attachments.js");
 const CliAgents = load("cliagents.js");
@@ -677,6 +678,69 @@ assert.strictEqual(ChatApi.isDailyQuota("GenerateRequestsPerDay"), true);
 assert.strictEqual(ChatApi.errorDetail(JSON.stringify([{ error: { message: "bad\nmore" } }])), "bad");
 assert.strictEqual(ChatApi.errorDetail("<html>"), "");
 assert.strictEqual(ChatApi.titleFrom("openai", { choices: [{ message: { content: "T" } }] }), "T");
+'
+}
+
+test_messages_from_other_devices_are_told_from_our_own() {
+    have_node || return 0
+    check_ai_js "only what another device wrote should become a message" '
+const user = (content, more) => Object.assign({ type: "user", uuid: "u1", parent_tool_use_id: null, message: { role: "user", content } }, more);
+assert.strictEqual(Live.remoteText(user("hola"), {}), "hola");
+assert.strictEqual(Live.remoteText(user([{ type: "text", text: "a" }, { type: "text", text: "b" }]), {}), "a\nb");
+assert.strictEqual(Live.remoteText(user("hola"), { u1: true }), "", "our own message comes back");
+assert.strictEqual(Live.remoteText(user([{ type: "tool_result", content: "x" }]), {}), "");
+assert.strictEqual(Live.remoteText(user("x", { parent_tool_use_id: "t1" }), {}), "", "a subagent prompt");
+assert.strictEqual(Live.remoteText(user("x", { isSynthetic: true }), {}), "");
+assert.strictEqual(Live.remoteText(user([{ type: "text", text: "[Request interrupted by user]" }]), {}), "");
+assert.strictEqual(Live.isAnswer({ type: "assistant", parent_tool_use_id: null }), true);
+assert.strictEqual(Live.isAnswer({ type: "assistant", parent_tool_use_id: "t1" }), false);
+assert.strictEqual(Live.isAnswer({ type: "result" }), false);
+assert.deepStrictEqual(Live.answerOf({ type: "control_response", response: { subtype: "error", request_id: "r", error: "no" } }), { id: "r", error: "no", body: {} });
+assert.match(Live.newUuid(), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
+'
+}
+
+test_the_command_menu_offers_what_fits() {
+    have_node || return 0
+    check_ai_js "the menu should list the panel commands and the CLI ones" '
+const own = [{ name: "remote-control", aliases: ["rc"] }, { name: "clear", aliases: ["new"] }];
+const all = Live.commandList(own, [{ name: "clear" }, { name: "__hidden" }, { name: "color" }, { name: "design:clean-up" }, { name: "usage", argumentHint: "[x]" }]);
+assert.deepStrictEqual(all.map(c => c.name), ["remote-control", "clear", "color", "design:clean-up", "usage"]);
+assert.strictEqual(all[4].hint, "[x]");
+const names = typed => Live.matching(all, typed).map(c => c.name);
+assert.strictEqual(names("/").length, 5);
+assert.deepStrictEqual(names("/rc"), ["remote-control"]);
+assert.deepStrictEqual(names("/cl"), ["clear", "design:clean-up"]);
+for (const typed of ["", "hola /cl", "/clear ", "/usage now", "/zzz"])
+    assert.deepStrictEqual(names(typed), [], typed);
+assert.deepStrictEqual(Live.split(" /model  opus 5 "), { name: "model", arg: "opus 5" });
+assert.strictEqual(Live.split("/home/me/file is broken"), null, "a path is not a command");
+assert.strictEqual(Live.pick(["default", "claude-opus-5-6", "claude-opus-5"], "opus"), "claude-opus-5-6");
+assert.strictEqual(Live.pick(["low", "max"], ""), "");
+assert.strictEqual(Live.refusedCommand("/rc isn\u0027t available in this environment."), "/rc");
+assert.strictEqual(Live.refusedCommand("It isn\u0027t available."), "");
+'
+}
+
+test_a_session_that_stays_open_never_allows_commands_for_good() {
+    have_node || return 0
+    check_ai_js "the mode of an open session can change, so nothing is allowed at launch" '
+const cmd = ClaudeCode.liveCommand({ bin: "claude", permissionMode: "acceptEdits", bypassAllowed: false, model: "default", effort: "high", sessionId: "s1" });
+assert.ok(!cmd.includes("--allowedTools") && !cmd.some(a => a.includes("dangerously")));
+assert.strictEqual(cmd[cmd.indexOf("--permission-mode") + 1], "acceptEdits");
+assert.deepStrictEqual(cmd.slice(-2), ["--resume", "s1"]);
+const free = ClaudeCode.liveCommand({ bin: "claude", permissionMode: "bypassPermissions", bypassAllowed: true });
+assert.ok(free.includes("--allow-dangerously-skip-permissions"));
+'
+}
+
+test_unreadable_chats_are_told_from_none() {
+    have_node || return 0
+    check_ai_js "a damaged file should be noticed before it is written over" '
+for (const ok of ["", "[]", "[{\"id\":\"a\"}]"])
+    assert.strictEqual(Sessions.isDamaged(ok), false, ok);
+for (const bad of ["{}", "[{", "null"])
+    assert.strictEqual(Sessions.isDamaged(bad), true, bad);
 '
 }
 
