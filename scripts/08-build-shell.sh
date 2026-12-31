@@ -182,6 +182,7 @@ SHELL_PRUNE_KEEP=(
     .current_version
     .update_branch
     .checkout
+    .fork
     assets/fonts
     assets/icons/yet-another-monochrome-icon-set
 )

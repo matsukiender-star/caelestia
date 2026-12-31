@@ -35,6 +35,12 @@ record_installed_revision() {
 
     printf '%s\n' "$bundle" > "$config/.checkout" 2>/dev/null || true
 
+    # The updater only knows the upstream repository, which would replace the fork.
+    case "$(git -C "$bundle" remote get-url origin 2>/dev/null)" in
+        *matsukiender-star/*) : > "$config/.fork" ;;
+        *) rm -f -- "$config/.fork" ;;
+    esac
+
     if [[ -f "$bundle/.github/version.env" ]]; then
         cp -- "$bundle/.github/version.env" "$config/.current_version" 2>/dev/null || true
     else

@@ -80,6 +80,11 @@ if ! command -v git &> /dev/null; then
     exit 0
 fi
 
+# A fork build has nothing to compare with upstream's branches.
+if [ "$RECORDS" -eq 0 ] && [ -e "$STATE_CONFIG/.fork" ]; then
+    exit 0
+fi
+
 if [ -z "$HISTORY_LIB" ]; then
     [ "$RECORDS" -eq 1 ] && echo "FAIL|The update helper is missing from this install"
     exit 1

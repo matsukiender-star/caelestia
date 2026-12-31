@@ -19,6 +19,8 @@ Sukiestial parte de Caelestia KDE 3.0.1. Se ve y se usa igual; lo que cambia est
 - **Archivos chicos.** Los paneles, servicios y módulos de C++ de la shell que pasaban de 800 líneas están separados por tema. La pantalla de bloqueo se quedó como estaba a propósito.
 - **Modo juego que no interrumpe.** Mientras juegas, las notificaciones se guardan sin salir en pantalla.
 - **Agentes de IA** (opencode, agy y Codex) como proveedores del asistente.
+- **Cajones de Vesktop y Spotify** en la barra, si tienes el script de KWin `suki-cajones`.
+- **Capturas de región:** clic izquierdo para editar, derecho para solo copiar.
 - **Correcciones:** las llaves de API se pueden poner aunque la API de Claude esté apagada, abrir la shell ya no pisa el modo de relleno del fondo y los plurales de las notificaciones se traducen bien.
 
 Los nombres internos (`caelestia`, sus carpetas y su servicio) se quedan iguales para poder traer las mejoras del proyecto original.
@@ -33,7 +35,7 @@ cd ~/sukiestial
 bash scripts/setup.sh
 ```
 
-`caelestiakde.com/install.sh` instala el proyecto original, no este fork.
+`caelestiakde.com/install.sh` instala el proyecto original, no este fork. El botón de actualizar de los ajustes está desactivado por lo mismo: para actualizar, haz `git pull` en la carpeta y corre `scripts/setup.sh` otra vez.
 
 ## Probar cambios
 
