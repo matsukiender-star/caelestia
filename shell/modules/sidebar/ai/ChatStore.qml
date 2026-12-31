@@ -43,6 +43,9 @@ QtObject {
     signal titleNeeded(string chatId, string firstMessage)
 
     function load(): void {
+        // The next change would write over what could not be read.
+        if (Sessions.isDamaged(file.text()))
+            Quickshell.execDetached(["cp", "-p", file.path, file.path + ".damaged-" + Date.now()]);
         const old = Sessions.parseStored(GlobalConfig.ai.ollamaHistoryJson);
         sessions = Sessions.merge(Sessions.parseStored(file.text()), old);
         if (old.length > 0)

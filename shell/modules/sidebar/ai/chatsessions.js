@@ -136,6 +136,15 @@ function showMessages(session, view) {
     }
 }
 
+// Whether there is text that parseStored() would take for no chats at all.
+function isDamaged(json) {
+    try {
+        return !Array.isArray(JSON.parse(json || "[]"));
+    } catch (e) {
+        return true;
+    }
+}
+
 function parseStored(json) {
     var parsed;
     try {
