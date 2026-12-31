@@ -86,7 +86,7 @@
     <message>
         <location line="+1"/>
         <source>%1 installed</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
@@ -147,7 +147,7 @@
 <context>
     <name>AccessibilityPage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/AccessibilityPage.qml" line="+21"/>
+        <location filename="../modules/nexus/pages/services/AccessibilityPage.qml" line="+19"/>
         <source>Magnifier</source>
         <translation>Лупа</translation>
     </message>
@@ -157,69 +157,69 @@
         <translation>Специальные возможности</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Text</source>
         <translation>Текст</translation>
     </message>
     <message>
-        <location line="-32"/>
+        <location line="-34"/>
         <source>Zoom into part of the screen with Meta+=</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Invert colors</source>
-        <translation type="unfinished">Инвертировать цвета</translation>
+        <translation>Инвертировать цвета</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Flip every color on screen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Color filters</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Correct for color blindness</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>The shell uses its own scale</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Following KDE at %1 pt (%2%)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Following KDE&apos;s default size</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+15"/>
         <source>KDE sets the base text size. The shell scale adjusts it further.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>KDE text size</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Shell font scale</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Only affects the shell</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
@@ -244,17 +244,17 @@
     <message>
         <location line="+1"/>
         <source>Shortcuts and filter settings live in System Settings.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+17"/>
         <source>KDE accessibility settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Zoom, filters, and their shortcuts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
@@ -275,6 +275,19 @@
         <location line="+7"/>
         <source>Start Orca</source>
         <translation>Запустить Orca</translation>
+    </message>
+</context>
+<context>
+    <name>AccountRow</name>
+    <message>
+        <location filename="../modules/nexus/pages/ai/AccountRow.qml" line="+55"/>
+        <source>Active</source>
+        <translation>Активен</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tap to select</source>
+        <translation>Нажмите, чтобы выбрать</translation>
     </message>
 </context>
 <context>
@@ -480,7 +493,7 @@
         <translation>Сменить стиль анимации</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+36"/>
         <source>Unnamed</source>
         <translation>Без имени</translation>
     </message>
@@ -546,12 +559,12 @@
         <location line="+1"/>
         <location line="+6"/>
         <source>WPA/WPA2/WPA3 personal</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Open network</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+48"/>
@@ -587,112 +600,126 @@
 <context>
     <name>AddSessionEntryButton</name>
     <message>
-        <location filename="../modules/nexus/common/AddSessionEntryButton.qml" line="+37"/>
-        <location line="+30"/>
-        <location line="+297"/>
-        <source>Session media</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="-322"/>
+        <location filename="../modules/nexus/common/AddSessionEntryButton.qml" line="+42"/>
         <source>Add entry</source>
         <translation type="unfinished">Добавить запись</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Add session entry</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Add</source>
-        <translation type="unfinished">Добавить</translation>
+        <translation>Добавить</translation>
     </message>
     <message>
         <location line="+38"/>
         <source>Predefined</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Custom</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+261"/>
-        <source>Media</source>
-        <translation type="unfinished">Медиа</translation>
-    </message>
-    <message>
-        <location line="-231"/>
-        <source>All predefined entries are already in the menu</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+102"/>
-        <source>Add a custom session button with your own label, icon, and shell command.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Label</source>
-        <translation type="unfinished">Подпись</translation>
+        <location line="+184"/>
+        <source>Add an animated image or video shown between the session buttons.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
+        <source>Media label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Optional caption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Media</source>
+        <translation>Медиа</translation>
+    </message>
+    <message>
+        <location line="-196"/>
+        <source>All predefined entries are already in the menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-57"/>
+        <location line="+262"/>
+        <source>Session animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-235"/>
+        <source>Animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+132"/>
+        <source>Add a custom session button with your own label, icon, and shell command.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+46"/>
+        <source>Label</source>
+        <translation>Подпись</translation>
+    </message>
+    <message>
+        <location line="-45"/>
         <source>Button label</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>e.g. Suspend</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+6"/>
         <source>Icon</source>
-        <translation type="unfinished">Значок</translation>
+        <translation>Значок</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+1"/>
         <location line="+1"/>
         <source>Material icon name</source>
-        <translation type="unfinished">Имя значка Material</translation>
+        <translation>Имя значка Material</translation>
     </message>
     <message>
-        <location line="+12"/>
         <location line="+8"/>
+        <location line="+1"/>
         <source>Command</source>
-        <translation type="unfinished">Команда</translation>
+        <translation>Команда</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>e.g. systemctl suspend</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
-        <source>Add an image, SVG, GIF, WebP, or video slot to the session menu.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+31"/>
+        <location line="+58"/>
         <source>Default (%1)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+19"/>
         <source>Multimedia files (Images, GIFs, Videos)</source>
-        <translation type="unfinished">Медиафайлы (изображения, GIF, видео)</translation>
+        <translation>Медиафайлы (изображения, GIF, видео)</translation>
     </message>
 </context>
 <context>
     <name>AddShortcutDialog</name>
     <message>
-        <location filename="../modules/nexus/pages/desktop/AddShortcutDialog.qml" line="+59"/>
+        <location filename="../modules/nexus/pages/desktop/AddShortcutDialog.qml" line="+58"/>
         <source>Add custom shortcut</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
@@ -735,7 +762,7 @@
     <message>
         <location line="+22"/>
         <source>Built-in names fill their own commands. For anything else, give the connect and disconnect commands.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
@@ -775,7 +802,7 @@
     <message>
         <location line="+7"/>
         <source>Custom commands</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
@@ -817,7 +844,7 @@
 <context>
     <name>AdvancedColorsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/AdvancedColorsPage.qml" line="+19"/>
+        <location filename="../modules/nexus/pages/wallandstyle/AdvancedColorsPage.qml" line="+18"/>
         <source>Sunrise and sunset</source>
         <translation>Восход и закат</translation>
     </message>
@@ -837,7 +864,7 @@
         <translation>Тёмная</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+20"/>
         <source>Advanced Colors</source>
         <translation>Дополнительные цвета</translation>
     </message>
@@ -943,221 +970,24 @@
     </message>
 </context>
 <context>
-    <name>AiAssistant</name>
-    <message>
-        <location filename="../modules/sidebar/AiAssistant.qml" line="+215"/>
-        <source>Bypass</source>
-        <translation>Обход</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Accept edits</source>
-        <translation>Принять правки</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Auto</source>
-        <translation>Авто</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Plan</source>
-        <translation>План</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Default</source>
-        <translation>По умолчанию</translation>
-    </message>
-    <message>
-        <location line="+502"/>
-        <location line="+1118"/>
-        <source>Rate limited - retrying in %1s…</source>
-        <translation>Лимит запросов — повтор через %1 с…</translation>
-    </message>
-    <message>
-        <location line="-768"/>
-        <source>(stopped)</source>
-        <translation>(остановлено)</translation>
-    </message>
-    <message>
-        <location line="+126"/>
-        <source>Assistant permission</source>
-        <translation>Разрешение ассистента</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Assistant</source>
-        <translation>Ассистент</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Don&apos;t allow</source>
-        <translation>Не разрешать</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Allow</source>
-        <translation>Разрешить</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>The assistant wants to capture your screen and send it to the model.</source>
-        <translation>Ассистент хочет захватить ваш экран и отправить его модели.</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>The assistant wants to fetch %1.</source>
-        <translation>Ассистент хочет загрузить %1.</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>The assistant wants to launch %1.</source>
-        <translation>Ассистент хочет запустить %1.</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>The assistant wants to use %1.</source>
-        <translation>Ассистент хочет использовать %1.</translation>
-    </message>
-    <message>
-        <location line="+827"/>
-        <source>Chat</source>
-        <translation>Чат</translation>
-    </message>
-    <message>
-        <location line="+36"/>
-        <source>History</source>
-        <translation>История</translation>
-    </message>
-    <message>
-        <location line="+38"/>
-        <source>Provider</source>
-        <translation>Провайдер</translation>
-    </message>
-    <message>
-        <location line="+39"/>
-        <source>Select Model</source>
-        <translation>Выбор модели</translation>
-    </message>
-    <message>
-        <location line="+39"/>
-        <source>Effort</source>
-        <translation>Усилие</translation>
-    </message>
-    <message>
-        <location line="+31"/>
-        <source>Account</source>
-        <translation>Аккаунт</translation>
-    </message>
-    <message>
-        <location line="+30"/>
-        <source>Permissions</source>
-        <translation>Разрешения</translation>
-    </message>
-    <message>
-        <location line="+59"/>
-        <source>Claude Code working directory</source>
-        <translation>Рабочая папка Claude Code</translation>
-    </message>
-    <message>
-        <location line="+456"/>
-        <source>Suggestions</source>
-        <translation>Подсказки</translation>
-    </message>
-    <message>
-        <location line="+138"/>
-        <source>Attach a file</source>
-        <translation>Прикрепить файл</translation>
-    </message>
-    <message>
-        <location line="+74"/>
-        <source>Ask assistant...</source>
-        <translation>Спросить ассистента...</translation>
-    </message>
-</context>
-<context>
     <name>AiSettingsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/AiSettingsPage.qml" line="+18"/>
+        <location filename="../modules/nexus/pages/AiSettingsPage.qml" line="+14"/>
         <source>AI Assistant</source>
         <translation>ИИ-ассистент</translation>
     </message>
     <message>
-        <location line="+29"/>
-        <source>API key</source>
-        <translation>Ключ API</translation>
-    </message>
-    <message>
-        <location line="+99"/>
-        <source>API key saved</source>
-        <translation>Ключ API сохранён</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>secret-tool exited with code %1</source>
-        <translation>secret-tool завершился с кодом %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Couldn&apos;t remove API key</source>
-        <translation>Не удалось удалить ключ API</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Couldn&apos;t save API key</source>
-        <translation>Не удалось сохранить ключ API</translation>
-    </message>
-    <message>
-        <location line="+27"/>
-        <location line="+540"/>
+        <location line="+233"/>
         <source>Checking…</source>
         <translation>Проверка…</translation>
     </message>
     <message>
-        <location line="-538"/>
-        <location line="+518"/>
+        <location line="-19"/>
         <source>Not installed</source>
         <translation>Не установлен</translation>
     </message>
     <message>
-        <location line="-509"/>
-        <source>Daemon not running. Start it with sudo systemctl start ollama</source>
-        <translation type="unfinished">Демон не запущен — запустите: sudo systemctl start ollama</translation>
-    </message>
-    <message>
-        <location line="+73"/>
-        <source>Default</source>
-        <translation>По умолчанию</translation>
-    </message>
-    <message>
-        <location line="+37"/>
-        <source>Account</source>
-        <translation>Аккаунт</translation>
-    </message>
-    <message>
-        <location line="+54"/>
-        <source>Login done? You can close this window.</source>
-        <translation>Вход выполнен? Это окно можно закрыть.</translation>
-    </message>
-    <message>
-        <location line="+79"/>
-        <location line="+39"/>
-        <source>Installed.</source>
-        <translation>Установлено.</translation>
-    </message>
-    <message>
-        <location line="-39"/>
-        <source>Install failed (%1)</source>
-        <translation>Не удалось установить (%1)</translation>
-    </message>
-    <message>
-        <location line="+43"/>
-        <source>Ollama install failed (%1)</source>
-        <translation>Не удалось установить Ollama (%1)</translation>
-    </message>
-    <message>
-        <location line="+46"/>
+        <location line="-187"/>
         <source>Local provider</source>
         <translation>Локальный провайдер</translation>
     </message>
@@ -1168,41 +998,34 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+161"/>
+        <location line="+171"/>
         <source>Status</source>
         <translation>Статус</translation>
     </message>
     <message>
-        <location line="-153"/>
+        <location line="-163"/>
         <source>Download Ollama</source>
         <translation>Скачать Ollama</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+12"/>
-        <location line="+161"/>
-        <location line="+18"/>
+        <location line="+182"/>
         <source>Installing…</source>
         <translation>Установка…</translation>
     </message>
     <message>
-        <location line="-184"/>
-        <source>Reinstall Caelestia to restore the Ollama helper</source>
-        <translation>Переустановите Caelestia, чтобы восстановить помощник Ollama</translation>
-    </message>
-    <message>
-        <location line="+12"/>
+        <location line="-176"/>
         <source>Claude</source>
         <translation>Claude</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+125"/>
+        <location line="+149"/>
         <source>Claude Code</source>
         <translation>Claude Code</translation>
     </message>
     <message>
-        <location line="-124"/>
+        <location line="-148"/>
         <source>Uses the Claude CLI and your Claude login</source>
         <translation>Через Claude CLI и ваш вход в Claude</translation>
     </message>
@@ -1232,19 +1055,9 @@
         <translation>Другие провайдеры</translation>
     </message>
     <message>
-        <location line="-522"/>
-        <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+404"/>
-        <source>Canceled.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+121"/>
+        <location line="+3"/>
         <source>OpenAI</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1302,12 +1115,42 @@
         <translation>Шлюз, совместимый с OpenAI; один ключ для моделей разных поставщиков</translation>
     </message>
     <message>
+        <location line="+7"/>
+        <source>opencode CLI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uses the opencode CLI and its login; read-only unless the chat&apos;s mode says otherwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Antigravity CLI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uses the agy CLI and its login; read-only unless the chat&apos;s mode says otherwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Codex CLI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uses the codex CLI, its login and its model; read-only unless the chat&apos;s mode says otherwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+8"/>
         <source>API keys</source>
         <translation>Ключи API</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+64"/>
         <source>Download Claude Code</source>
         <translation>Скачать Claude Code</translation>
     </message>
@@ -1327,28 +1170,18 @@
         <translation>Обновлений нет</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+8"/>
         <source>Claude accounts</source>
         <translation>Аккаунты Claude</translation>
     </message>
     <message>
-        <location line="+50"/>
-        <source>Active</source>
-        <translation>Активен</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Tap to select</source>
-        <translation>Нажмите, чтобы выбрать</translation>
-    </message>
-    <message>
-        <location line="+31"/>
+        <location line="+12"/>
         <source>Log in to selected account</source>
         <translation>Войти в выбранный аккаунт</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+10"/>
+        <location line="+9"/>
         <source>Install Claude Code first</source>
         <translation>Сначала установите Claude Code</translation>
     </message>
@@ -1365,27 +1198,27 @@
     <message>
         <location line="+9"/>
         <source>Sidebar integration</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Show News tab</source>
-        <translation type="unfinished">Вкладка «Новости»</translation>
+        <translation>Вкладка «Новости»</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show the News tab in the sidebar</source>
-        <translation type="unfinished">Показывать вкладку «Новости» в боковой панели</translation>
+        <translation>Показывать вкладку «Новости» в боковой панели</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Show Caelestia mode</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show the Caelestia Mode toggle at the bottom of notifications</source>
-        <translation type="unfinished">Показывать переключатель режима Caelestia под уведомлениями</translation>
+        <translation>Показывать переключатель режима Caelestia под уведомлениями</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -1406,7 +1239,7 @@
 <context>
     <name>AllApps</name>
     <message>
-        <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+17"/>
+        <location filename="../modules/nexus/pages/apps/AllApps.qml" line="+18"/>
         <source>All Apps</source>
         <translation>Все приложения</translation>
     </message>
@@ -1488,9 +1321,53 @@
     </message>
 </context>
 <context>
+    <name>ApiChat</name>
+    <message>
+        <location filename="../modules/sidebar/ai/ApiChat.qml" line="+185"/>
+        <source>Rate limited - retrying in %1s…</source>
+        <translation>Лимит запросов — повтор через %1 с…</translation>
+    </message>
+</context>
+<context>
+    <name>ApiKeyField</name>
+    <message>
+        <location filename="../modules/nexus/pages/ai/ApiKeyField.qml" line="+37"/>
+        <source>API key</source>
+        <translation>Ключ API</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Stored in your session keyring. The %1 environment variable overrides it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ApiKeys</name>
+    <message>
+        <location filename="../modules/nexus/pages/ai/ApiKeys.qml" line="+69"/>
+        <source>API key saved</source>
+        <translation>Ключ API сохранён</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>secret-tool exited with code %1</source>
+        <translation>secret-tool завершился с кодом %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Couldn&apos;t remove API key</source>
+        <translation>Не удалось удалить ключ API</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Couldn&apos;t save API key</source>
+        <translation>Не удалось сохранить ключ API</translation>
+    </message>
+</context>
+<context>
     <name>AppBrowserGrid</name>
     <message>
-        <location filename="../modules/launcher/AppBrowserGrid.qml" line="+343"/>
+        <location filename="../modules/launcher/AppBrowserGrid.qml" line="+332"/>
         <source>No apps in this category</source>
         <translation>Нет приложений в этой категории</translation>
     </message>
@@ -1536,7 +1413,7 @@
 <context>
     <name>AppInfo</name>
     <message>
-        <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+26"/>
+        <location filename="../modules/nexus/pages/apps/AppInfo.qml" line="+27"/>
         <source>App info</source>
         <translation>О приложении</translation>
     </message>
@@ -1559,7 +1436,7 @@
         <location line="+0"/>
         <location line="+19"/>
         <source>Pinned by a pattern instead of this switch</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-4"/>
@@ -1589,7 +1466,7 @@
     <message>
         <location line="+0"/>
         <source>Hidden by a pattern instead of this switch</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
@@ -1597,12 +1474,12 @@
         <translation>Сведения</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>App ID</source>
         <translation>ID приложения</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+5"/>
         <source>Command</source>
         <translation>Команда</translation>
     </message>
@@ -1610,7 +1487,7 @@
 <context>
     <name>AppList</name>
     <message>
-        <location filename="../modules/launcher/AppList.qml" line="+83"/>
+        <location filename="../modules/launcher/AppList.qml" line="+94"/>
         <source>Search %1 for &quot;%2&quot;</source>
         <translation>Искать «%2» в %1</translation>
     </message>
@@ -1618,85 +1495,64 @@
 <context>
     <name>AppMenu</name>
     <message>
-        <location filename="../modules/bar/components/AppMenu.qml" line="+43"/>
-        <location filename="../modules/bar/popouts/AppMenu.qml" line="+43"/>
+        <location filename="../modules/bar/components/AppMenu.qml" line="+50"/>
+        <location filename="../modules/bar/popouts/AppMenu.qml" line="+48"/>
         <source>Desktop</source>
         <translation>Рабочий стол</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location filename="../modules/bar/popouts/AppMenu.qml" line="+7"/>
+        <location line="+1"/>
+        <location filename="../modules/bar/popouts/AppMenu.qml" line="+1"/>
         <source>App Menu</source>
         <translation>Меню приложений</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+11"/>
         <source>App menu (Desktop)</source>
         <translation>Меню приложений (рабочий стол)</translation>
     </message>
     <message>
-        <location filename="../modules/bar/popouts/AppMenu.qml" line="+37"/>
-        <location line="+422"/>
+        <location filename="../modules/bar/popouts/AppMenu.qml" line="+33"/>
         <source>Workspace %1</source>
         <translation>Рабочий стол %1</translation>
     </message>
     <message>
-        <location line="-422"/>
-        <source>Workspace 1</source>
-        <translation>Рабочий стол 1</translation>
-    </message>
-    <message>
-        <location line="+167"/>
+        <location line="+166"/>
         <source>Active desktop workspace</source>
         <translation>Активный рабочий стол</translation>
     </message>
     <message>
-        <location line="+328"/>
+        <location line="+91"/>
         <source>Open application menu</source>
         <translation>Открыть меню приложения</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+6"/>
         <source>Open new window</source>
         <translation>Открыть новое окно</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+13"/>
         <source>Show all windows</source>
         <translation>Показать все окна</translation>
     </message>
     <message>
-        <location line="+29"/>
-        <source>Windows (%1)</source>
-        <translation>Окна (%1)</translation>
-    </message>
-    <message>
-        <location line="+53"/>
-        <source>W%1</source>
-        <translation>Р%1</translation>
-    </message>
-    <message>
-        <location line="+45"/>
-        <source>Recent files</source>
-        <translation>Недавние файлы</translation>
-    </message>
-    <message>
-        <location line="+71"/>
+        <location line="+57"/>
         <source>Quick actions</source>
         <translation>Быстрые действия</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+8"/>
         <source>Open applications launcher</source>
         <translation>Открыть лаунчер приложений</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+10"/>
         <source>System settings</source>
         <translation>Параметры системы</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+10"/>
         <source>Change wallpaper</source>
         <translation>Сменить обои</translation>
     </message>
@@ -1704,12 +1560,12 @@
 <context>
     <name>AppPickerRow</name>
     <message>
-        <location filename="../modules/nexus/common/AppPickerRow.qml" line="+59"/>
+        <location filename="../modules/nexus/common/AppPickerRow.qml" line="+56"/>
         <source>Search applications</source>
         <translation>Поиск приложений</translation>
     </message>
     <message>
-        <location line="+68"/>
+        <location line="+69"/>
         <source>Allow &quot;%1&quot;</source>
         <translation>Разрешить «%1»</translation>
     </message>
@@ -1717,7 +1573,7 @@
 <context>
     <name>AppStreamRow</name>
     <message>
-        <location filename="../components/controls/AppStreamRow.qml" line="+19"/>
+        <location filename="../components/controls/AppStreamRow.qml" line="+20"/>
         <source>Muted</source>
         <translation>Без звука</translation>
     </message>
@@ -1725,9 +1581,9 @@
 <context>
     <name>AppTile</name>
     <message>
-        <location filename="../modules/launcher/items/AppTile.qml" line="+270"/>
+        <location filename="../modules/launcher/items/AppTile.qml" line="+258"/>
         <source>Pinned by a pattern in your favorites</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1740,7 +1596,7 @@
     <message>
         <location line="+13"/>
         <source>Adjust the volume of individual apps currently playing audio</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
@@ -1751,12 +1607,12 @@
 <context>
     <name>AppearancePage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+29"/>
+        <location filename="../modules/nexus/pages/wallandstyle/AppearancePage.qml" line="+27"/>
         <source>Theme &amp; Effects</source>
         <translation>Тема и эффекты</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+191"/>
         <source>Border thickness</source>
         <translation>Толщина рамки</translation>
     </message>
@@ -1766,29 +1622,24 @@
         <translation>Масштаб скругления углов</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Multiplies the shell&apos;s corner rounding</source>
-        <translation>Множитель скругления углов оболочки</translation>
-    </message>
-    <message>
-        <location line="-182"/>
+        <location line="-154"/>
         <source>Transparency</source>
         <translation>Прозрачность</translation>
     </message>
     <message>
-        <location line="-64"/>
+        <location line="-54"/>
         <source>Sure?</source>
         <translation>Точно?</translation>
     </message>
     <message>
         <location line="-10"/>
         <source>Restart shell</source>
-        <translation type="unfinished">Перезапустить оболочку</translation>
+        <translation>Перезапустить оболочку</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Reset theme</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+36"/>
@@ -1796,14 +1647,14 @@
         <translation>Тема</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+10"/>
         <source>Bezel blend</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Paint the shell pure black so it disappears into the display bezel</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
@@ -1811,14 +1662,14 @@
         <translation>Включить прозрачность во всей оболочке</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>Blur &amp; opacity</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Turn on Transparency above to change these.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
@@ -1832,69 +1683,58 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+56"/>
         <source>Restart</source>
-        <translation type="unfinished">Перезагрузка</translation>
+        <translation>Перезагрузка</translation>
     </message>
     <message>
-        <location line="-46"/>
+        <location line="+10"/>
         <source>Background blur</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Has no effect while Better Blur dx is on</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Frost the background behind the shell&apos;s surfaces</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+22"/>
         <source>High quality blur masks</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Off uses KWin&apos;s faster blur</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
-        <source>Blur corner quality</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Higher values cost frames</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>Animate the shell&apos;s surfaces as they open, move and close</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+30"/>
         <source>Animation speed</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Multiplier applied to every animation duration</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Corners &amp; borders</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Pixels. Set to 0 for a borderless look</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-51"/>
@@ -1923,7 +1763,37 @@
         <translation>Сглаживание рамки</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+11"/>
+        <source>Multiplies the shell and window corner rounding</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Window Corners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The rounded corners effect is not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The rounded corners effect could not be loaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Disabled</source>
+        <translation>Отключено</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Blur deform</source>
         <translation>Деформация размытия</translation>
     </message>
@@ -1943,7 +1813,7 @@
     <message>
         <location line="+5"/>
         <source>Force system defaults</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2011,20 +1881,20 @@
         <translation>Поисковик для строки веб-поиска в лаунчере</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+80"/>
         <source>System Default</source>
         <translation>Системное по умолчанию</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Uses xdg-open</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>ArpcPage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/ArpcPage.qml" line="+19"/>
+        <location filename="../modules/nexus/pages/services/ArpcPage.qml" line="+18"/>
         <source>Discord Rich Presence</source>
         <translation>Discord Rich Presence</translation>
     </message>
@@ -2044,7 +1914,7 @@
         <translation>Транслировать свой статус в Vesktop</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Auto-detect Steam games</source>
         <translation>Автоопределение игр Steam</translation>
     </message>
@@ -2054,7 +1924,7 @@
         <translation>Автоматически транслировать запущенные игры Steam</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Broadcast Caelestia info</source>
         <translation>Транслировать сведения о Caelestia</translation>
     </message>
@@ -2064,7 +1934,7 @@
         <translation>Транслировать время работы оболочки и сведения о системе</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+10"/>
         <source>Clear when idle</source>
         <translation>Очистить при бездействии</translation>
     </message>
@@ -2084,27 +1954,35 @@
         <translation>Интеграция SteamGridDB</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>SteamGridDB API key</source>
-        <translation type="unfinished"/>
+        <location line="+2"/>
+        <location line="+48"/>
+        <location line="+155"/>
+        <location line="+103"/>
+        <source>Turn on Enable rich presence above to change these.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+156"/>
+        <location line="-303"/>
+        <source>SteamGridDB API key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+158"/>
         <source>Custom label, e.g. Playing {title}</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+40"/>
         <source>Hidden Steam games</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+69"/>
         <source>Steam app ID: %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-262"/>
+        <location line="-266"/>
         <source>Used to fetch game icons for Steam games</source>
         <translation>Нужен для загрузки значков игр Steam</translation>
     </message>
@@ -2119,7 +1997,7 @@
         <translation>Выбор окон</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>Pick from running windows</source>
         <translation>Выбрать из открытых окон</translation>
     </message>
@@ -2129,7 +2007,7 @@
         <translation>Выберите открытое окно для добавления в ARPC</translation>
     </message>
     <message>
-        <location line="+152"/>
+        <location line="+154"/>
         <source>Hide a running Steam game</source>
         <translation>Скрыть запущенную игру Steam</translation>
     </message>
@@ -2144,7 +2022,7 @@
         <translation>Свой статус вручную</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Enable manual override</source>
         <translation>Включить ручной режим</translation>
     </message>
@@ -2187,7 +2065,7 @@
 <context>
     <name>Audio</name>
     <message>
-        <location filename="../modules/bar/popouts/Audio.qml" line="+83"/>
+        <location filename="../modules/bar/popouts/Audio.qml" line="+81"/>
         <source>Audio</source>
         <translation>Аудио</translation>
     </message>
@@ -2203,12 +2081,12 @@
     </message>
     <message>
         <location line="+160"/>
-        <location line="+43"/>
+        <location line="+44"/>
         <source>Muted</source>
         <translation>Без звука</translation>
     </message>
     <message>
-        <location line="-27"/>
+        <location line="-28"/>
         <source>Input</source>
         <translation>Вход</translation>
     </message>
@@ -2218,7 +2096,7 @@
         <translation>Нет устройства ввода</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Input volume</source>
         <translation>Громкость входа</translation>
     </message>
@@ -2234,7 +2112,7 @@
     </message>
     <message>
         <location line="+57"/>
-        <location filename="../services/Audio.qml" line="+128"/>
+        <location filename="../services/Audio.qml" line="+130"/>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -2249,7 +2127,7 @@
         <translation>Неизвестное приложение</translation>
     </message>
     <message>
-        <location line="+199"/>
+        <location line="+181"/>
         <source>Audio output changed</source>
         <translation>Аудиовыход изменён</translation>
     </message>
@@ -2295,7 +2173,7 @@
     <message>
         <location line="-29"/>
         <source>Show inactive devices</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
@@ -2411,20 +2289,35 @@
 <context>
     <name>AuthHandler</name>
     <message>
-        <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/AuthHandler.qml" line="+39"/>
+        <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/AuthHandler.qml" line="+36"/>
         <source>%1 min left</source>
         <translation>Осталось %1 мин</translation>
+    </message>
+    <message>
+        <location line="+200"/>
+        <source>Maximum face attempts reached. Please use password.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Face not recognized (%1/%2). Please try again or use password.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Face authentication is unavailable. Please use your password.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>BarAppMenu</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+11"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarAppMenu.qml" line="+14"/>
         <source>App menu</source>
         <translation>Меню приложений</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>General Settings</source>
         <translation>Общие настройки</translation>
     </message>
@@ -2444,7 +2337,7 @@
         <translation>Показывать значок приложения</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Display the active app&apos;s icon in the bar component</source>
         <translation>Показывать значок активного приложения в компоненте панели</translation>
     </message>
@@ -2454,7 +2347,7 @@
         <translation>Показывать название приложения</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Display the name of the currently focused application</source>
         <translation>Показывать название активного приложения</translation>
     </message>
@@ -2464,7 +2357,7 @@
         <translation>Показывать индикатор выпадающего меню</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Show an arrow chevron indicating a menu dropdown</source>
         <translation>Показывать стрелку, обозначающую выпадающее меню</translation>
     </message>
@@ -2474,7 +2367,7 @@
         <translation>Компактный режим</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Show only the app icon for a minimal footprint</source>
         <translation>Показывать только значок приложения для минимального размера</translation>
     </message>
@@ -2484,7 +2377,7 @@
         <translation>Автоскрытие</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Hide the widget when no application window is active</source>
         <translation>Скрывать виджет, когда нет активного окна приложения</translation>
     </message>
@@ -2494,7 +2387,7 @@
         <translation>Включить всплывающую панель</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Show the application menu panel on click</source>
         <translation>Показывать панель меню приложения по нажатию</translation>
     </message>
@@ -2509,7 +2402,7 @@
         <translation>Макс. длина заголовка</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Maximum characters to display for the application name</source>
         <translation>Максимальное число символов для названия приложения</translation>
     </message>
@@ -2517,12 +2410,12 @@
 <context>
     <name>BarClock</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+10"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarClock.qml" line="+13"/>
         <source>Clock</source>
         <translation>Часы</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+18"/>
         <source>Background</source>
         <translation>Фон</translation>
     </message>
@@ -2547,7 +2440,7 @@
         <translation>Добавить в часы строку секунд</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>Calendar popout</source>
         <translation>Календарь</translation>
     </message>
@@ -2602,12 +2495,17 @@
     <message>
         <location line="+1"/>
         <source>Pinned tray icons</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Updates</source>
         <translation>Обновления</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Shell health</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2702,90 +2600,50 @@
     <message>
         <location line="+1"/>
         <source>Clipboard</source>
-        <translation type="unfinished">Буфер обмена</translation>
+        <translation>Буфер обмена</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+54"/>
         <source>All</source>
-        <translation type="unfinished">Все</translation>
+        <translation>Все</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Navigation</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>System</source>
-        <translation type="unfinished">Система</translation>
+        <translation>Система</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Sensors</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Utilities</source>
-        <translation type="unfinished">Утилиты</translation>
+        <translation>Утилиты</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Plugins</source>
-        <translation type="unfinished">Плагины</translation>
+        <translation>Плагины</translation>
     </message>
     <message>
-        <location line="+489"/>
+        <location line="+328"/>
         <source>Right Zone</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+225"/>
-        <source>Non supported item</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+77"/>
-        <source>Not detected</source>
-        <translation>Не найдено</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Collapse items</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Expand items</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Add to right zone</source>
-        <translation>Добавить в правую зону</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Disable component</source>
-        <translation>Отключить компонент</translation>
-    </message>
-    <message>
-        <location line="+43"/>
-        <source>Drop here for System tray</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Drop here for Status icons</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="-572"/>
+        <location line="-108"/>
         <source>Toggle &amp; rearrange</source>
         <translation>Включение и порядок</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+71"/>
         <source>Active components</source>
         <translation>Активные компоненты</translation>
     </message>
@@ -2795,12 +2653,12 @@
         <translation>Перетащите, чтобы переставить или отключить</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+11"/>
         <source>Left Zone</source>
         <translation>Левая зона</translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+10"/>
         <source>Middle Zone</source>
         <translation>Центральная зона</translation>
     </message>
@@ -2808,130 +2666,30 @@
 <context>
     <name>BarDock</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+17"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarDock.qml" line="+15"/>
         <source>Dock</source>
         <translation>Док</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+18"/>
         <source>Enable component</source>
         <translation>Включить компонент</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>Icon size</source>
-        <translation>Размер значков</translation>
-    </message>
-    <message>
-        <location line="+39"/>
-        <source>Recolor icons</source>
-        <translation>Перекрашивать значки</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Recolor application icons using the system theme</source>
-        <translation>Перекрашивать значки приложений в цвета системной темы</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Show app badges</source>
-        <translation>Показывать значки приложений</translation>
-    </message>
-    <message>
-        <location line="-47"/>
-        <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>Background</source>
-        <translation type="unfinished">Фон</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Render a solid background behind the dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Launcher button</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Pin a launcher tile to the start of the dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Magnify on hover</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Grow the icons under the pointer, like the floating dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+18"/>
-        <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Filter by current virtual desktop</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Only show applications and windows belonging to the active virtual desktop</source>
-        <translation>Показывать только приложения и окна активного виртуального рабочего стола</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Launch animation style</source>
-        <translation>Стиль анимации запуска</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Animation or indicator style when an application is launching</source>
-        <translation>Стиль анимации или индикатора при запуске приложения</translation>
-    </message>
-    <message>
         <location line="+15"/>
-        <source>Window grouping</source>
-        <translation>Группировка окон</translation>
+        <source>Dock settings</source>
+        <translation>Настройки дока</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Preview on hover</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Preview window on desktop</source>
-        <translation>Показ окна на рабочем столе</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-        <translation>При наведении на превью в доке подсвечивать и показывать само окно на рабочем столе</translation>
+        <source>Configure dock panel, bar dock, and shared options</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>BarGithub</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarGithub.qml" line="+17"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarGithub.qml" line="+18"/>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
@@ -2966,7 +2724,7 @@
         <translation>Вставьте токен ниже и сохраните, чтобы включить виджет</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+56"/>
         <source>Configuration</source>
         <translation>Настройка</translation>
     </message>
@@ -2983,18 +2741,18 @@
     <message>
         <location line="+7"/>
         <source>Personal access token</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Needs the read:user scope</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>BarGreeter</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarGreeter.qml" line="+20"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarGreeter.qml" line="+21"/>
         <source>Time of day</source>
         <translation>Время суток</translation>
     </message>
@@ -3024,7 +2782,7 @@
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+21"/>
         <source>General Settings</source>
         <translation>Общие настройки</translation>
     </message>
@@ -3034,22 +2792,22 @@
         <translation>Включить компонент</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+17"/>
         <source>Inverted</source>
         <translation>Инвертировать</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>Enable popout</source>
         <translation>Включить всплывающую панель</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Show a popout panel for the greeter</source>
         <translation>Показывать всплывающую панель для экрана входа</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>Open on hover</source>
         <translation>Открывать при наведении</translation>
     </message>
@@ -3064,6 +2822,11 @@
         <translation>Способ анимации</translation>
     </message>
     <message>
+        <location line="+2"/>
+        <source>Turn on Enable component above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+3"/>
         <source>Mode</source>
         <translation>Режим</translation>
@@ -3074,12 +2837,12 @@
         <translation>Менять медиа по времени суток или листать слайд-шоу</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>Time of Day Periods &amp; Media</source>
         <translation>Время суток и медиа</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Morning Media</source>
         <translation>Утреннее медиа</translation>
     </message>
@@ -3094,99 +2857,99 @@
     <message>
         <location line="-132"/>
         <source>Morning media</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+27"/>
         <source>Morning greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+19"/>
         <source>Afternoon media</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+27"/>
         <source>Afternoon greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+19"/>
         <source>Evening media</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+27"/>
         <source>Evening greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+19"/>
         <source>Night media</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+27"/>
         <source>Night greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
         <source>Slideshow timing &amp; order</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+33"/>
         <source>Slideshow greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Custom text in the bar; supports {user}</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
         <source>Slideshow greeting icon</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+20"/>
         <source>Add media folder</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Media folder</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+63"/>
         <source>Slideshow media</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Add media file</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Media file</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-322"/>
+        <location line="-325"/>
         <location line="+46"/>
         <location line="+46"/>
         <location line="+46"/>
-        <location line="+185"/>
+        <location line="+188"/>
         <source>Multimedia files (Images, GIFs, Videos)</source>
         <translation>Медиафайлы (изображения, GIF, видео)</translation>
     </message>
     <message>
-        <location line="-312"/>
+        <location line="-315"/>
         <source>Morning start time</source>
         <translation>Начало утра</translation>
     </message>
@@ -3241,7 +3004,7 @@
         <translation>Доброй ночи</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>Slide interval</source>
         <translation>Интервал слайдов</translation>
     </message>
@@ -3277,12 +3040,12 @@
         <translation>Папки слайд-шоу</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Select a folder containing images, GIFs, or videos</source>
         <translation>Выберите папку, содержащую изображения, GIF или видео</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+78"/>
         <source>Select specific image, GIF, or video file to include</source>
         <translation>Выберите изображение, GIF или видео для добавления</translation>
     </message>
@@ -3290,7 +3053,7 @@
 <context>
     <name>BarIconMeta</name>
     <message>
-        <location filename="../services/BarIconMeta.qml" line="+12"/>
+        <location filename="../services/BarIconMeta.qml" line="+9"/>
         <source>Lock keys</source>
         <translation>Lock-клавиши</translation>
     </message>
@@ -3352,10 +3115,10 @@
     <message>
         <location line="+1"/>
         <source>Clipboard</source>
-        <translation type="unfinished">Буфер обмена</translation>
+        <translation>Буфер обмена</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+4"/>
         <source>Keep awake</source>
         <translation>Не засыпать</translation>
     </message>
@@ -3364,16 +3127,21 @@
         <source>Updates</source>
         <translation>Обновления</translation>
     </message>
+    <message>
+        <location line="+1"/>
+        <source>Shell health</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BarKeepAwake</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+10"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarKeepAwake.qml" line="+13"/>
         <source>Keep Awake</source>
         <translation>Не засыпать</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Widget</source>
         <translation>Виджет</translation>
     </message>
@@ -3391,12 +3159,12 @@
 <context>
     <name>BarMedia</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+10"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarMedia.qml" line="+13"/>
         <source>Media</source>
         <translation>Медиа</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Configuration</source>
         <translation>Настройка</translation>
     </message>
@@ -3409,26 +3177,6 @@
         <location line="+1"/>
         <source>Render a solid background behind the widget</source>
         <translation>Рисовать сплошной фон под виджетом</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Show visualizer</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Display animated frequency bars next to the title</source>
-        <translation>Показывать анимированные полосы частот рядом с заголовком</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Inverted text direction</source>
-        <translation>Инвертированное направление текста</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Rotate the title the opposite way when the bar is vertical</source>
-        <translation>Поворачивать заголовок в обратную сторону, когда панель вертикальная</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -3447,8 +3195,18 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Show the track title in the bar, otherwise show an icon</source>
-        <translation>Показывать название трека на панели, иначе показывать значок</translation>
+        <source>Show the track title and source in the horizontal bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Show controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show previous, play/pause, and next buttons in the bar</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
@@ -3479,7 +3237,7 @@
 <context>
     <name>BarPerformance</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarPerformance.qml" line="+13"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarPerformance.qml" line="+14"/>
         <source>CPU</source>
         <translation>ЦП</translation>
     </message>
@@ -3531,7 +3289,7 @@
         <translation>Нагрузка</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Specific widgets</source>
         <translation>Отдельные виджеты</translation>
     </message>
@@ -3546,13 +3304,13 @@
         <translation>Выберите форму отдельных пилюль</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location line="+39"/>
+        <location line="+11"/>
+        <location line="+41"/>
         <source>Show values</source>
         <translation>Показывать значения</translation>
     </message>
     <message>
-        <location line="-38"/>
+        <location line="-40"/>
         <source>Show the value next to the icon in each pill</source>
         <translation>Показывать значение рядом со значком в каждой пилюле</translation>
     </message>
@@ -3572,7 +3330,7 @@
         <translation>Значок скорости или пилюля со статистикой на панели</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Metric</source>
         <translation>Метрика</translation>
     </message>
@@ -3582,7 +3340,7 @@
         <translation>Показатель на панели; полные данные — во всплывающей панели</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Show the value next to the icon in the panel widget</source>
         <translation>Показывать значение рядом со значком в виджете панели</translation>
     </message>
@@ -3590,12 +3348,12 @@
 <context>
     <name>BarPreviewScales</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarPreviewScales.qml" line="+16"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarPreviewScales.qml" line="+18"/>
         <source>Per-element scaling offset</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+20"/>
         <source>Enable per-element offsets</source>
         <translation>Включить поправки по элементам</translation>
     </message>
@@ -3605,7 +3363,7 @@
         <translation>Масштаб и шрифт превью для каждого типа всплывающих окон</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+22"/>
         <source>Turn this on to set a preview scale and a font scale for each popout type.</source>
         <translation>Включите, чтобы задать масштаб превью и шрифта для каждого типа всплывающей панели.</translation>
     </message>
@@ -3620,12 +3378,17 @@
         <translation>Сбросить всё в 0</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+0"/>
+        <source>Reset all overrides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+44"/>
         <source>Scale</source>
         <translation>Масштаб</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>Font</source>
         <translation>Шрифт</translation>
     </message>
@@ -3635,85 +3398,128 @@
         <translation>Приветствие</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>App menu</source>
         <translation>Меню приложений</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Audio</source>
         <translation>Аудио</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Battery</source>
         <translation>Батарея</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Clock</source>
         <translation>Часы</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Dock</source>
         <translation>Док</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Lock status</source>
         <translation>Lock-клавиши</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Network</source>
         <translation>Сеть</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Notifications</source>
         <translation>Уведомления</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Peripheral battery</source>
         <translation>Батарея периферии</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Tray menu</source>
         <translation>Меню лотка</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Wireless password</source>
         <translation>Пароль Wi-Fi</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Now playing</source>
         <translation>Сейчас играет</translation>
     </message>
 </context>
 <context>
+    <name>BarRowItem</name>
+    <message>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarRowItem.qml" line="+142"/>
+        <source>Non supported item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+77"/>
+        <source>Not detected</source>
+        <translation>Не найдено</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Collapse items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Expand items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Add to right zone</source>
+        <translation>Добавить в правую зону</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Disable component</source>
+        <translation>Отключить компонент</translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>Drop here for System tray</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Drop here for Status icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>BarScreenCapture</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+10"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarScreenCapture.qml" line="+13"/>
         <source>Screen Capture</source>
         <translation>Захват экрана</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Configuration</source>
         <translation>Настройка</translation>
     </message>
@@ -3751,29 +3557,29 @@
 <context>
     <name>BarStatusIcons</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+10"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarStatusIcons.qml" line="+13"/>
         <source>Status icons</source>
         <translation>Значки состояния</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Layout</source>
-        <translation type="unfinished">Макет</translation>
+        <translation>Макет</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Toggle &amp; rearrange</source>
-        <translation type="unfinished">Включение и порядок</translation>
+        <translation>Включение и порядок</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Rearranging moved to Toggle &amp; rearrange</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Network</source>
-        <translation type="unfinished">Сеть</translation>
+        <translation>Сеть</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -3789,34 +3595,59 @@
 <context>
     <name>BarTray</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarTray.qml" line="+16"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarTray.qml" line="+60"/>
         <source>Tray</source>
         <translation>Лоток</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
+        <source>Appearance</source>
+        <translation>Внешний вид</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Choose how the tray sits on the bar and how its icons look.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Tray style</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Choose between the overflow box and expanding inline on the bar</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+7"/>
         <source>Modern</source>
-        <translation type="unfinished">Современный</translation>
+        <translation>Современный</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Expand on bar</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
+        <source>Collapse extra icons into the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Icons marked In box wait in the tray box. When off, every shown icon stays on the bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Background</source>
         <translation>Фон</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Draw a pill behind the tray box and its icons</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
@@ -3824,60 +3655,115 @@
         <translation>Перекрашивать значки</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Compact</source>
-        <translation>Компактно</translation>
+        <location line="+8"/>
+        <source>Show the tray overflow popout when hovering the arrow</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+0"/>
+        <source>Only available with the Modern tray style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Icon placement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>On bar shows the icon next to the tray. In box keeps it in the tray&apos;s overflow. Hidden removes it from the bar and box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Reset placement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>%1 on bar · %2 in box · %3 hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Tray applications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Move up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Move down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Drag a row, or use the arrows, to change the order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Bar icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Bar icon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Bar icon · not active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Status icons</source>
+        <translation>Значки состояния</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Status icon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Status icon · not active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-168"/>
         <source>Popout on hover</source>
         <translation>Окно при наведении</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Show the tray menu popout when hovering</source>
-        <translation>Показывать меню лотка при наведении</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Icons</source>
-        <translation>Значки</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>While Compact is off, every icon stays on the bar. Collapse only applies once Compact is on.</source>
-        <translation type="unfinished">Пока компактный режим выключен, все значки остаются на панели; сворачивание действует после его включения.</translation>
-    </message>
-    <message>
-        <location line="+14"/>
+        <location line="+47"/>
         <source>Not running</source>
         <translation>Не запущено</translation>
     </message>
     <message>
-        <location line="+48"/>
-        <source>Forget</source>
-        <translation>Забыть</translation>
-    </message>
-    <message>
-        <location line="+20"/>
+        <location line="+60"/>
         <source>No tray icons have been seen yet.</source>
         <translation>Значки лотка ещё не обнаружены.</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Drag a row to change the order</source>
-        <translation>Перетащите строку, чтобы изменить порядок</translation>
     </message>
 </context>
 <context>
     <name>BarUpdates</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+19"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarUpdates.qml" line="+20"/>
         <source>Updates</source>
         <translation>Обновления</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Show update indicator</source>
         <translation>Показывать индикатор обновлений</translation>
     </message>
@@ -3892,7 +3778,7 @@
         <translation>Постоянный значок на панели задач; меняется, когда доступно обновление Caelestia</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>Turn on update checking</source>
         <translation>Включить проверку обновлений</translation>
     </message>
@@ -3905,7 +3791,7 @@
 <context>
     <name>BarWeather</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarWeather.qml" line="+15"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarWeather.qml" line="+14"/>
         <source>Auto</source>
         <translation>Авто</translation>
     </message>
@@ -3953,7 +3839,7 @@
 <context>
     <name>BarWorkspaces</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/BarWorkspaces.qml" line="+18"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/BarWorkspaces.qml" line="+21"/>
         <source>Shape</source>
         <translation>Форма</translation>
     </message>
@@ -3968,7 +3854,7 @@
         <translation>Рабочие столы</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+36"/>
         <source>Shown</source>
         <translation>Показывать</translation>
     </message>
@@ -3978,7 +3864,7 @@
         <translation>Сколько рабочих столов отображать</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+24"/>
         <source>Active indicator</source>
         <translation>Индикатор активного</translation>
     </message>
@@ -4003,7 +3889,7 @@
         <translation>Рисовать рабочий стол фигурой Material или его номером</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Show windows</source>
         <translation>Показывать окна</translation>
     </message>
@@ -4024,16 +3910,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>Windows on special workspaces</source>
-        <translation>Окна на специальных рабочих столах</translation>
-    </message>
-    <message>
-        <location line="+7"/>
         <source>Max window icons</source>
         <translation>Макс. значков окон</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Per monitor</source>
         <translation>Для каждого монитора</translation>
     </message>
@@ -4046,49 +3927,54 @@
 <context>
     <name>Battery</name>
     <message>
-        <location filename="../modules/bar/popouts/Battery.qml" line="+51"/>
+        <location filename="../modules/bar/popouts/Battery.qml" line="+44"/>
         <source>Full</source>
-        <translation type="unfinished">Полная</translation>
+        <translation>Полная</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Holding at %1</source>
-        <translation type="unfinished"/>
+        <location line="+2"/>
+        <source>Charged</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+2"/>
+        <source>Not charging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>until %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>full at %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1h %2m</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1h</source>
-        <translation type="unfinished">%1ч</translation>
+        <translation>%1ч</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1m</source>
-        <translation type="unfinished">%1м</translation>
+        <translation>%1м</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>%1 left</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 to full</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
@@ -4106,25 +3992,26 @@
         <translation>Неизвестная причина</translation>
     </message>
     <message>
-        <location line="+200"/>
+        <location line="+197"/>
         <source>Performance degraded</source>
-        <translation type="unfinished"/>
+        <extracomment>charger or thermal warning: the battery cannot draw full power</extracomment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+187"/>
+        <location line="+193"/>
         <source>Battery</source>
         <translation>Батарея</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Power</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>BatteryMonitor</name>
     <message>
-        <location filename="../modules/BatteryMonitor.qml" line="+30"/>
+        <location filename="../modules/BatteryMonitor.qml" line="+33"/>
         <source>Charger unplugged</source>
         <translation>Зарядка отключена</translation>
     </message>
@@ -4134,7 +4021,7 @@
         <translation>Батарея разряжается</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Charger plugged in</source>
         <translation>Зарядка подключена</translation>
     </message>
@@ -4144,7 +4031,7 @@
         <translation>Батарея заряжается</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+39"/>
         <source>Battery warning</source>
         <translation>Предупреждение о батарее</translation>
     </message>
@@ -4157,27 +4044,37 @@
 <context>
     <name>BatteryTank</name>
     <message>
-        <location filename="../modules/dashboard/performance/BatteryTank.qml" line="+87"/>
+        <location filename="../modules/dashboard/performance/BatteryTank.qml" line="+86"/>
         <source>Battery</source>
         <translation>Батарея</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+8"/>
         <source>%1 W</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+8"/>
         <source>%1 health</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+16"/>
         <source>Full</source>
         <translation>Полная</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
+        <source>Charged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Not charging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Charging</source>
         <translation>Зарядка</translation>
     </message>
@@ -4203,12 +4100,12 @@
         <translation>Включено</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+8"/>
         <source>Discovering</source>
         <translation>Поиск</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>%1 device%2 available</source>
         <translation>Доступно устройств: %1</translation>
     </message>
@@ -4242,7 +4139,7 @@
         <translation>Подключённые устройства</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+15"/>
         <source>No saved devices</source>
         <translation>Нет сохранённых устройств</translation>
     </message>
@@ -4257,17 +4154,27 @@
         <translation>Неизвестно</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+12"/>
+        <source>Connecting...</source>
+        <translation>Подключение...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Disconnecting...</source>
+        <translation>Отключение...</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Connected%1</source>
         <translation>Подключено%1</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-1"/>
         <source>Saved</source>
         <translation>Сохранённые</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+78"/>
         <source>Pair new device</source>
         <translation>Новое устройство</translation>
     </message>
@@ -4295,12 +4202,12 @@
 <context>
     <name>BluetoothPairing</name>
     <message>
-        <location filename="../modules/nexus/pages/bluetooth/BluetoothPairing.qml" line="+24"/>
+        <location filename="../modules/nexus/pages/bluetooth/BluetoothPairing.qml" line="+25"/>
         <source>Pair new device</source>
-        <translation type="unfinished">Новое устройство</translation>
+        <translation>Новое устройство</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+44"/>
         <source>Available devices</source>
         <translation>Доступные устройства</translation>
     </message>
@@ -4310,7 +4217,7 @@
         <translation>Поиск устройств…</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+59"/>
         <source>Unknown device</source>
         <translation>Неизвестное устройство</translation>
     </message>
@@ -4323,7 +4230,7 @@
 <context>
     <name>Brightness</name>
     <message>
-        <location filename="../services/Brightness.qml" line="+134"/>
+        <location filename="../services/Brightness.qml" line="+111"/>
         <source>Increase brightness</source>
         <translation>Увеличить яркость</translation>
     </message>
@@ -4429,7 +4336,7 @@
 <context>
     <name>Buttons</name>
     <message>
-        <location filename="../modules/windowinfo/Buttons.qml" line="+22"/>
+        <location filename="../modules/windowinfo/Buttons.qml" line="+23"/>
         <source>Move to workspace</source>
         <translation>На рабочий стол</translation>
     </message>
@@ -4464,18 +4371,18 @@
     <message>
         <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/CaelestiafetchCard.qml" line="+38"/>
         <source>%1 hours, %2 mins</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 mins</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CalcItem</name>
     <message>
-        <location filename="../modules/launcher/items/CalcItem.qml" line="+60"/>
+        <location filename="../modules/launcher/items/CalcItem.qml" line="+61"/>
         <source>Calculating...</source>
         <translation>Вычисление...</translation>
     </message>
@@ -4547,7 +4454,7 @@
     <message>
         <location line="+13"/>
         <source>Add the calendar&apos;s iCal address. In Google Calendar it is under Settings, then your calendar, then Secret address in iCal format. Nextcloud and Fastmail call it an export or subscription link, and a local .ics file works too. The address is read only and refreshed every few minutes, so changes in Google show up here on their own.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
@@ -4600,65 +4507,20 @@
         <translation>Обновить</translation>
     </message>
     <message>
-        <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+79"/>
+        <location filename="../modules/bar/popouts/clock/CalendarPage.qml" line="+309"/>
         <source>Today</source>
-        <translation type="unfinished">Сегодня</translation>
+        <translation>Сегодня</translation>
     </message>
     <message>
-        <location line="+100"/>
-        <source>All day</source>
-        <translation type="unfinished">Весь день</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>No calendars yet - click to add one</source>
-        <translation type="unfinished">Календарей пока нет — нажмите, чтобы добавить</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Could not read %1 - click to check the address</source>
-        <translation type="unfinished">Не удалось прочитать %1 — нажмите, чтобы проверить адрес</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>No events</source>
-        <translation type="unfinished">Нет событий</translation>
-    </message>
-    <message>
-        <location line="+658"/>
-        <source>What&apos;s on %1?</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+37"/>
+        <location line="+29"/>
         <source>Tip: click a day to see its events</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+93"/>
-        <source>%1 · Public holiday</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+74"/>
-        <source>years</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>day</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>days</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CalendarWidget</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/CalendarWidget.qml" line="+33"/>
+        <location filename="../modules/background/desktopicons/widgets/CalendarWidget.qml" line="+27"/>
         <source>No calendars yet</source>
         <translation>Календарей пока нет</translation>
     </message>
@@ -4673,7 +4535,7 @@
         <translation>Нет событий</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+15"/>
         <source>All day</source>
         <translation>Весь день</translation>
     </message>
@@ -4681,12 +4543,12 @@
 <context>
     <name>CaptureCard</name>
     <message>
-        <location filename="../modules/utilities/cards/CaptureCard.qml" line="+105"/>
+        <location filename="../modules/utilities/cards/CaptureCard.qml" line="+116"/>
         <source>Screen Capture</source>
         <translation>Захват экрана</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Paused</source>
         <translation>Пауза</translation>
     </message>
@@ -4696,13 +4558,18 @@
         <translation>Идёт запись...</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>In use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+21"/>
-        <location line="+187"/>
+        <location line="+186"/>
         <source>Record</source>
         <translation>Запись</translation>
     </message>
     <message>
-        <location line="-186"/>
+        <location line="-185"/>
         <location line="+9"/>
         <location line="+9"/>
         <location line="+9"/>
@@ -4732,13 +4599,13 @@
     </message>
     <message>
         <location line="+9"/>
-        <location line="+84"/>
+        <location line="+83"/>
         <source>Use Spectacle</source>
         <translation>Использовать Spectacle</translation>
     </message>
     <message>
-        <location line="-83"/>
-        <location line="+84"/>
+        <location line="-82"/>
+        <location line="+83"/>
         <source>Spectacle</source>
         <translation>Spectacle</translation>
     </message>
@@ -4815,7 +4682,7 @@
 <context>
     <name>Categories</name>
     <message>
-        <location filename="../modules/launcher/services/Categories.qml" line="+12"/>
+        <location filename="../modules/launcher/services/Categories.qml" line="+11"/>
         <source>Favorites</source>
         <translation>Избранное</translation>
     </message>
@@ -4896,121 +4763,288 @@
     </message>
 </context>
 <context>
+    <name>CategoryChip</name>
+    <message>
+        <location filename="../modules/whatsnew/CategoryChip.qml" line="+16"/>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+</context>
+<context>
+    <name>ChatInput</name>
+    <message>
+        <location filename="../modules/sidebar/ai/ChatInput.qml" line="+48"/>
+        <source>Attach a file</source>
+        <translation>Прикрепить файл</translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>Ask assistant...</source>
+        <translation>Спросить ассистента...</translation>
+    </message>
+</context>
+<context>
     <name>ChatMessage</name>
     <message>
-        <location filename="../modules/sidebar/ai/ChatMessage.qml" line="+156"/>
+        <location filename="../modules/sidebar/ai/ChatMessage.qml" line="+124"/>
         <source>Thought Process</source>
         <translation>Ход рассуждений</translation>
+    </message>
+    <message>
+        <location line="+96"/>
+        <source>Hide earlier steps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>+%1 earlier steps</source>
+        <translation>+%1 предыдущих шагов</translation>
+    </message>
+</context>
+<context>
+    <name>ChatModeSwitcher</name>
+    <message>
+        <location filename="../modules/sidebar/ai/ChatModeSwitcher.qml" line="+49"/>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>History</source>
+        <translation>История</translation>
+    </message>
+</context>
+<context>
+    <name>ChatSelectors</name>
+    <message>
+        <location filename="../modules/sidebar/ai/ChatSelectors.qml" line="+29"/>
+        <source>Bypass</source>
+        <translation>Обход</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Accept edits</source>
+        <translation>Принять правки</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+88"/>
+        <source>Auto</source>
+        <translation>Авто</translation>
+    </message>
+    <message>
+        <location line="-86"/>
+        <source>Plan</source>
+        <translation>План</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Read-only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Provider</source>
+        <translation>Провайдер</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Select Model</source>
+        <translation>Выбор модели</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Planner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Executor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Effort</source>
+        <translation>Усилие</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Account</source>
+        <translation>Аккаунт</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Permissions</source>
+        <translation>Разрешения</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Auto mode: edit files and run commands without asking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Working directory</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Chrono</name>
     <message>
-        <location filename="../services/Chrono.qml" line="+156"/>
+        <location filename="../services/Chrono.qml" line="+129"/>
         <source>Short break</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Long break</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+162"/>
+        <location line="+148"/>
         <source>Focus</source>
-        <translation type="unfinished">Концентрация</translation>
+        <translation>Концентрация</translation>
     </message>
     <message>
         <location line="-3"/>
         <source>Cycle complete · %1 break</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Back to focus · %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Focus done · %1 break</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+88"/>
+        <location line="+86"/>
         <source>Your %1 timer has finished</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Timers</source>
-        <translation type="unfinished">Таймеры</translation>
+        <translation>Таймеры</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Time&apos;s up</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+53"/>
         <source>%1 h</source>
-        <translation type="unfinished">%1 ч</translation>
+        <translation>%1 ч</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 min</source>
-        <translation type="unfinished">%1 мин</translation>
+        <translation>%1 мин</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 s</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>0 s</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+82"/>
         <source>Open the clock popout on the calendar</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Open the clock popout on the timer</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Open the clock popout on Focus (Pomodoro)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Open the clock popout on the stopwatch</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Open the clock popout on world clocks</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+6"/>
         <source>Start a focus session, or pause/resume the current one</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Pause or resume the running timer, focus session or stopwatch</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ClaudeAccounts</name>
+    <message>
+        <location filename="../modules/nexus/pages/ai/ClaudeAccounts.qml" line="+33"/>
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Account</source>
+        <translation>Аккаунт</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>Login done? You can close this window.</source>
+        <translation>Вход выполнен? Это окно можно закрыть.</translation>
+    </message>
+</context>
+<context>
+    <name>ClaudeCli</name>
+    <message>
+        <location filename="../modules/nexus/pages/ai/ClaudeCli.qml" line="+37"/>
+        <source>Installing…</source>
+        <translation>Установка…</translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>Installed.</source>
+        <translation>Установлено.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install failed (%1)</source>
+        <translation>Не удалось установить (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>CliRuns</name>
+    <message>
+        <location filename="../modules/sidebar/ai/CliRuns.qml" line="+162"/>
+        <source>(stopped)</source>
+        <translation>(остановлено)</translation>
     </message>
 </context>
 <context>
     <name>ClipItem</name>
     <message>
-        <location filename="../modules/launcher/items/ClipItem.qml" line="+31"/>
+        <location filename="../modules/launcher/items/ClipItem.qml" line="+30"/>
         <source>Copied to clipboard</source>
         <translation>Скопировано в буфер обмена</translation>
     </message>
@@ -5018,72 +5052,72 @@
 <context>
     <name>ClipboardPage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/ClipboardPage.qml" line="+18"/>
+        <location filename="../modules/nexus/pages/services/ClipboardPage.qml" line="+20"/>
         <source>Bar popout</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Launcher</source>
-        <translation type="unfinished">Лаунчер</translation>
+        <translation>Лаунчер</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Clipboard</source>
-        <translation type="unfinished">Буфер обмена</translation>
+        <translation>Буфер обмена</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>Behavior</source>
-        <translation type="unfinished">Поведение</translation>
+        <translation>Поведение</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Default clipboard</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Which clipboard panel Meta+V opens</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Bar status icon</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show the clipboard icon in the bar status pill</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Max clipboard entries</source>
-        <translation type="unfinished">Макс. записей буфера обмена</translation>
+        <translation>Макс. записей буфера обмена</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Number of copied items kept in history</source>
-        <translation type="unfinished">Сколько скопированных элементов хранить в истории</translation>
+        <translation>Сколько скопированных элементов хранить в истории</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Confirm clear</source>
-        <translation type="unfinished">Подтверждать очистку</translation>
+        <translation>Подтверждать очистку</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Ask before clearing the clipboard history</source>
-        <translation type="unfinished">Спрашивать перед очисткой истории буфера обмена</translation>
+        <translation>Спрашивать перед очисткой истории буфера обмена</translation>
     </message>
 </context>
 <context>
     <name>ClockPopout</name>
     <message>
-        <location filename="../modules/bar/popouts/clock/ClockPopout.qml" line="+43"/>
+        <location filename="../modules/bar/popouts/clock/ClockPopout.qml" line="+33"/>
         <source>Calendar</source>
-        <translation type="unfinished">Календарь</translation>
+        <translation>Календарь</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -5093,63 +5127,43 @@
     <message>
         <location line="+4"/>
         <source>Stopwatch</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+5"/>
         <source>World</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+432"/>
-        <source>Week %1</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+58"/>
-        <source>Today</source>
-        <translation type="unfinished">Сегодня</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>1 day</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1d</source>
-        <translation type="unfinished">%1д</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>ColourSelect</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/ColourSelect.qml" line="+39"/>
+        <location filename="../modules/nexus/pages/wallandstyle/ColourSelect.qml" line="+18"/>
         <source>Colors</source>
         <translation>Цвета</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+16"/>
         <source>Dynamic</source>
         <translation>Динамические</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+1"/>
         <source>Colors that follow your wallpaper</source>
         <translation>Цвета, которые подстраиваются под обои</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+53"/>
         <source>Light</source>
         <translation>Светлая</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+21"/>
         <source>Dark</source>
         <translation>Тёмная</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+20"/>
         <source>Variants</source>
         <translation>Варианты</translation>
     </message>
@@ -5170,7 +5184,7 @@
 <context>
     <name>Connectivity</name>
     <message>
-        <location filename="../services/Connectivity.qml" line="+101"/>
+        <location filename="../services/Connectivity.qml" line="+98"/>
         <source>No sign-in page answered.</source>
         <translation>Страница входа не ответила.</translation>
     </message>
@@ -5178,7 +5192,7 @@
 <context>
     <name>Content</name>
     <message>
-        <location filename="../modules/dashboard/Content.qml" line="+26"/>
+        <location filename="../modules/dashboard/Content.qml" line="+25"/>
         <source>Dashboard</source>
         <translation>Дашборд</translation>
     </message>
@@ -5208,12 +5222,12 @@
         <translation>Терминал</translation>
     </message>
     <message>
-        <location filename="../modules/launcher/Content.qml" line="+34"/>
+        <location filename="../modules/launcher/Content.qml" line="+32"/>
         <source>there</source>
         <translation>друг</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+89"/>
         <source>Clipboard history cleared</source>
         <translation>История буфера обмена очищена</translation>
     </message>
@@ -5223,38 +5237,34 @@
         <translation>Не удалось очистить историю буфера обмена</translation>
     </message>
     <message>
-        <location line="+139"/>
-        <location line="+127"/>
+        <location line="+190"/>
         <source>Log Out</source>
         <translation>Выйти</translation>
     </message>
     <message>
-        <location line="-119"/>
-        <location line="+128"/>
+        <location line="+9"/>
         <location filename="../modules/session/Content.qml" line="+24"/>
         <source>Sleep</source>
         <translation>Сон</translation>
     </message>
     <message>
-        <location line="-120"/>
-        <location line="+129"/>
+        <location line="+9"/>
         <location filename="../modules/session/Content.qml" line="+2"/>
         <source>Restart</source>
         <translation>Перезагрузка</translation>
     </message>
     <message>
-        <location line="-119"/>
-        <location line="+128"/>
+        <location line="+9"/>
         <source>Shut Down</source>
         <translation>Выключение</translation>
     </message>
     <message>
-        <location line="-110"/>
+        <location line="-101"/>
         <source>Hello, %1</source>
         <translation>Здравствуйте, %1</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+40"/>
         <source>Most used</source>
         <translation>Часто используемые</translation>
     </message>
@@ -5264,12 +5274,27 @@
         <translation>А-Я</translation>
     </message>
     <message>
-        <location line="+101"/>
+        <location line="+127"/>
         <source>Type &quot;%1&quot; for commands</source>
         <translation>Введите «%1» для команд</translation>
     </message>
     <message>
-        <location line="+343"/>
+        <location line="+0"/>
+        <source>Search windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Search wallpapers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+287"/>
+        <source>Power menu</source>
+        <translation>Меню питания</translation>
+    </message>
+    <message>
+        <location line="+49"/>
         <source>Clear clipboard history?</source>
         <translation>Очистить историю буфера обмена?</translation>
     </message>
@@ -5289,7 +5314,7 @@
         <translation>Очистить</translation>
     </message>
     <message>
-        <location filename="../modules/sidebar/Content.qml" line="+114"/>
+        <location filename="../modules/sidebar/Content.qml" line="+122"/>
         <source>Notifications</source>
         <translation>Уведомления</translation>
     </message>
@@ -5304,85 +5329,73 @@
         <translation>Новости</translation>
     </message>
     <message>
-        <location filename="../modules/bar/popouts/Content.qml" line="+95"/>
+        <location filename="../modules/bar/popouts/Content.qml" line="+38"/>
         <source>Greeter settings</source>
         <translation>Настройки приветствия</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+64"/>
-        <location line="+19"/>
-        <location line="+12"/>
-        <location line="+12"/>
-        <location line="+154"/>
-        <location line="+31"/>
-        <location line="+12"/>
-        <location line="+12"/>
-        <location line="+11"/>
-        <location line="+11"/>
-        <location line="+28"/>
-        <location line="+12"/>
-        <location line="+10"/>
+        <location line="+43"/>
+        <location line="+40"/>
         <source>Elements &amp; Modules</source>
         <translation>Элементы и модули</translation>
     </message>
     <message>
-        <location line="-326"/>
+        <location line="-76"/>
         <source>Clock settings</source>
         <translation>Настройки часов</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+2"/>
         <source>App menu settings</source>
         <translation>Настройки меню приложений</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+1"/>
         <source>Launcher settings</source>
         <translation>Настройки лаунчера</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+1"/>
         <source>Status icons settings</source>
         <translation>Настройки значков состояния</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+20"/>
         <source>Workspaces settings</source>
         <translation>Настройки рабочих столов</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+3"/>
         <source>GitHub settings</source>
         <translation>Настройки GitHub</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+1"/>
         <source>Media settings</source>
         <translation>Настройки медиа</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+1"/>
         <source>Performance settings</source>
         <translation>Настройки нагрузки</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+1"/>
         <source>Weather settings</source>
         <translation>Настройки погоды</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+1"/>
         <source>Screen Capture settings</source>
         <translation>Настройки захвата экрана</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+3"/>
         <source>Keep Awake settings</source>
         <translation>Настройки «Не засыпать»</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+1"/>
         <source>Dock settings</source>
         <translation>Настройки дока</translation>
     </message>
@@ -5404,38 +5417,43 @@
     <message>
         <location line="+2"/>
         <source>Lock</source>
-        <translation type="unfinished">Блокировка</translation>
+        <translation>Блокировка</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Switch user</source>
-        <translation type="unfinished">Сменить пользователя</translation>
+        <translation>Сменить пользователя</translation>
     </message>
     <message>
-        <location filename="../modules/clipboard/Content.qml" line="+137"/>
+        <location line="+141"/>
+        <source>Session animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../modules/clipboard/Content.qml" line="+133"/>
         <source>Search clipboard history</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+99"/>
+        <location line="+100"/>
         <source>Clipboard history needs cliphist. Install it to keep a history of what you copy.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Nothing matches that search</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>The clipboard is empty</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>ContentList</name>
     <message>
-        <location filename="../modules/launcher/ContentList.qml" line="+266"/>
+        <location filename="../modules/launcher/ContentList.qml" line="+284"/>
         <source>Images</source>
         <translation>Изображения</translation>
     </message>
@@ -5450,7 +5468,17 @@
         <translation>Видео</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+197"/>
+        <source>No matching windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No windows to switch to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+73"/>
         <source>cliphist not found</source>
         <translation>cliphist не найден</translation>
     </message>
@@ -5506,9 +5534,14 @@
 <context>
     <name>ContextMenuPage</name>
     <message>
-        <location filename="../modules/nexus/pages/desktop/ContextMenuPage.qml" line="+262"/>
+        <location filename="../modules/nexus/pages/desktop/ContextMenuPage.qml" line="+257"/>
         <source>Paste</source>
         <translation>Вставить</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Create New</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5518,7 +5551,7 @@
     <message>
         <location line="+1"/>
         <source>Icons</source>
-        <translation type="unfinished">Значки</translation>
+        <translation>Значки</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5547,14 +5580,14 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+267"/>
+        <location line="+271"/>
         <source>Add Shortcut...</source>
         <translation>Добавить ярлык...</translation>
     </message>
     <message>
         <location line="-183"/>
         <source>Right-click menu</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+87"/>
@@ -5592,7 +5625,17 @@
         <translation>Пусто</translation>
     </message>
     <message>
-        <location line="-312"/>
+        <location line="+51"/>
+        <source>Plugin items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Added by a plugin. A plugin that was not granted menu access is listed dimmed, and turning the plugin off removes its entries.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-376"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
@@ -5605,9 +5648,9 @@
         <translation>Вставить</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Icons</source>
-        <translation type="unfinished">Значки</translation>
+        <translation>Значки</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5661,14 +5704,50 @@
     </message>
     <message>
         <location line="+5"/>
-        <location line="+74"/>
+        <source>Create New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+79"/>
         <source>Widgets</source>
         <translation>Виджеты</translation>
     </message>
     <message>
-        <location line="-46"/>
+        <location line="-51"/>
         <source>Icon</source>
-        <translation type="unfinished">Значок</translation>
+        <translation>Значок</translation>
+    </message>
+</context>
+<context>
+    <name>CountdownChip</name>
+    <message>
+        <location filename="../modules/bar/popouts/clock/CountdownChip.qml" line="+94"/>
+        <source>Week %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Today</source>
+        <translation>Сегодня</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>1 day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1d</source>
+        <translation>%1д</translation>
+    </message>
+</context>
+<context>
+    <name>CountdownComposer</name>
+    <message>
+        <location filename="../modules/bar/popouts/clock/CountdownComposer.qml" line="+106"/>
+        <source>What&apos;s on %1?</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5682,7 +5761,7 @@
 <context>
     <name>CursorGuide</name>
     <message>
-        <location filename="../modules/screenshot/regionSelector/CursorGuide.qml" line="+27"/>
+        <location filename="../modules/screenshot/regionSelector/CursorGuide.qml" line="+26"/>
         <source>Copy region (LMB) or annotate (RMB)</source>
         <translation>Копировать область (ЛКМ) или пометки (ПКМ)</translation>
     </message>
@@ -5705,7 +5784,7 @@
 <context>
     <name>CursorPage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/CursorPage.qml" line="+23"/>
+        <location filename="../modules/nexus/pages/wallandstyle/CursorPage.qml" line="+25"/>
         <source>Cursor</source>
         <translation>Курсор</translation>
     </message>
@@ -5715,12 +5794,12 @@
         <translation>Указатель следует за светлой и тёмной темой оболочки. Выберите тему для каждого режима; размер применяется к обоим.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>Cursor theme</source>
         <translation>Тема курсора</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+3"/>
         <source>Light mode</source>
         <translation>Светлый режим</translation>
     </message>
@@ -5730,7 +5809,7 @@
         <translation>Используется, когда оболочка в светлом режиме</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+7"/>
         <source>Dark mode</source>
         <translation>Тёмный режим</translation>
     </message>
@@ -5740,14 +5819,14 @@
         <translation>Используется, когда оболочка в тёмном режиме</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+8"/>
         <source>Cursor size</source>
         <translation>Размер курсора</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+3"/>
         <source>Size</source>
-        <translation type="unfinished">Размер</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5769,12 +5848,12 @@
     </message>
     <message>
         <location line="+5"/>
-        <location line="+82"/>
+        <location line="+171"/>
         <source>Pill</source>
         <translation>Пилюля</translation>
     </message>
     <message>
-        <location line="-77"/>
+        <location line="-166"/>
         <source>Diamond</source>
         <translation>Ромб</translation>
     </message>
@@ -5819,23 +5898,217 @@
         <translation>Печенье, 12 граней</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <location line="+60"/>
+        <location line="+8"/>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location line="+139"/>
+        <source>Custom media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-134"/>
+        <source>Shapes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Vinyl</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+23"/>
         <source>Dashboard</source>
         <translation>Дашборд</translation>
     </message>
     <message>
-        <location line="-50"/>
-        <source>General</source>
-        <translation>Общие</translation>
+        <location line="+1"/>
+        <source>Top-edge drawer with clock, media, performance, and utilities</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Enabled</source>
-        <translation>Включено</translation>
+        <location line="+14"/>
+        <source>Dashboard settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <location line="+110"/>
+        <location line="+46"/>
+        <source>Enable Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-148"/>
+        <source>Profile picture shape</source>
+        <translation>Форма аватара</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Media player flair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Recolor custom media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <location line="+8"/>
+        <source>Media file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>Select a media file...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
+        <source>Media files (Images, GIFs, Videos)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Welcome message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Welcome message text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Blank for default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Ambient color glow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Ambient color glow unavailable in light mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Glow opacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <location line="+73"/>
+        <source>Update interval</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-72"/>
+        <source>Milliseconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+73"/>
+        <source>Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-186"/>
+        <source>Show clock seconds</source>
+        <translation>Секунды на часах</translation>
+    </message>
+    <message>
+        <location line="-68"/>
+        <source>Tabs</source>
+        <translation>Вкладки</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Turn on Dashboard above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Tab settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Visibility and options for configurable dashboard tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Dash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Media</source>
+        <translation>Медиа</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Performance</source>
+        <translation>Нагрузка</translation>
+    </message>
+    <message>
+        <location line="+192"/>
+        <source>Battery</source>
+        <translation>Батарея</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>GPU</source>
+        <translation>ГП</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>CPU</source>
+        <translation>ЦП</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Memory</source>
+        <translation>Память</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Storage</source>
+        <translation>Накопитель</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Network</source>
+        <translation>Сеть</translation>
+    </message>
+</context>
+<context>
+    <name>DashboardPanelSettings</name>
+    <message>
+        <location filename="../modules/nexus/pages/panels/DashboardPanelSettings.qml" line="+15"/>
+        <source>Dashboard settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Behavior &amp; Visibility</source>
+        <translation>Поведение и видимость</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+52"/>
+        <source>Turn on Dashboard to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-48"/>
         <source>Show on hover</source>
         <translation>Показ при наведении</translation>
     </message>
@@ -5845,42 +6118,42 @@
         <translation>Показывать, когда курсор доходит до края экрана</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Dashboard profile picture shape</source>
-        <translation>Форма аватара в дашборде</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Choose the shape of the profile picture on the dashboard</source>
-        <translation>Форма аватара профиля в дашборде</translation>
-    </message>
-    <message>
-        <location line="+17"/>
-        <source>Show clock seconds</source>
-        <translation>Секунды на часах</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Display seconds below the clock in the dashboard</source>
-        <translation>Показывать секунды под часами в дашборде</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Tabs</source>
-        <translation>Вкладки</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Media</source>
-        <translation>Медиа</translation>
-    </message>
-    <message>
         <location line="+7"/>
-        <source>Performance</source>
-        <translation>Нагрузка</translation>
+        <source>Hover trigger depth</source>
+        <translation>Глубина зоны наведения</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+1"/>
+        <source>Distance in from the screen edge that opens the dashboard</source>
+        <translation>Расстояние от края экрана, на котором открывается дашборд</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Hover trigger width</source>
+        <translation>Ширина зоны наведения</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
+        <translation>Какая часть верхнего края открывает дашборд, в процентах от его ширины</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Drag threshold</source>
+        <translation>Порог перетаскивания</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pixels dragged before the dashboard opens</source>
+        <translation>Сколько пикселей протащить, чтобы открылся дашборд</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Extra Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Weather</source>
         <translation>Погода</translation>
     </message>
@@ -5894,156 +6167,65 @@
         <source>Terminal</source>
         <translation>Терминал</translation>
     </message>
+</context>
+<context>
+    <name>DateBadge</name>
     <message>
-        <location line="+8"/>
-        <source>Recolor media GIF</source>
-        <translation>Перекрашивать медиа-GIF</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Apply system theme colors to the media GIF</source>
-        <translation>Применять цвета системной темы к медиа-GIF</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Material shapes</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+124"/>
-        <source>Refresh</source>
-        <translation type="unfinished">Обновить</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Media refresh</source>
-        <translation type="unfinished">Обновление медиа</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>How often the media position updates (ms)</source>
-        <translation type="unfinished">Как часто обновляется позиция воспроизведения (мс)</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>System stats refresh</source>
-        <translation type="unfinished">Обновление статистики системы</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>CPU, memory and GPU update interval (seconds)</source>
-        <translation type="unfinished">Интервал обновления ЦП, памяти и ГП (секунды)</translation>
-    </message>
-    <message>
-        <location line="-138"/>
-        <source>Replace the media GIF with audio-reactive material shapes</source>
-        <translation>Заменить медиа-GIF фигурами Material, реагирующими на звук</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Ambient color mode</source>
-        <translation>Режим фонового цвета</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Ambient glow is unavailable in light mode</source>
-        <translation>Фоновое свечение недоступно в светлом режиме</translation>
+        <location filename="../modules/bar/popouts/clock/DateBadge.qml" line="+39"/>
+        <source>years</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Ambient light glow in media tab</source>
-        <translation>Фоновое свечение на вкладке медиа</translation>
+        <source>day</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Ambient glow opacity</source>
-        <translation>Непрозрачность фонового свечения</translation>
+        <location line="+0"/>
+        <source>days</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DayAgenda</name>
+    <message>
+        <location filename="../modules/bar/popouts/clock/DayAgenda.qml" line="+23"/>
+        <source>All day</source>
+        <translation>Весь день</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>Welcome splash</source>
-        <translation>Приветствие</translation>
+        <location line="+6"/>
+        <source>No calendars yet - click to add one</source>
+        <translation type="unfinished">Календарей пока нет — нажмите, чтобы добавить</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Show a welcome message on the dashboard</source>
-        <translation>Показывать приветственное сообщение в дашборде</translation>
+        <source>Could not read %1 - click to check the address</source>
+        <translation type="unfinished">Не удалось прочитать %1 — нажмите, чтобы проверить адрес</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Performance widgets</source>
-        <translation>Виджеты производительности</translation>
+        <location line="+2"/>
+        <source>No events</source>
+        <translation>Нет событий</translation>
+    </message>
+</context>
+<context>
+    <name>DeletedSnackbar</name>
+    <message>
+        <location filename="../modules/dashboard/notes/DeletedSnackbar.qml" line="+56"/>
+        <source>Note deleted</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Battery</source>
-        <translation>Батарея</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>GPU</source>
-        <translation>ГП</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>CPU</source>
-        <translation>ЦП</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Memory</source>
-        <translation>Память</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Storage</source>
-        <translation>Накопитель</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Network</source>
-        <translation>Сеть</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Behavior</source>
-        <translation>Поведение</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Hover trigger depth</source>
-        <translation>Глубина зоны наведения</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Distance in from the screen edge that opens the dashboard</source>
-        <translation>Расстояние от края экрана, на котором открывается дашборд</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Hover trigger width</source>
-        <translation>Ширина зоны наведения</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
-        <translation>Какая часть верхнего края открывает дашборд, в процентах от его ширины</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Drag threshold</source>
-        <translation>Порог перетаскивания</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Pixels dragged before the dashboard opens</source>
-        <translation>Сколько пикселей протащить, чтобы открылся дашборд</translation>
+        <location line="+19"/>
+        <source>Undo</source>
+        <translation>Отменить</translation>
     </message>
 </context>
 <context>
     <name>DesktopAddonsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/desktop/DesktopAddonsPage.qml" line="+25"/>
+        <location filename="../modules/nexus/pages/desktop/DesktopAddonsPage.qml" line="+23"/>
         <source>Center</source>
         <translation>По центру</translation>
     </message>
@@ -6073,17 +6255,17 @@
         <translation>Круг</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+29"/>
         <source>Desktop Addons</source>
         <translation>Дополнения стола</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+16"/>
         <source>Desktop clock</source>
         <translation>Часы на рабочем столе</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+64"/>
         <source>Enable Visualizer</source>
         <translation>Включить визуализатор</translation>
     </message>
@@ -6093,7 +6275,7 @@
         <translation>Показывать аудиовизуализатор на рабочем столе</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+64"/>
         <source>Profile</source>
         <translation>Профиль</translation>
     </message>
@@ -6103,7 +6285,7 @@
         <translation>Макет и стиль визуализатора</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+21"/>
         <source>Auto-hide visualizer</source>
         <translation>Автоскрытие визуализатора</translation>
     </message>
@@ -6123,7 +6305,7 @@
         <translation>Формы медиа</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+8"/>
         <source>Auto-hide media shapes</source>
         <translation>Автоскрытие медиафигур</translation>
     </message>
@@ -6133,47 +6315,54 @@
         <translation>Скрывать медиафигуры, когда открыто окно</translation>
     </message>
     <message>
-        <location line="-179"/>
+        <location line="-194"/>
         <source>Desktop lyrics</source>
         <translation>Текст песни на столе</translation>
     </message>
     <message>
-        <location line="-83"/>
+        <location line="-94"/>
         <source>Classic orb and bottom bars</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Orb with circular bars</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Vinyl record with circular bars</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Double reversed</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+23"/>
         <source>Auto</source>
-        <translation type="unfinished">Авто</translation>
+        <translation>Авто</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Quickshell</source>
-        <translation type="unfinished">Quickshell</translation>
+        <translation>Quickshell</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Plasma</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+30"/>
+        <location line="+15"/>
+        <location line="+186"/>
+        <source>Turn off Disable Quickshell desktop to use desktop addons.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-160"/>
         <source>Auto-hide lyrics</source>
         <translation>Автоскрытие текста песни</translation>
     </message>
@@ -6183,62 +6372,62 @@
         <translation>Скрывать текст песни, когда открыто окно</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Visualizer</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Troubleshooting</source>
-        <translation type="unfinished">Устранение неполадок</translation>
+        <translation>Устранение неполадок</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Show audio bars over the built-in wallpaper</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+17"/>
         <source>Music visualizer style</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Choose a style for the desktop visualizer</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Add a Media Shapes widget to use circular styles</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+15"/>
         <source>Center gap</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Space left between the two halves of the visualizer</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>%1%</source>
-        <translation type="unfinished">%1%</translation>
+        <translation>%1%</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+10"/>
         <source>Engine</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Choose which visualizer renderer to use</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+50"/>
         <source>Hide on all monitors</source>
         <translation>Скрыть на всех мониторах</translation>
     </message>
@@ -6250,26 +6439,26 @@
     <message>
         <location line="+14"/>
         <source>Right-click the desktop, choose Edit Plasma Widgets, then right-click the visualizer and choose Configure</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Music snowfall</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Enable music snowfall</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show falling particles on the desktop while music is playing</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-172"/>
-        <location line="+26"/>
+        <location line="-185"/>
+        <location line="+28"/>
         <source>Invert colors</source>
         <translation>Инвертировать цвета</translation>
     </message>
@@ -6282,7 +6471,12 @@
 <context>
     <name>DesktopContextMenu</name>
     <message>
-        <location filename="../modules/background/DesktopContextMenu.qml" line="+109"/>
+        <location filename="../modules/background/DesktopContextMenu.qml" line="+133"/>
+        <source>Plugins</source>
+        <translation>Плагины</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Done Editing Widgets</source>
         <translation>Завершить редактирование виджетов</translation>
     </message>
@@ -6302,15 +6496,49 @@
         <translation>Разблокировать все виджеты</translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+80"/>
         <source>Widgets</source>
         <translation>Виджеты</translation>
     </message>
 </context>
 <context>
+    <name>DesktopFileOps</name>
+    <message>
+        <location filename="../modules/background/desktopicons/DesktopFileOps.qml" line="+37"/>
+        <location line="+23"/>
+        <location line="+4"/>
+        <source>File operation failed</source>
+        <translation>Не удалось выполнить файловую операцию</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Could not create the folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Could not create the file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>%1 could not complete the request</source>
+        <translation>%1 не удалось выполнить запрос</translation>
+    </message>
+</context>
+<context>
+    <name>DesktopGroupActions</name>
+    <message>
+        <location filename="../modules/background/desktopicons/DesktopGroupActions.qml" line="+42"/>
+        <location line="+3"/>
+        <source>Group</source>
+        <translation>Группа</translation>
+    </message>
+</context>
+<context>
     <name>DesktopIconContextMenu</name>
     <message>
-        <location filename="../modules/background/DesktopIconContextMenu.qml" line="+65"/>
+        <location filename="../modules/background/DesktopIconContextMenu.qml" line="+63"/>
         <source>Open %1 Items</source>
         <translation>Открыть элементы (%1)</translation>
     </message>
@@ -6436,15 +6664,9 @@
     </message>
 </context>
 <context>
-    <name>DesktopIcons</name>
+    <name>DesktopSession</name>
     <message>
-        <location filename="../modules/background/DesktopIcons.qml" line="+721"/>
-        <location line="+3"/>
-        <source>Group</source>
-        <translation>Группа</translation>
-    </message>
-    <message>
-        <location line="+459"/>
+        <location filename="../modules/background/desktopicons/DesktopSession.qml" line="+572"/>
         <location line="+10"/>
         <source>Rename failed</source>
         <translation>Не удалось переименовать</translation>
@@ -6453,18 +6675,6 @@
         <location line="-10"/>
         <source>Could not save desktop entry</source>
         <translation>Не удалось сохранить элемент рабочего стола</translation>
-    </message>
-    <message>
-        <location line="+34"/>
-        <location line="+26"/>
-        <location line="+4"/>
-        <source>File operation failed</source>
-        <translation>Не удалось выполнить файловую операцию</translation>
-    </message>
-    <message>
-        <location line="+647"/>
-        <source>%1 could not complete the request</source>
-        <translation>%1 не удалось выполнить запрос</translation>
     </message>
 </context>
 <context>
@@ -6495,52 +6705,52 @@
         <translation>Рабочий стол</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>Desktop Settings</source>
         <translation>Настройки рабочего стола</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Disable Quickshell desktop</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+14"/>
         <source>Show desktop icons</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+13"/>
         <source>Material You icons</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+41"/>
         <source>Desktop icon size</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Arrange icons automatically</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-112"/>
+        <location line="-77"/>
         <source>Turn off desktop icons, widgets and the wallpaper so Plasma&apos;s own desktop takes over</source>
         <translation type="unfinished">Полностью отключить функции рабочего стола Quickshell и использовать рабочий стол Plasma.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+14"/>
         <source>Enable icons for Caelestia desktop</source>
         <translation>Включить значки на рабочем столе Caelestia</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+13"/>
         <source>Override the KDE icon theme for desktop icons only</source>
         <translation>Заменять тему значков KDE только для значков рабочего стола</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+12"/>
         <source>Vibrant Icons</source>
         <translation>Яркие значки</translation>
     </message>
@@ -6550,7 +6760,7 @@
         <translation type="unfinished">Повысить насыщенность значков Material You</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+11"/>
         <source>Icon Vibrancy</source>
         <translation>Насыщенность значков</translation>
     </message>
@@ -6560,7 +6770,7 @@
         <translation>Уровень насыщенности ярких значков Material You</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+16"/>
         <source>Ctrl+scroll on the desktop also changes it</source>
         <translation>Ctrl+прокрутка на рабочем столе также меняет его</translation>
     </message>
@@ -6583,7 +6793,7 @@
         <translation>Неизвестный альбом</translation>
     </message>
     <message>
-        <location filename="../modules/windowinfo/Details.qml" line="+16"/>
+        <location filename="../modules/windowinfo/Details.qml" line="+15"/>
         <location line="+7"/>
         <source>No active client</source>
         <translation>Нет активного клиента</translation>
@@ -6663,7 +6873,7 @@
 <context>
     <name>DinoGame</name>
     <message>
-        <location filename="../modules/sidebar/DinoGame.qml" line="+268"/>
+        <location filename="../modules/sidebar/DinoGame.qml" line="+261"/>
         <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/DinoGame.qml" line="+177"/>
         <source>All up to date!</source>
         <translation>Всё обновлено!</translation>
@@ -6675,7 +6885,7 @@
         <translation>Нажмите, чтобы играть</translation>
     </message>
     <message>
-        <location line="+99"/>
+        <location line="+96"/>
         <source>G A M E   O V E R
 Click to restart</source>
         <translation>ИГРА ОКОНЧЕНА
@@ -6735,7 +6945,7 @@ Click to continue</source>
 <context>
     <name>DiscordRPC</name>
     <message>
-        <location filename="../services/DiscordRPC.qml" line="+218"/>
+        <location filename="../services/DiscordRPC.qml" line="+217"/>
         <location line="+74"/>
         <location line="+51"/>
         <source>Playing via Steam</source>
@@ -6765,7 +6975,7 @@ Click to continue</source>
 <context>
     <name>DisplayModesPage</name>
     <message>
-        <location filename="../modules/nexus/pages/display/DisplayModesPage.qml" line="+22"/>
+        <location filename="../modules/nexus/pages/display/DisplayModesPage.qml" line="+20"/>
         <source>Resolution &amp; refresh rate</source>
         <translation>Разрешение и частота обновления</translation>
     </message>
@@ -6778,7 +6988,7 @@ Click to continue</source>
 <context>
     <name>DisplayPage</name>
     <message>
-        <location filename="../modules/nexus/pages/DisplayPage.qml" line="+57"/>
+        <location filename="../modules/nexus/pages/DisplayPage.qml" line="+56"/>
         <source>Normal</source>
         <translation>Обычная</translation>
     </message>
@@ -6798,19 +7008,124 @@ Click to continue</source>
         <translation>Справа</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+7"/>
+        <source>Never</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Always</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+7"/>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Full</source>
+        <translation>Полная</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Limited</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+184"/>
+        <source>Extend</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-180"/>
+        <source>Duplicate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Single screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
         <source>Unknown mode</source>
         <translation>Неизвестный режим</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+52"/>
+        <location line="+198"/>
+        <location line="+27"/>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <location line="-216"/>
+        <location line="+175"/>
+        <source>Primary display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-174"/>
+        <source>All displays</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+38"/>
         <source>Displays</source>
         <translation>Дисплеи</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+25"/>
         <source>Screen settings need Plasma&apos;s kscreen package. Install it to manage displays here.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Layout</source>
+        <translation>Макет</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Projection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Extend the desktop, show the same picture on every screen, or use one screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Lock screen display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show the lock screen on one screen and leave the others frosted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Remember window locations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Put windows back where they were when the same screens reconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Minimize windows on disconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hide windows that were on a screen when that screen goes away</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+19"/>
@@ -6819,6 +7134,11 @@ Click to continue</source>
     </message>
     <message>
         <location line="+3"/>
+        <source>Identify</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>Enabled</source>
         <translation>Включено</translation>
     </message>
@@ -6865,10 +7185,55 @@ Click to continue</source>
     <message>
         <location line="+1"/>
         <source>High dynamic range, and the wide color gamut that goes with it</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
+        <source>Where new windows and the shell open by default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Mirror</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show the same picture as another screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Variable refresh rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Follow the game&apos;s frame rate instead of a fixed refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>RGB range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Automatic, full or limited color levels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Color profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Path to an ICC profile, or empty to use the display default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>Input</source>
         <translation>Ввод</translation>
     </message>
@@ -6917,42 +7282,293 @@ Click to continue</source>
     </message>
 </context>
 <context>
+    <name>Displays</name>
+    <message>
+        <location filename="../services/Displays.qml" line="+225"/>
+        <source>Primary display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>All displays</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DockContext</name>
     <message>
-        <location filename="../modules/bar/popouts/DockContext.qml" line="+106"/>
+        <location filename="../modules/bar/popouts/DockContext.qml" line="+62"/>
+        <location line="+50"/>
         <source>Unpin from dock</source>
         <translation>Открепить от дока</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-50"/>
+        <location line="+50"/>
         <source>Pin to dock</source>
         <translation>Закрепить в доке</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="-50"/>
+        <location line="+71"/>
         <source>Show all windows</source>
         <translation>Показать все окна</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-71"/>
+        <location line="+82"/>
         <source>Open new window</source>
         <translation>Открыть новое окно</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="-80"/>
+        <location line="+113"/>
         <source>Recent files</source>
         <translation>Недавние файлы</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="-115"/>
+        <location line="+161"/>
         <source>End task</source>
         <translation>Завершить задачу</translation>
     </message>
 </context>
 <context>
+    <name>DockManager</name>
+    <message>
+        <location filename="../services/DockManager.qml" line="+369"/>
+        <source>Nexus</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DockPanel</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+17"/>
+        <location filename="../modules/nexus/pages/panels/DockPanel.qml" line="+29"/>
+        <source>Dock</source>
+        <translation>Док</translation>
+    </message>
+    <message>
+        <location line="+75"/>
+        <source>Window Management</source>
+        <translation>Управление окнами</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Window grouping</source>
+        <translation>Группировка окон</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Filter by current desktop</source>
+        <translation>Только текущий рабочий стол</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Preview window on desktop</source>
+        <translation>Показ окна на рабочем столе</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Icon size</source>
+        <translation>Размер значков</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Appearance &amp; Magnification</source>
+        <translation>Внешний вид и увеличение</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Icon magnification on hover</source>
+        <translation>Увеличение значков при наведении</translation>
+    </message>
+    <message>
+        <location line="-86"/>
+        <source>Preview on hover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+94"/>
+        <source>Maximum magnification</source>
+        <translation>Максимальное увеличение</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Launch animation style</source>
+        <translation>Стиль анимации запуска</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Running indicator style</source>
+        <translation>Стиль индикатора запуска</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Show unread badges</source>
+        <translation>Показывать значки непрочитанного</translation>
+    </message>
+    <message>
+        <location line="-85"/>
+        <source>Show app launcher icon</source>
+        <translation>Показывать значок лаунчера</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>Recolor icons</source>
+        <translation>Перекрашивать значки</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Labels</source>
+        <translation>Подписи</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Show labels</source>
+        <translation>Показывать подписи</translation>
+    </message>
+    <message>
+        <location line="-22"/>
+        <source>Display text label next to each dock application icon</source>
+        <translation>Показывать текстовую подпись рядом со значком каждого приложения в доке</translation>
+    </message>
+    <message>
+        <location line="-283"/>
+        <source>Panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Dock Panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Independent floating dock panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Dock panel settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Bar Dock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Embedded dock inside the taskbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Bar dock background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Shared Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Grouping, workspace filtering, and hover previews</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+66"/>
+        <location line="+44"/>
+        <location line="+93"/>
+        <source>Reset Panel and Bar settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-203"/>
+        <location line="+66"/>
+        <location line="+44"/>
+        <location line="+93"/>
+        <source>Reset %1 settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-169"/>
+        <source>Show apps from all monitors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Icons &amp; Launcher</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Icon sizing and launcher button</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <source>Magnification, indicators, badges, and theme coloring</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+132"/>
+        <source>Only show label for opened apps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Label size</source>
+        <translation>Размер подписи</translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>Sync pinned apps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Unlink Panel and Bar settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Link Panel and Bar settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-62"/>
+        <source>Fixed label width</source>
+        <translation>Фиксированная ширина подписи</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Label width</source>
+        <translation>Ширина подписи</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Maximum label width</source>
+        <translation>Максимальная ширина подписи</translation>
+    </message>
+</context>
+<context>
+    <name>DockPanelSettings</name>
+    <message>
+        <location filename="../modules/nexus/pages/panels/DockPanelSettings.qml" line="+17"/>
         <source>Bottom</source>
         <translation>Снизу</translation>
     </message>
@@ -6987,57 +7603,24 @@ Click to continue</source>
         <translation>Конец</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Pill / Dash</source>
-        <translation>Пилюля / панель</translation>
+        <location line="+6"/>
+        <source>Dock panel settings</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Dot</source>
-        <translation>Точка</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Line / Bar</source>
-        <translation>Линия / полоса</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>None</source>
-        <translation>Нет</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Application name</source>
-        <translation>Название приложения</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Window title</source>
-        <translation>Заголовок окна</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Dock</source>
-        <translation>Док</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>General</source>
-        <translation>Общие</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Enable dock panel</source>
-        <translation>Включить панель дока</translation>
-    </message>
-    <message>
-        <location line="+9"/>
+        <location line="+17"/>
         <source>Position &amp; Alignment</source>
         <translation>Положение и выравнивание</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
+        <location line="+36"/>
+        <location line="+76"/>
+        <source>Turn on Dock Panel to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-109"/>
         <source>Screen edge</source>
         <translation>Край экрана</translation>
     </message>
@@ -7062,7 +7645,7 @@ Click to continue</source>
         <translation>Поведение и видимость</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Always visible</source>
         <translation>Всегда видна</translation>
     </message>
@@ -7072,7 +7655,12 @@ Click to continue</source>
         <translation>Держать док всегда видимым, не скрывая автоматически</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
+        <source>Intelligent auto-hide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Only hide the dock when an open window overlaps its area</source>
         <translation>Скрывать док, только когда открытое окно перекрывает его область</translation>
     </message>
@@ -7082,7 +7670,12 @@ Click to continue</source>
         <translation>Уступать только активному окну</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+1"/>
+        <source>Only hide when the focused window overlaps the dock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>Reveal on mouse hover</source>
         <translation>Показывать при наведении мыши</translation>
     </message>
@@ -7117,39 +7710,9 @@ Click to continue</source>
         <translation>Резервировать место на экране</translation>
     </message>
     <message>
-        <location line="+9"/>
-        <source>Window Management</source>
-        <translation>Управление окнами</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Window grouping</source>
-        <translation>Группировка окон</translation>
-    </message>
-    <message>
         <location line="+1"/>
-        <source>How multiple windows of the same app share a dock icon</source>
-        <translation>Как несколько окон одного приложения делят значок в доке</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Filter by current desktop</source>
-        <translation>Только текущий рабочий стол</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Only show applications and windows belonging to the active virtual workspace</source>
-        <translation>Показывать только приложения и окна активного виртуального рабочего стола</translation>
-    </message>
-    <message>
-        <location line="+15"/>
-        <source>Preview window on desktop</source>
-        <translation>Показ окна на рабочем столе</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-        <translation>При наведении на превью в доке подсвечивать и показывать само окно на рабочем столе</translation>
+        <source>Keep maximized windows out of the dock&apos;s area</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
@@ -7157,7 +7720,7 @@ Click to continue</source>
         <translation>Размеры и масштаб</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Island mode</source>
         <translation>Режим островка</translation>
     </message>
@@ -7192,14 +7755,9 @@ Click to continue</source>
         <translation>Размер дока</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <source>Icon size</source>
-        <translation>Размер значков</translation>
-    </message>
-    <message>
         <location line="+1"/>
-        <source>Size of application icons in the dock</source>
-        <translation>Размер значков приложений в доке</translation>
+        <source>Thickness of the dock</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
@@ -7207,7 +7765,12 @@ Click to continue</source>
         <translation>Отступ от края</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+1"/>
+        <source>Gap between the dock pill and the screen edge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Inner padding</source>
         <translation>Внутренние отступы</translation>
     </message>
@@ -7225,186 +7788,6 @@ Click to continue</source>
         <location line="+1"/>
         <source>Distance between adjacent icons</source>
         <translation>Расстояние между соседними значками</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>Appearance &amp; Magnification</source>
-        <translation>Внешний вид и увеличение</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Icon magnification on hover</source>
-        <translation>Увеличение значков при наведении</translation>
-    </message>
-    <message>
-        <location line="-244"/>
-        <source>A dock of its own, separate from the taskbar</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+53"/>
-        <source>Intelligent auto-hide</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>Only hide when the focused window overlaps the dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+44"/>
-        <source>Keep maximized windows out of the dock&apos;s area</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+28"/>
-        <source>Preview on hover</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+49"/>
-        <source>Thickness of the dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>Gap between the dock pill and the screen edge</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+37"/>
-        <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Maximum magnification</source>
-        <translation>Максимальное увеличение</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Peak scale multiplier for hovered dock icons</source>
-        <translation>Пиковый множитель масштаба для значков дока под курсором</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Launch animation style</source>
-        <translation>Стиль анимации запуска</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Animation or indicator style when an application is launching</source>
-        <translation>Стиль анимации или индикатора при запуске приложения</translation>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Running indicator style</source>
-        <translation>Стиль индикатора запуска</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Visual shape for active and running application indicators</source>
-        <translation>Внешний вид индикаторов активных и запущенных приложений</translation>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Show running indicators</source>
-        <translation>Показывать индикаторы запуска</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Display pips or bars below running applications</source>
-        <translation>Показывать точки или полоски под запущенными приложениями</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Show unread badges</source>
-        <translation>Показывать значки непрочитанного</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Display notification count, progress, and urgency badges on app icons</source>
-        <translation>Показывать счётчик уведомлений, прогресс и важность на значках приложений</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Show app launcher icon</source>
-        <translation>Показывать значок лаунчера</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Display an application launcher button directly on the dock</source>
-        <translation>Показывать кнопку лаунчера прямо в доке</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Recolor icons</source>
-        <translation>Перекрашивать значки</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Apply system theme palette colors to monochrome and app icons</source>
-        <translation>Применять цвета системной палитры к монохромным значкам и значкам приложений</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Labels</source>
-        <translation>Подписи</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Show labels</source>
-        <translation>Показывать подписи</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Display text label next to each dock application icon</source>
-        <translation>Показывать текстовую подпись рядом со значком каждого приложения в доке</translation>
-    </message>
-    <message>
-        <location line="+15"/>
-        <source>Label size</source>
-        <translation>Размер подписи</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Font size in pixels for application labels</source>
-        <translation>Размер шрифта подписей приложений в пикселях</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Fixed label width</source>
-        <translation>Фиксированная ширина подписи</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Use a uniform fixed width instead of adapting to text length</source>
-        <translation>Использовать одинаковую фиксированную ширину вместо подстройки под длину текста</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Label width</source>
-        <translation>Ширина подписи</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Fixed width in pixels for application labels</source>
-        <translation>Фиксированная ширина подписей приложений в пикселях</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>Maximum label width</source>
-        <translation>Максимальная ширина подписи</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Maximum width cap in pixels before truncating with ellipsis</source>
-        <translation>Предельная ширина в пикселях до обрезки многоточием</translation>
     </message>
 </context>
 <context>
@@ -7427,12 +7810,12 @@ Click to continue</source>
     <message>
         <location line="-5"/>
         <source>Breathing glow / aura</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Pulsing wave dots</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
@@ -7449,11 +7832,42 @@ Click to continue</source>
         <source>No grouping</source>
         <translation>Без группировки</translation>
     </message>
+    <message>
+        <location line="+8"/>
+        <location line="+33"/>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <location line="-28"/>
+        <source>Application name</source>
+        <translation>Название приложения</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Window title</source>
+        <translation>Заголовок окна</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Pill / Dash</source>
+        <translation>Пилюля / панель</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Dot</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Line / Bar</source>
+        <translation>Линия / полоса</translation>
+    </message>
 </context>
 <context>
     <name>DrawerConfirmModal</name>
     <message>
-        <location filename="../modules/utilities/DrawerConfirmModal.qml" line="+45"/>
+        <location filename="../modules/utilities/DrawerConfirmModal.qml" line="+38"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
@@ -7461,7 +7875,7 @@ Click to continue</source>
 <context>
     <name>DropMenu</name>
     <message>
-        <location filename="../modules/background/desktopicons/DropMenu.qml" line="+45"/>
+        <location filename="../modules/background/desktopicons/DropMenu.qml" line="+44"/>
         <source>Move Here</source>
         <translation>Переместить сюда</translation>
     </message>
@@ -7484,7 +7898,7 @@ Click to continue</source>
 <context>
     <name>EditModeOverlay</name>
     <message>
-        <location filename="../modules/background/EditModeOverlay.qml" line="+114"/>
+        <location filename="../modules/background/EditModeOverlay.qml" line="+108"/>
         <source>Exit Plasma edit mode</source>
         <translation>Выйти из режима редактирования Plasma</translation>
     </message>
@@ -7525,84 +7939,131 @@ Click to continue</source>
 <context>
     <name>Entries</name>
     <message>
-        <location filename="../modules/whatsnew/Entries.qml" line="+16"/>
-        <source>A Wallpaper for Each Screen</source>
-        <translation type="unfinished"/>
+        <location filename="../modules/whatsnew/Entries.qml" line="+14"/>
+        <source>Active-Screen Overview</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Share one wallpaper, span it across monitors, or set each screen separately. Quickshell engine only.</source>
-        <translation type="unfinished"/>
+        <source>Open the overview only on the monitor you trigger it from instead of revealing it across every screen.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>KRunner in the Launcher</source>
-        <translation type="unfinished"/>
+        <location line="+9"/>
+        <source>Window Corners Settings</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Files, places, web shortcuts, and unit conversions from KRunner appear in the launcher list as you type.</source>
-        <translation type="unfinished"/>
+        <source>Tune rounded window corners and outlines directly in Nexus.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Drag Pinned Apps Into Place</source>
-        <translation type="unfinished"/>
+        <location line="+9"/>
+        <source>Dock Labels for Open Apps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Show app names only on running dock items and watch their labels expand smoothly as apps launch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Smoother Music Snowfall</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Music Snowfall and Snowfall plugin, both now run on a GPU shader with softer motion driven by bass, wind, and density.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Per-Monitor Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Customize the bar, dock, overlays, desktop addons, notifications, and more separately for every display.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Liquid Glass</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Pick up a pinned app in the launcher grid, drag it where you want, and the new order sticks.</source>
-        <translation type="unfinished"/>
+        <source>Desktop widgets now render with a live liquid glass shader effect that refracts your wallpaper.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Session Menu You Can Edit</source>
-        <translation type="unfinished"/>
+        <location line="+10"/>
+        <source>Caelestia Recovery</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Reorder the session entries, add your own command with a label and icon, or put an image or video in the menu.</source>
-        <translation type="unfinished"/>
+        <location line="+1"/>
+        <source>Launch Caelestia Recovery from your app menu or automatically after a crash to inspect logs and run health checks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EntryActions</name>
+    <message>
+        <location filename="../modules/whatsnew/EntryActions.qml" line="+25"/>
+        <source>Open in Settings</source>
+        <translation>Открыть в настройках</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>A Lock Screen That Moves</source>
-        <translation type="unfinished"/>
+        <location line="+11"/>
+        <source>Learn more</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EntryCard</name>
+    <message>
+        <location filename="../modules/whatsnew/EntryCard.qml" line="+167"/>
+        <source>Hide preview</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>The password pill scales and fades in, then the side cards follow, instead of the screen cutting to black.</source>
-        <translation type="unfinished"/>
+        <location line="+0"/>
+        <source>Show preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EntryMedia</name>
+    <message>
+        <location filename="../modules/whatsnew/EntryMedia.qml" line="+53"/>
+        <source>%1 preview</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Music on the Wallpaper</source>
-        <translation type="unfinished"/>
+        <location line="+0"/>
+        <source>Preview</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Circular bars, a spinning vinyl record, or snowfall that reacts to music can sit on the wallpaper or a desktop widget.</source>
-        <translation type="unfinished"/>
+        <location line="+40"/>
+        <source>Pause preview</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Clipboard on Meta+V</source>
-        <translation type="unfinished"/>
+        <location line="+0"/>
+        <source>Play preview</source>
+        <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>EntryPresentation</name>
     <message>
-        <location line="+3"/>
-        <source>Meta+V or the status pill opens clipboard history in its own panel, with search, pinned entries, and a clear button.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>A Bar You Can Rearrange</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Drag bar components from the library onto the bar, move them between zones, or drop one back to remove it.</source>
-        <translation type="unfinished"/>
+        <location filename="../modules/whatsnew/EntryPresentation.qml" line="+38"/>
+        <source>Unread</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7653,7 +8114,7 @@ Click to continue</source>
         <location line="+6"/>
         <location line="+6"/>
         <source>Unavailable</source>
-        <translation type="unfinished">Недоступно</translation>
+        <translation>Недоступно</translation>
     </message>
     <message>
         <location line="-20"/>
@@ -7711,7 +8172,7 @@ Click to continue</source>
     <message>
         <location line="+44"/>
         <source>Local IP address</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
@@ -7728,9 +8189,73 @@ Click to continue</source>
     </message>
 </context>
 <context>
+    <name>FaceAuthSetup</name>
+    <message>
+        <location filename="../services/FaceAuthSetup.qml" line="+44"/>
+        <source>Face authentication is ready for %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Install %1 to use face unlock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A custom /etc/pam.d/kde-face is in use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking face authentication…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Set up face authentication for %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <location line="+37"/>
+        <source>Face authentication&apos;s setup helper is missing; reinstall Caelestia to restore it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-10"/>
+        <source>Could not enable face authentication for the lock screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Waiting for administrator rights…</source>
+        <translation>Ожидание прав администратора…</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Face authentication&apos;s system setup helper could not be run</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Setup ran, but face authentication is still not ready</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Administrator rights were refused</source>
+        <translation>В правах администратора отказано</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Face authentication setup failed (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FileDialog</name>
     <message>
-        <location filename="../components/filedialog/FileDialog.qml" line="+14"/>
+        <location filename="../components/filedialog/FileDialog.qml" line="+15"/>
         <source>All files</source>
         <translation>Все файлы</translation>
     </message>
@@ -7748,7 +8273,7 @@ Click to continue</source>
 <context>
     <name>FileEntry</name>
     <message>
-        <location filename="../modules/background/desktopicons/FileEntry.qml" line="+179"/>
+        <location filename="../modules/background/desktopicons/FileEntry.qml" line="+165"/>
         <source>This launcher is not trusted</source>
         <translation>Этот лаунчер не является доверенным</translation>
     </message>
@@ -7761,7 +8286,7 @@ Click to continue</source>
 <context>
     <name>FloatingOsd</name>
     <message>
-        <location filename="../modules/osd/floating/FloatingOsd.qml" line="+28"/>
+        <location filename="../modules/osd/floating/FloatingOsd.qml" line="+30"/>
         <source>Volume</source>
         <translation>Громкость</translation>
     </message>
@@ -7769,7 +8294,7 @@ Click to continue</source>
 <context>
     <name>Focus</name>
     <message>
-        <location filename="../services/Focus.qml" line="+44"/>
+        <location filename="../services/Focus.qml" line="+38"/>
         <source>Meeting</source>
         <translation>Встреча</translation>
     </message>
@@ -7795,12 +8320,12 @@ Click to continue</source>
     <message>
         <location line="+0"/>
         <location line="+32"/>
-        <location line="+62"/>
+        <location line="+65"/>
         <source>Focus</source>
         <translation>Концентрация</translation>
     </message>
     <message>
-        <location line="-92"/>
+        <location line="-95"/>
         <source>No session running now</source>
         <translation>Сейчас нет активного сеанса</translation>
     </message>
@@ -7825,7 +8350,7 @@ Click to continue</source>
         <translation>Следовать календарю</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Start a session while a calendar event is running</source>
         <translation>Начинать сеанс во время события календаря</translation>
     </message>
@@ -7835,7 +8360,13 @@ Click to continue</source>
         <translation>Расписания</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+2"/>
+        <location line="+171"/>
+        <source>Turn on Focus sessions above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-114"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
@@ -7870,7 +8401,7 @@ Click to continue</source>
         <translation>Разрешены</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Notifications from these apps still pop up during a focus session.</source>
         <translation>Уведомления от этих приложений всё равно появляются во время сеанса концентрации.</translation>
     </message>
@@ -7896,7 +8427,7 @@ Click to continue</source>
 <context>
     <name>FolderWidget</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/FolderWidget.qml" line="+44"/>
+        <location filename="../modules/background/desktopicons/widgets/FolderWidget.qml" line="+41"/>
         <source>Choose a folder to show</source>
         <translation>Выберите папку для отображения</translation>
     </message>
@@ -7941,12 +8472,12 @@ Click to continue</source>
     <message>
         <location line="+27"/>
         <source>Monospace font</source>
-        <translation type="unfinished">Моноширинный шрифт</translation>
+        <translation>Моноширинный шрифт</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>System font</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -7972,29 +8503,19 @@ Click to continue</source>
 <context>
     <name>GameMode</name>
     <message>
-        <location filename="../services/GameMode.qml" line="+151"/>
+        <location filename="../services/GameMode.qml" line="+138"/>
         <source>Game mode enabled</source>
         <translation>Игровой режим включён</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Disabled Hyprland animations, blur, gaps and shadows</source>
-        <translation>Отключены анимации, размытие, отступы и тени Hyprland</translation>
-    </message>
-    <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Paused video wallpaper, disabled blur and animations</source>
         <translation>Видеообои на паузе, размытие и анимации отключены</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+2"/>
         <source>Game mode disabled</source>
         <translation>Игровой режим выключен</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Hyprland settings restored</source>
-        <translation>Настройки Hyprland восстановлены</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -8005,7 +8526,7 @@ Click to continue</source>
 <context>
     <name>GameModePage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/GameModePage.qml" line="+19"/>
+        <location filename="../modules/nexus/pages/services/GameModePage.qml" line="+15"/>
         <source>Game Mode</source>
         <translation>Игровой режим</translation>
     </message>
@@ -8025,7 +8546,7 @@ Click to continue</source>
         <translation>Включать игровой режим, когда целевое окно в фокусе или запущено</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Target windows</source>
         <translation>Целевые окна</translation>
     </message>
@@ -8036,46 +8557,16 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <source>Hyprland overrides</source>
-        <translation>Переопределения Hyprland</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Disable animations</source>
-        <translation>Отключать анимации</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable blur</source>
-        <translation>Отключать размытие</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable gaps and rounding</source>
-        <translation>Отключать отступы и скругления</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable shadows</source>
-        <translation>Отключать тени</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable window transparency</source>
-        <translation>Отключать прозрачность окон</translation>
-    </message>
-    <message>
-        <location line="+8"/>
         <source>KDE desktop effects</source>
         <translation>Эффекты рабочего стола KDE</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Game mode switches these off for as long as it is on.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>Animations</source>
         <translation>Анимации</translation>
     </message>
@@ -8111,12 +8602,12 @@ Click to continue</source>
         <translation>Отключать прозрачность оболочки</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+8"/>
         <source>Disable toast notifications transparency</source>
         <translation>Отключать прозрачность всплывающих уведомлений</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+8"/>
         <source>Disable desktop lyrics</source>
         <translation>Отключать текст песни на столе</translation>
     </message>
@@ -8129,7 +8620,7 @@ Click to continue</source>
 <context>
     <name>GameModeTargetsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/GameModeTargetsPage.qml" line="+19"/>
+        <location filename="../modules/nexus/pages/services/GameModeTargetsPage.qml" line="+18"/>
         <source>Target windows</source>
         <translation>Целевые окна</translation>
     </message>
@@ -8167,7 +8658,7 @@ Click to continue</source>
 <context>
     <name>Github</name>
     <message>
-        <location filename="../modules/bar/popouts/Github.qml" line="+31"/>
+        <location filename="../modules/bar/popouts/Github.qml" line="+30"/>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
@@ -8195,7 +8686,7 @@ Click to continue</source>
 <context>
     <name>GithubActivity</name>
     <message>
-        <location filename="../modules/bar/components/GithubActivity.qml" line="+84"/>
+        <location filename="../modules/bar/components/GithubActivity.qml" line="+79"/>
         <source>GitHub widget needs a token</source>
         <translation>Виджету GitHub нужен токен</translation>
     </message>
@@ -8243,23 +8734,411 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+36"/>
+        <location line="+2"/>
         <source>User</source>
         <translation>Пользователь</translation>
     </message>
 </context>
 <context>
+    <name>HealthCategoryCard</name>
+    <message>
+        <location filename="../modules/nexus/common/HealthCategoryCard.qml" line="+24"/>
+        <source>1 check passed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 checks passed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>1 check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 checks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>1 error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 warnings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 passed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Info</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HealthHero</name>
+    <message>
+        <location filename="../modules/nexus/common/HealthHero.qml" line="+33"/>
+        <source>1 error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 warnings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 passed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+123"/>
+        <source>Fixing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Fix all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Checking…</source>
+        <translation>Проверка…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Run checks</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HealthIssueCard</name>
+    <message>
+        <location filename="../modules/nexus/common/HealthIssueCard.qml" line="+43"/>
+        <source>Open config</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Open folder</source>
+        <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Open page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Open log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Open</source>
+        <translation>Открытая</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+78"/>
+        <source>Fixed</source>
+        <translation>Исправлено</translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>Fixing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Fix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Hide details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Details</source>
+        <translation>Сведения</translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>Troubleshooting: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>HeroCard</name>
     <message>
-        <location filename="../modules/dashboard/performance/HeroCard.qml" line="+199"/>
+        <location filename="../modules/dashboard/performance/HeroCard.qml" line="+213"/>
         <source>Usage</source>
         <translation>Загрузка</translation>
     </message>
 </context>
 <context>
+    <name>HistoryActions</name>
+    <message>
+        <location filename="../modules/sidebar/ai/HistoryActions.qml" line="+16"/>
+        <source>Clear unpinned</source>
+        <translation>Очистить незакреплённые</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Clear all</source>
+        <translation>Очистить всё</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hold to clear</source>
+        <translation>Удерживайте для очистки</translation>
+    </message>
+    <message>
+        <location line="+113"/>
+        <source>Press and hold to delete %1 chats</source>
+        <translation>Нажмите и удерживайте, чтобы удалить чаты (%1)</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>New Chat</source>
+        <translation>Новый чат</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryDivider</name>
+    <message>
+        <location filename="../modules/nexus/common/HistoryDivider.qml" line="+18"/>
+        <source>Your build, %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Your build · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HistoryEntryRow</name>
+    <message>
+        <location filename="../modules/nexus/common/HistoryEntryRow.qml" line="+35"/>
+        <source>PR #%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>1 file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>New</source>
+        <translation>Новое</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Fixed</source>
+        <translation>Исправлено</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Faster</source>
+        <translation>Быстрее</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Refactor</source>
+        <translation>Рефакторинг</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Style</source>
+        <translation>Стиль</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Docs</source>
+        <translation>Документация</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Tests</source>
+        <translation>Тесты</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Build</source>
+        <translation>Сборка</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>CI</source>
+        <translation>CI</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Chore</source>
+        <translation>Обслуживание</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Reverted</source>
+        <translation>Отменено</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>%1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>%1 %2</source>
+        <translation type="unfinished">%1 %2</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>%1, and %2 more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>1 commit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 commits</source>
+        <translation>Коммитов: %1</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Pull request %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Newer: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Older: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+169"/>
+        <source>and %1 more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Install %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install this commit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>View PR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Release page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>View on GitHub</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>View merge commit</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>HistoryPane</name>
     <message>
-        <location filename="../modules/sidebar/ai/HistoryPane.qml" line="+73"/>
+        <location filename="../modules/sidebar/ai/HistoryPane.qml" line="+59"/>
         <source>You: </source>
         <translation>Вы: </translation>
     </message>
@@ -8304,12 +9183,12 @@ Click to continue</source>
         <translation>%1 мин назад</translation>
     </message>
     <message>
-        <location line="+68"/>
+        <location line="+66"/>
         <source>Chat deleted</source>
         <translation>Чат удалён</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>1 chat cleared</source>
         <translation>1 чат очищен</translation>
     </message>
@@ -8329,7 +9208,25 @@ Click to continue</source>
         <translation>Поиск в %1 чатах</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+80"/>
+        <source>No chats match &quot;%1&quot;</source>
+        <translation>Нет чатов, соответствующих «%1»</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No saved chats yet</source>
+        <translation>Сохранённых чатов пока нет</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Saving chat history is turned off in AI settings</source>
+        <translation>Сохранение истории чатов выключено в настройках ИИ</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryRow</name>
+    <message>
+        <location filename="../modules/sidebar/ai/HistoryRow.qml" line="+177"/>
         <source>Unpin</source>
         <translation>Открепить</translation>
     </message>
@@ -8368,50 +9265,13 @@ Click to continue</source>
         <source>%1 messages</source>
         <translation>Сообщений: %1</translation>
     </message>
+</context>
+<context>
+    <name>HistoryUndoBar</name>
     <message>
-        <location line="+49"/>
-        <source>No chats match &quot;%1&quot;</source>
-        <translation>Нет чатов, соответствующих «%1»</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>No saved chats yet</source>
-        <translation>Сохранённых чатов пока нет</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Saving chat history is turned off in AI settings</source>
-        <translation>Сохранение истории чатов выключено в настройках ИИ</translation>
-    </message>
-    <message>
-        <location line="+56"/>
+        <location filename="../modules/sidebar/ai/HistoryUndoBar.qml" line="+55"/>
         <source>Undo</source>
         <translation>Отменить</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Clear unpinned</source>
-        <translation>Очистить незакреплённые</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Clear all</source>
-        <translation>Очистить всё</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Hold to clear</source>
-        <translation>Удерживайте для очистки</translation>
-    </message>
-    <message>
-        <location line="+115"/>
-        <source>Press and hold to delete %1 chats</source>
-        <translation>Нажмите и удерживайте, чтобы удалить чаты (%1)</translation>
-    </message>
-    <message>
-        <location line="+33"/>
-        <source>New Chat</source>
-        <translation>Новый чат</translation>
     </message>
 </context>
 <context>
@@ -8503,6 +9363,15 @@ Click to continue</source>
     </message>
 </context>
 <context>
+    <name>HourStrip</name>
+    <message>
+        <location filename="../modules/dashboard/weather/HourStrip.qml" line="+231"/>
+        <source>Now</source>
+        <comment>hourly forecast, current hour</comment>
+        <translation>Сейчас</translation>
+    </message>
+</context>
+<context>
     <name>HyprSunset</name>
     <message>
         <location filename="../services/HyprSunset.qml" line="+20"/>
@@ -8521,7 +9390,7 @@ Click to continue</source>
 <context>
     <name>IdleInhibitor</name>
     <message>
-        <location filename="../services/IdleInhibitor.qml" line="+45"/>
+        <location filename="../services/IdleInhibitor.qml" line="+40"/>
         <source>Until %1</source>
         <translation>До %1</translation>
     </message>
@@ -8531,7 +9400,7 @@ Click to continue</source>
         <translation>Активно с %1</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Normal power management</source>
         <translation>Обычное управление питанием</translation>
     </message>
@@ -8549,7 +9418,7 @@ Click to continue</source>
 <context>
     <name>Ipv4ConfigSection</name>
     <message>
-        <location filename="../modules/nexus/common/Ipv4ConfigSection.qml" line="+98"/>
+        <location filename="../modules/nexus/common/Ipv4ConfigSection.qml" line="+97"/>
         <source>IPv4</source>
         <translation>IPv4</translation>
     </message>
@@ -8562,7 +9431,7 @@ Click to continue</source>
         <location line="+1"/>
         <location line="+8"/>
         <source>Automatic</source>
-        <translation type="unfinished">Автоматически</translation>
+        <translation>Автоматически</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -8624,7 +9493,7 @@ Click to continue</source>
 <context>
     <name>JsonScript</name>
     <message>
-        <location filename="../services/JsonScript.qml" line="+49"/>
+        <location filename="../services/JsonScript.qml" line="+45"/>
         <source>The script failed with exit code %1.</source>
         <translation>Скрипт завершился с кодом %1.</translation>
     </message>
@@ -8655,7 +9524,7 @@ Click to continue</source>
 <context>
     <name>KbLayoutModel</name>
     <message>
-        <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+107"/>
+        <location filename="../modules/bar/popouts/kblayout/KbLayoutModel.qml" line="+122"/>
         <source>Keyboard layout limit</source>
         <translation>Лимит раскладок</translation>
     </message>
@@ -8668,7 +9537,7 @@ Click to continue</source>
 <context>
     <name>KeepAwakeExpiry</name>
     <message>
-        <location filename="../modules/bar/popouts/KeepAwakeExpiry.qml" line="+84"/>
+        <location filename="../modules/bar/popouts/KeepAwakeExpiry.qml" line="+80"/>
         <source>Keep awake until</source>
         <translation>Не засыпать до</translation>
     </message>
@@ -8696,7 +9565,7 @@ Click to continue</source>
 <context>
     <name>KeepAwakeMenu</name>
     <message>
-        <location filename="../modules/bar/popouts/KeepAwakeMenu.qml" line="+23"/>
+        <location filename="../modules/bar/popouts/KeepAwakeMenu.qml" line="+21"/>
         <source>30 minutes</source>
         <translation>30 минут</translation>
     </message>
@@ -8736,7 +9605,7 @@ Click to continue</source>
         <translation>Держать экран включённым</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+1"/>
         <source>Included</source>
         <translation>Включено</translation>
     </message>
@@ -8749,7 +9618,7 @@ Click to continue</source>
 <context>
     <name>KeepAwakeWidget</name>
     <message>
-        <location filename="../modules/bar/components/KeepAwakeWidget.qml" line="+24"/>
+        <location filename="../modules/bar/components/KeepAwakeWidget.qml" line="+18"/>
         <location line="+0"/>
         <source>Keep awake</source>
         <translation>Не засыпать</translation>
@@ -8758,7 +9627,7 @@ Click to continue</source>
 <context>
     <name>KeyCaptureDialog</name>
     <message>
-        <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+192"/>
+        <location filename="../modules/nexus/common/KeyCaptureDialog.qml" line="+198"/>
         <source>Record Keybind</source>
         <translation>Записать горячую клавишу</translation>
     </message>
@@ -8770,12 +9639,12 @@ Click to continue</source>
     <message>
         <location line="+64"/>
         <source>Hold Escape to cancel</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+39"/>
         <source>Hold Enter to accept</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+25"/>
@@ -8821,66 +9690,66 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+322"/>
+        <location line="+304"/>
         <source>Monocle</source>
         <translation>Монокль</translation>
     </message>
     <message>
-        <location line="-321"/>
-        <location line="+314"/>
+        <location line="-303"/>
+        <location line="+296"/>
         <source>Floating</source>
         <translation>Плавающая</translation>
     </message>
     <message>
-        <location line="-313"/>
-        <location line="+327"/>
+        <location line="-295"/>
+        <location line="+309"/>
         <source>Quarter</source>
         <translation>Четверти</translation>
     </message>
     <message>
-        <location line="-326"/>
-        <location line="+340"/>
+        <location line="-308"/>
+        <location line="+322"/>
         <source>Spread</source>
         <translation>Распределение</translation>
     </message>
     <message>
-        <location line="-339"/>
-        <location line="+346"/>
+        <location line="-321"/>
+        <location line="+328"/>
         <source>Stacked</source>
         <translation>Стопка</translation>
     </message>
     <message>
-        <location line="-345"/>
-        <location line="+352"/>
+        <location line="-327"/>
+        <location line="+334"/>
         <source>Stair</source>
         <translation>Лестница</translation>
     </message>
     <message>
-        <location line="-351"/>
-        <location line="+379"/>
+        <location line="-333"/>
+        <location line="+361"/>
         <source>Columns</source>
         <translation>Столбцы</translation>
     </message>
     <message>
-        <location line="-378"/>
-        <location line="+357"/>
+        <location line="-360"/>
+        <location line="+339"/>
         <source>Three Column</source>
         <translation>Три колонки</translation>
     </message>
     <message>
-        <location line="-356"/>
-        <location line="+328"/>
+        <location line="-338"/>
+        <location line="+310"/>
         <source>Spiral</source>
         <translation>Спираль</translation>
     </message>
     <message>
-        <location line="-327"/>
-        <location line="+362"/>
+        <location line="-309"/>
+        <location line="+344"/>
         <source>Tile</source>
         <translation>Плитка</translation>
     </message>
     <message>
-        <location line="-337"/>
+        <location line="-319"/>
         <source>Updating...</source>
         <translation>Обновление...</translation>
     </message>
@@ -8917,35 +9786,35 @@ Click to continue</source>
     <message>
         <location line="+13"/>
         <source>Magic lamp minimize</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+41"/>
         <source>Gap between windows</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+47"/>
         <source>Ignored window classes</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+28"/>
         <source>Comma-separated window classes to leave untiled</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-133"/>
+        <location line="-115"/>
         <source>Enable the magic lamp effect when minimizing windows</source>
         <translation>Эффект волшебной лампы при сворачивании окон</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+24"/>
         <source>Gaps</source>
         <translation>Отступы</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+17"/>
         <source>Space between tiled windows</source>
         <translation>Расстояние между окнами в тайлинге</translation>
     </message>
@@ -8990,7 +9859,7 @@ Click to continue</source>
         <translation>Расстояние от правого края экрана</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Window Classes</source>
         <translation>Классы окон</translation>
     </message>
@@ -9086,7 +9955,7 @@ Click to continue</source>
 <context>
     <name>Kwin</name>
     <message>
-        <location filename="../services/Kwin.qml" line="+549"/>
+        <location filename="../services/Kwin.qml" line="+276"/>
         <source>Caps lock enabled</source>
         <translation>Caps Lock включён</translation>
     </message>
@@ -9135,11 +10004,6 @@ Click to continue</source>
         <source>Layout changed to: %1</source>
         <translation>Новая раскладка: %1</translation>
     </message>
-    <message>
-        <location line="+57"/>
-        <source>Reload devices</source>
-        <translation>Перечитать устройства</translation>
-    </message>
 </context>
 <context>
     <name>LanguageAndRegion</name>
@@ -9183,12 +10047,12 @@ Click to continue</source>
     <message>
         <location line="-22"/>
         <source>Binary units</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Decimal units</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+31"/>
@@ -9253,7 +10117,7 @@ Click to continue</source>
     <message>
         <location line="+7"/>
         <source>Auto-detect</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+14"/>
@@ -9314,12 +10178,12 @@ Click to continue</source>
 <context>
     <name>LauncherPanel</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/LauncherPanel.qml" line="+67"/>
+        <location filename="../modules/nexus/pages/panels/LauncherPanel.qml" line="+68"/>
         <source>Launcher</source>
         <translation>Лаунчер</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>General</source>
         <translation>Общие</translation>
     </message>
@@ -9329,12 +10193,12 @@ Click to continue</source>
         <translation>Включено</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+55"/>
         <source>Use the Caelestia logo or a custom image instead of your distribution&apos;s logo</source>
         <translation>Логотип Caelestia или своё изображение вместо логотипа дистрибутива</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+21"/>
         <source>Pick custom logo</source>
         <translation>Выбрать свой логотип</translation>
     </message>
@@ -9350,7 +10214,7 @@ Click to continue</source>
         <translation>Файлы изображений</translation>
     </message>
     <message>
-        <location line="-134"/>
+        <location line="-150"/>
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
@@ -9390,13 +10254,23 @@ Click to continue</source>
         <translation>Перевернуть значок</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+32"/>
+        <source>Open at OS logo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Open the launcher anchored to the OS logo button position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Launcher style</source>
         <translation>Стиль лаунчера</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+11"/>
+        <location line="+9"/>
         <source>Custom avatar</source>
         <translation>Свой аватар</translation>
     </message>
@@ -9411,7 +10285,7 @@ Click to continue</source>
         <translation>Используется только в современном стиле лаунчера</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Reset custom avatar</source>
         <translation>Сбросить свой аватар</translation>
     </message>
@@ -9421,7 +10295,7 @@ Click to continue</source>
         <translation>Вернуться к фото профиля</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+47"/>
         <source>Pick an icon from your system theme</source>
         <translation>Выбрать значок из системной темы</translation>
     </message>
@@ -9441,7 +10315,7 @@ Click to continue</source>
         <translation>Показ при наведении</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Reveal when the cursor reaches the screen edge</source>
         <translation>Показывать, когда курсор доходит до края экрана</translation>
     </message>
@@ -9451,7 +10325,14 @@ Click to continue</source>
         <translation>Отображение</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
+        <location line="+103"/>
+        <location line="+22"/>
+        <source>Turn on Enabled above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-122"/>
         <source>Browse apps when search is empty</source>
         <translation>Приложения при пустом поиске</translation>
     </message>
@@ -9496,7 +10377,7 @@ Click to continue</source>
         <translation>Расстояние от края экрана, на котором открывается лаунчер</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Hover trigger width</source>
         <translation>Ширина зоны наведения</translation>
     </message>
@@ -9506,7 +10387,7 @@ Click to continue</source>
         <translation>Какая часть нижнего края открывает лаунчер, в процентах от его ширины</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Drag threshold</source>
         <translation>Порог перетаскивания</translation>
     </message>
@@ -9516,62 +10397,62 @@ Click to continue</source>
         <translation>Сколько пикселей протащить, чтобы открылся лаунчер</translation>
     </message>
     <message>
-        <location line="-224"/>
+        <location line="-229"/>
         <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+36"/>
         <source>Alternative logo</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+29"/>
         <source>Custom logo</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+12"/>
         <source>KDE icon</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+35"/>
         <source>Logo size</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+38"/>
         <source>Search the system with KRunner</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>See system-wide results without typing &gt;search.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Shutdown, sleep, logout, and restart from the launcher</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location line="+65"/>
         <source>Behavior</source>
         <translation>Поведение</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Vim keybinds</source>
         <translation>Клавиши Vim</translation>
     </message>
@@ -9596,7 +10477,7 @@ Click to continue</source>
         <translation>Нечёткий поиск</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Apps</source>
         <translation>Приложения</translation>
     </message>
@@ -9629,7 +10510,12 @@ Click to continue</source>
         <translation>Библиотека и компоненты</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+9"/>
+        <source>Online sources</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Wallhaven</source>
         <translation>Wallhaven</translation>
     </message>
@@ -9639,7 +10525,7 @@ Click to continue</source>
         <translation>Скачать обои с Wallhaven</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+6"/>
         <source>Online Wallpapers</source>
         <translation>Обои из интернета</translation>
     </message>
@@ -9650,16 +10536,16 @@ Click to continue</source>
     </message>
     <message>
         <location line="+8"/>
-        <source>Library Management</source>
-        <translation>Управление библиотекой</translation>
+        <source>Library management</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Troubleshooting</source>
-        <translation type="unfinished">Устранение неполадок</translation>
+        <translation>Устранение неполадок</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+6"/>
         <source>Tags &amp; Filters</source>
         <translation>Теги и фильтры</translation>
     </message>
@@ -9669,7 +10555,7 @@ Click to continue</source>
         <translation>Упорядочивайте библиотеку с помощью пользовательских тегов</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+8"/>
         <source>Open skwd-wall</source>
         <translation>Открыть skwd-wall</translation>
     </message>
@@ -9682,14 +10568,14 @@ Click to continue</source>
 <context>
     <name>LibraryPane</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/LibraryPane.qml" line="+137"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/LibraryPane.qml" line="+148"/>
         <source>Library</source>
-        <translation type="unfinished">Библиотека</translation>
+        <translation>Библиотека</translation>
     </message>
     <message>
         <location line="+30"/>
         <source>Categorized components ready to add</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
@@ -9704,41 +10590,41 @@ Click to continue</source>
     <message>
         <location line="+209"/>
         <source>All components active</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+291"/>
         <source>Not Available</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Add to right zone</source>
-        <translation type="unfinished">Добавить в правую зону</translation>
+        <translation>Добавить в правую зону</translation>
     </message>
 </context>
 <context>
     <name>ListEditor</name>
     <message>
-        <location filename="../modules/nexus/common/ListEditor.qml" line="+421"/>
+        <location filename="../modules/nexus/common/ListEditor.qml" line="+428"/>
         <source>Collapse entry</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Edit entry</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+39"/>
         <source>Remove entry</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>LockScreenPage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+25"/>
+        <location filename="../modules/nexus/pages/wallandstyle/LockScreenPage.qml" line="+26"/>
         <source>1 attempt</source>
         <translation>1 попытка</translation>
     </message>
@@ -9763,7 +10649,7 @@ Click to continue</source>
         <translation>5 попыток</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+21"/>
         <source>Random</source>
         <translation>Случайная</translation>
     </message>
@@ -9794,12 +10680,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+165"/>
+        <location line="+243"/>
         <source>Pentagon</source>
         <translation>Пятиугольник</translation>
     </message>
     <message>
-        <location line="-160"/>
+        <location line="-238"/>
         <source>Gem</source>
         <translation>Самоцвет</translation>
     </message>
@@ -9829,12 +10715,12 @@ Click to continue</source>
         <translation>Печенье, 12 граней</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+24"/>
         <source>Lock Screen</source>
         <translation>Экран блокировки</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+9"/>
         <source>Wallpaper</source>
         <translation>Обои</translation>
     </message>
@@ -9849,7 +10735,7 @@ Click to continue</source>
         <translation>Держать обои экрана блокировки такими же, как на рабочем столе</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+15"/>
         <location line="+7"/>
         <source>Lock screen wallpaper</source>
         <translation>Обои экрана блокировки</translation>
@@ -9865,14 +10751,14 @@ Click to continue</source>
         <translation>Файлы изображений</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Blur wallpaper</source>
         <translation>Размывать обои</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
@@ -9890,29 +10776,75 @@ Click to continue</source>
         <translation>Разрешить вход по отпечатку пальца на экране блокировки</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>Fingerprint attempts</source>
         <translation>Попыток отпечатка</translation>
     </message>
     <message>
         <location line="+1"/>
+        <location line="+54"/>
         <source>Tries before falling back to password</source>
         <translation>Попыток до перехода к паролю</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="-37"/>
+        <source>Face unlock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Allow face authentication on the lock screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install %1 to enable face unlock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Face authentication provider</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Which face recognition tool to use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Face authentication attempts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Face unlock on wake</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Start face authentication after resuming from sleep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Face authentication setup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>General</source>
         <translation>Общие</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Lock screen transitions</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Animate when locking and unlocking</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
@@ -9933,16 +10865,6 @@ Click to continue</source>
         <location line="+1"/>
         <source>Continuously rotate the profile picture shape</source>
         <translation>Непрерывно вращать форму аватара профиля</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>Lock on startup</source>
-        <translation>Блокировать при запуске</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Lock the session shortly after logging in</source>
-        <translation>Блокировать сеанс сразу после входа</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -10033,7 +10955,7 @@ Click to continue</source>
 <context>
     <name>LockScreenUi</name>
     <message>
-        <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/LockScreenUi.qml" line="+146"/>
+        <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/LockScreenUi.qml" line="+220"/>
         <source>Good morning</source>
         <translation>Доброе утро</translation>
     </message>
@@ -10056,12 +10978,12 @@ Click to continue</source>
 <context>
     <name>LockStatus</name>
     <message>
-        <location filename="../modules/bar/popouts/LockStatus.qml" line="+21"/>
+        <location filename="../modules/bar/popouts/LockStatus.qml" line="+23"/>
         <source>Keyboard Locks</source>
         <translation>Lock-клавиши</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+24"/>
         <source>Caps Lock enabled</source>
         <translation>Caps Lock включён</translation>
     </message>
@@ -10071,7 +10993,7 @@ Click to continue</source>
         <translation>Caps Lock выключен</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+7"/>
         <source>Num Lock enabled</source>
         <translation>Num Lock включён</translation>
     </message>
@@ -10084,12 +11006,12 @@ Click to continue</source>
 <context>
     <name>LyricList</name>
     <message>
-        <location filename="../modules/dashboard/media/LyricList.qml" line="+209"/>
+        <location filename="../modules/dashboard/media/LyricList.qml" line="+211"/>
         <source>Loading lyrics...</source>
         <translation>Загрузка текста песни...</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>No lyrics found</source>
         <translation>Текст песни не найден</translation>
     </message>
@@ -10231,10 +11153,36 @@ Click to continue</source>
 <context>
     <name>Media</name>
     <message>
-        <location filename="../modules/bar/popouts/Media.qml" line="+69"/>
-        <location filename="../modules/dashboard/dash/Media.qml" line="+108"/>
+        <location filename="../modules/bar/components/Media.qml" line="+29"/>
+        <location filename="../modules/bar/popouts/Media.qml" line="+35"/>
+        <location line="+100"/>
+        <location filename="../modules/dashboard/dash/Media.qml" line="+103"/>
         <source>No media</source>
         <translation>Нет медиа</translation>
+    </message>
+    <message>
+        <location line="+174"/>
+        <location filename="../modules/bar/popouts/Media.qml" line="+201"/>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <location filename="../modules/bar/popouts/Media.qml" line="+12"/>
+        <source>Pause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location filename="../modules/bar/popouts/Media.qml" line="+0"/>
+        <source>Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <location filename="../modules/bar/popouts/Media.qml" line="+11"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../modules/dashboard/dash/Media.qml" line="+0"/>
@@ -10247,12 +11195,24 @@ Click to continue</source>
         <translation>Неизвестный альбом</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location filename="../modules/bar/popouts/Media.qml" line="-323"/>
+        <location filename="../modules/dashboard/dash/Media.qml" line="+14"/>
         <source>Unknown artist</source>
         <translation>Неизвестный исполнитель</translation>
     </message>
     <message>
-        <location filename="../modules/bar/components/Media.qml" line="+24"/>
+        <location line="+286"/>
+        <source>Shuffle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Repeat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../modules/bar/components/Media.qml" line="-195"/>
+        <location filename="../modules/bar/popouts/Media.qml" line="-339"/>
         <location filename="../modules/dashboard/Media.qml" line="+161"/>
         <source>Nothing playing</source>
         <translation>Ничего не играет</translation>
@@ -10279,12 +11239,12 @@ Click to continue</source>
 <context>
     <name>MediaWidget</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/MediaWidget.qml" line="+38"/>
+        <location filename="../modules/background/desktopicons/widgets/MediaWidget.qml" line="+33"/>
         <source>Nothing playing</source>
         <translation>Ничего не играет</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+83"/>
         <source>Unknown title</source>
         <translation>Неизвестное название</translation>
     </message>
@@ -10302,25 +11262,56 @@ Click to continue</source>
         <translation>Занято</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+27"/>
         <source>Swap %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Menu</name>
     <message>
-        <location filename="../components/controls/Menu.qml" line="+147"/>
+        <location filename="../components/controls/Menu.qml" line="+144"/>
         <source>(Recommended)</source>
         <translation>(Рекомендуется)</translation>
     </message>
 </context>
 <context>
+    <name>MonitorTargetSelector</name>
+    <message>
+        <location filename="../modules/nexus/common/MonitorTargetSelector.qml" line="+125"/>
+        <source>Target screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Global</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Reset monitor overrides</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MultiTabRow</name>
+    <message>
+        <location filename="../modules/nexus/common/MultiTabRow.qml" line="+23"/>
+        <source>Reset all settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Reset %1 settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>NavPane</name>
     <message>
-        <location filename="../modules/nexus/NavPane.qml" line="+105"/>
-        <source>Press / to Search</source>
-        <translation>Нажмите / для поиска</translation>
+        <location filename="../modules/nexus/NavPane.qml" line="+104"/>
+        <source>Press / to search</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10351,12 +11342,12 @@ Click to continue</source>
         <translation>MAC-адрес</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location line="+59"/>
         <source>Network</source>
         <translation>Сеть</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>%1 networks</source>
         <translation>Сетей: %1</translation>
     </message>
@@ -10371,22 +11362,22 @@ Click to continue</source>
         <translation>Показывать профили VPN</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+22"/>
         <source>Rescan networks</source>
         <translation>Обновить список сетей</translation>
     </message>
     <message>
-        <location line="+301"/>
+        <location line="+284"/>
         <source>Disconnect</source>
-        <translation type="unfinished">Отключить</translation>
+        <translation>Отключить</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Connect</source>
-        <translation type="unfinished"/>
+        <translation>Подключиться</translation>
     </message>
     <message>
-        <location line="+226"/>
+        <location line="+221"/>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
     </message>
@@ -10399,7 +11390,7 @@ Click to continue</source>
         <translation>Сеть</translation>
     </message>
     <message>
-        <location line="+102"/>
+        <location line="+91"/>
         <source>Collecting data...</source>
         <translation>Сбор данных...</translation>
     </message>
@@ -10452,7 +11443,7 @@ Click to continue</source>
         <translation>Сигнал</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
         <source>%1%</source>
         <translation>%1%</translation>
     </message>
@@ -10463,12 +11454,12 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <source>Unavailable</source>
-        <translation type="unfinished">Недоступно</translation>
+        <translation>Недоступно</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Behavior</source>
-        <translation type="unfinished">Поведение</translation>
+        <translation>Поведение</translation>
     </message>
     <message>
         <location line="-35"/>
@@ -10577,7 +11568,7 @@ Click to continue</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+36"/>
         <source>Saved networks</source>
         <translation>Сохранённые сети</translation>
     </message>
@@ -10587,7 +11578,7 @@ Click to continue</source>
         <translation>Добавить сеть</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>Hotspot</source>
         <translation>Точка доступа</translation>
     </message>
@@ -10660,12 +11651,12 @@ Click to continue</source>
     <message>
         <location line="+3"/>
         <source>Wi-Fi rescan</source>
-        <translation type="unfinished">Поиск сетей Wi-Fi</translation>
+        <translation>Поиск сетей Wi-Fi</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>How often available networks are rescanned (seconds)</source>
-        <translation type="unfinished">Как часто обновляется список доступных сетей (секунды)</translation>
+        <translation>Как часто обновляется список доступных сетей (секунды)</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -10675,7 +11666,7 @@ Click to continue</source>
     <message>
         <location line="+1"/>
         <source>Install plasma-desktop to set the system proxy</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-141"/>
@@ -10683,12 +11674,12 @@ Click to continue</source>
         <translation>Выбрано</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-270"/>
         <source>Show all networks</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+319"/>
+        <location line="+317"/>
         <source>Interface</source>
         <translation>Интерфейс</translation>
     </message>
@@ -10709,24 +11700,100 @@ Click to continue</source>
     </message>
 </context>
 <context>
+    <name>NewFileTemplates</name>
+    <message>
+        <location filename="../services/NewFileTemplates.qml" line="+17"/>
+        <source>Folder…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>New Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Text File…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Text File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Empty File…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Empty File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>HTML File…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>HTML File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+50"/>
+        <source>New Document</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NewNoteButton</name>
+    <message>
+        <location filename="../modules/dashboard/notes/NewNoteButton.qml" line="+25"/>
+        <source>New note</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>News</name>
     <message>
-        <location filename="../modules/sidebar/News.qml" line="+91"/>
+        <location filename="../modules/sidebar/News.qml" line="+71"/>
         <source>Failed to fetch news (Status: %1)</source>
         <translation>Не удалось получить новости (статус: %1)</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+38"/>
         <source>No news articles found.</source>
         <translation>Новости не найдены.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-66"/>
         <source>Arch Linux News</source>
         <translation>Новости Arch Linux</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="-8"/>
+        <source>Fedora News</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Ubuntu News</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Debian News</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>openSUSE News</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>Fetching latest news...</source>
         <translation>Загрузка последних новостей...</translation>
     </message>
@@ -10757,12 +11824,12 @@ Click to continue</source>
         <translation>Вручную</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+14"/>
         <source>Daylight Temperature (%1K)</source>
         <translation>Температура днём (%1K)</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+39"/>
         <source>Nightlight Temperature (%1K)</source>
         <translation>Температура ночью (%1K)</translation>
     </message>
@@ -10775,7 +11842,7 @@ Click to continue</source>
 <context>
     <name>Nmcli</name>
     <message>
-        <location filename="../services/Nmcli.qml" line="+226"/>
+        <location filename="../services/Nmcli.qml" line="+219"/>
         <source>Open</source>
         <translation>Открытая</translation>
     </message>
@@ -10791,118 +11858,124 @@ Click to continue</source>
     </message>
 </context>
 <context>
-    <name>NoteWidget</name>
+    <name>NoNoteSelected</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/NoteWidget.qml" line="+47"/>
-        <source>Write something…</source>
-        <translation>Напишите что-нибудь…</translation>
+        <location filename="../modules/dashboard/notes/NoNoteSelected.qml" line="+76"/>
+        <source>Select a note or create one</source>
+        <translation>Выберите заметку или создайте новую</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Your notes are saved as markdown files</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>NotesTab</name>
+    <name>NoteEditor</name>
     <message>
-        <location filename="../modules/dashboard/NotesTab.qml" line="+380"/>
-        <location line="+371"/>
-        <location line="+0"/>
-        <source>Untitled</source>
-        <translation>Без названия</translation>
+        <location filename="../modules/dashboard/notes/NoteEditor.qml" line="+114"/>
+        <source>Title</source>
+        <translation>Заголовок</translation>
     </message>
     <message>
-        <location line="-204"/>
+        <location line="+75"/>
+        <source>Start writing...</source>
+        <translation>Начните писать...</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>1 word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 words</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NoteHeader</name>
+    <message>
+        <location filename="../modules/dashboard/notes/NoteHeader.qml" line="+25"/>
+        <source>Edited %1</source>
+        <translation>Изменено %1</translation>
+    </message>
+</context>
+<context>
+    <name>NoteList</name>
+    <message>
+        <location filename="../modules/dashboard/notes/NoteList.qml" line="+41"/>
         <source>Notes</source>
         <translation>Заметки</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>%1 of %2</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>1 note</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 notes</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+57"/>
-        <source>Search notes</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+217"/>
-        <location line="+2"/>
-        <source>No additional text</source>
-        <translation>Нет дополнительного текста</translation>
-    </message>
-    <message>
-        <location line="+36"/>
+        <location line="+58"/>
         <source>No notes yet. Tap + to add one.</source>
         <translation>Заметок пока нет. Нажмите +, чтобы добавить.</translation>
     </message>
     <message>
         <location line="+12"/>
         <source>Nothing matches “%1”</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NoteListItem</name>
+    <message>
+        <location filename="../modules/dashboard/notes/NoteListItem.qml" line="+23"/>
+        <source>Untitled</source>
+        <translation>Без названия</translation>
     </message>
     <message>
-        <location line="+28"/>
-        <source>New note</source>
-        <translation type="unfinished"/>
+        <location line="+164"/>
+        <location line="+2"/>
+        <source>No additional text</source>
+        <translation>Нет дополнительного текста</translation>
     </message>
+</context>
+<context>
+    <name>NoteSearch</name>
     <message>
-        <location line="+249"/>
-        <source>Title</source>
-        <translation>Заголовок</translation>
+        <location filename="../modules/dashboard/notes/NoteSearch.qml" line="+78"/>
+        <source>Search notes</source>
+        <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>NoteStore</name>
     <message>
-        <location line="+135"/>
-        <source>Start writing...</source>
-        <translation>Начните писать...</translation>
+        <location filename="../modules/dashboard/notes/NoteStore.qml" line="+81"/>
+        <source>Untitled</source>
+        <translation>Без названия</translation>
     </message>
+</context>
+<context>
+    <name>NoteWidget</name>
     <message>
-        <location line="+95"/>
-        <source>Your notes are saved as markdown files</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+54"/>
-        <source>Note deleted</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>Undo</source>
-        <translation type="unfinished">Отменить</translation>
-    </message>
-    <message>
-        <location line="-421"/>
-        <source>Edited %1</source>
-        <translation>Изменено %1</translation>
-    </message>
-    <message>
-        <location line="+265"/>
-        <source>1 word</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 words</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+76"/>
-        <source>Select a note or create one</source>
-        <translation>Выберите заметку или создайте новую</translation>
+        <location filename="../modules/background/desktopicons/widgets/NoteWidget.qml" line="+45"/>
+        <source>Write something…</source>
+        <translation>Напишите что-нибудь…</translation>
     </message>
 </context>
 <context>
     <name>Notif</name>
     <message>
-        <location filename="../modules/sidebar/Notif.qml" line="+165"/>
+        <location filename="../modules/sidebar/Notif.qml" line="+160"/>
         <source>No message text</source>
         <translation>Нет текста сообщения</translation>
     </message>
@@ -10910,14 +11983,14 @@ Click to continue</source>
 <context>
     <name>NotifData</name>
     <message>
-        <location filename="../services/NotifData.qml" line="+21"/>
-        <location line="+3"/>
-        <location line="+205"/>
+        <location filename="../services/NotifData.qml" line="+22"/>
+        <location line="+1"/>
+        <location line="+203"/>
         <source>now</source>
         <translation>сейчас</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>Reply…</source>
         <translation>Ответить…</translation>
     </message>
@@ -10925,7 +11998,7 @@ Click to continue</source>
 <context>
     <name>NotifDock</name>
     <message>
-        <location filename="../modules/sidebar/NotifDock.qml" line="+76"/>
+        <location filename="../modules/sidebar/NotifDock.qml" line="+71"/>
         <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/NotifDock.qml" line="+68"/>
         <location line="+56"/>
         <source>Notifications</source>
@@ -10933,16 +12006,21 @@ Click to continue</source>
     </message>
     <message>
         <location line="+0"/>
-        <source>notification%1</source>
-        <translation>Уведомления</translation>
+        <source>notification</source>
+        <translation>уведомление</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+0"/>
+        <source>notifications</source>
+        <translation>уведомления</translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Clear all</source>
-        <translation type="unfinished">Очистить всё</translation>
+        <translation>Очистить всё</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+29"/>
         <location line="+18"/>
         <source>Search notifications</source>
         <translation>Поиск уведомлений</translation>
@@ -10954,8 +12032,8 @@ Click to continue</source>
     </message>
     <message>
         <location line="+7"/>
-        <source>Spinning kurukuru activated</source>
-        <translation>Вращение курукуру активировано</translation>
+        <source>Animated kurukuru mascot</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
@@ -11003,15 +12081,15 @@ Click to continue</source>
 <context>
     <name>NotifGroup</name>
     <message>
-        <location filename="../modules/sidebar/NotifGroup.qml" line="+256"/>
+        <location filename="../modules/sidebar/NotifGroup.qml" line="+252"/>
         <source>Dismiss notifications from %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Notification</name>
     <message>
-        <location filename="../modules/notifications/Notification.qml" line="+49"/>
+        <location filename="../modules/notifications/Notification.qml" line="+46"/>
         <source>Notifications off</source>
         <translation>Уведомления выкл.</translation>
     </message>
@@ -11021,7 +12099,7 @@ Click to continue</source>
         <translation>%1 будет молчать, пока вы не включите уведомления снова</translation>
     </message>
     <message>
-        <location line="+340"/>
+        <location line="+330"/>
         <source>Turn off notifications from %1</source>
         <translation>Отключить уведомления от %1</translation>
     </message>
@@ -11036,7 +12114,7 @@ Click to continue</source>
         <translation>Закрыть уведомление</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+43"/>
         <source>Show less</source>
         <translation>Показать меньше</translation>
     </message>
@@ -11104,17 +12182,17 @@ Click to continue</source>
         <translation>Внизу справа</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+67"/>
         <source>Open notifications expanded</source>
         <translation>Открывать уведомления развёрнутыми</translation>
     </message>
     <message>
-        <location line="+68"/>
+        <location line="+72"/>
         <source>Run the notification action or open its app on click</source>
         <translation>Выполнять действие уведомления или открывать его приложение по нажатию</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+40"/>
         <source>Related settings</source>
         <translation>Связанные настройки</translation>
     </message>
@@ -11129,7 +12207,7 @@ Click to continue</source>
         <translation>Управление приложениями с отключёнными уведомлениями или звуками</translation>
     </message>
     <message>
-        <location line="-153"/>
+        <location line="-163"/>
         <source>Display</source>
         <translation>Отображение</translation>
     </message>
@@ -11139,7 +12217,7 @@ Click to continue</source>
         <translation>Разрешить уведомления поверх полноэкранных приложений</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Display on screen</source>
         <translation>Экран показа</translation>
     </message>
@@ -11149,29 +12227,29 @@ Click to continue</source>
         <translation>На каких экранах отображаются всплывающие уведомления</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Where notification popups appear</source>
         <translation>Где появляются всплывающие уведомления</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-38"/>
         <source>Notification Behavior</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+19"/>
         <source>Show popups in fullscreen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+18"/>
         <source>Popup corner</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Behavior</source>
-        <translation type="unfinished">Поведение</translation>
+        <translation>Поведение</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -11184,7 +12262,7 @@ Click to continue</source>
         <translation>Убирать уведомления по истечении таймаута</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Show notifications expanded by default</source>
         <translation>Показывать уведомления развёрнутыми по умолчанию</translation>
     </message>
@@ -11199,12 +12277,12 @@ Click to continue</source>
         <translation>Отключать уведомления, пока экран транслируется или записывается</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Default timeout</source>
         <translation>Таймаут по умолчанию</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Seconds before a notification dismisses</source>
         <translation>Секунд до скрытия уведомления</translation>
     </message>
@@ -11239,7 +12317,7 @@ Click to continue</source>
         <translation>При достижении лимита старые уведомления удаляются</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>Interaction</source>
         <translation>Взаимодействие</translation>
     </message>
@@ -11264,7 +12342,7 @@ Click to continue</source>
         <translation>Таймаут в полноэкранном режиме</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Milliseconds a notification stays over a fullscreen app</source>
         <translation>Сколько миллисекунд уведомление держится поверх полноэкранного приложения</translation>
     </message>
@@ -11317,7 +12395,7 @@ Click to continue</source>
         <translation>Сохранить уведомления, убрать звук</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+39"/>
         <source>Add an application</source>
         <translation>Добавить приложение</translation>
     </message>
@@ -11335,7 +12413,7 @@ Click to continue</source>
         <translation>Не беспокоить</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+8"/>
         <source>Notifications off</source>
         <translation>Уведомления выкл.</translation>
     </message>
@@ -11366,7 +12444,7 @@ Click to continue</source>
 <context>
     <name>NotificationsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+9"/>
+        <location filename="../modules/nexus/pages/services/NotificationsPage.qml" line="+10"/>
         <source>Notifications</source>
         <translation>Уведомления</translation>
     </message>
@@ -11393,17 +12471,17 @@ Click to continue</source>
     <message>
         <location line="-14"/>
         <source>Notification Behavior</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>System toasts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
         <source>System toast events</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
@@ -11429,12 +12507,12 @@ Click to continue</source>
 <context>
     <name>Notifs</name>
     <message>
-        <location filename="../services/Notifs.qml" line="+111"/>
+        <location filename="../services/Notifs.qml" line="+140"/>
         <source>Caelestia</source>
         <translation>Caelestia</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="-83"/>
         <source>Do not disturb enabled</source>
         <translation>«Не беспокоить» включён</translation>
     </message>
@@ -11454,20 +12532,71 @@ Click to continue</source>
         <translation>Всплывающие уведомления включены</translation>
     </message>
     <message>
-        <location line="+118"/>
+        <location line="+315"/>
         <source>Clear all notifications</source>
         <translation>Очистить все уведомления</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Toggle do not disturb</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OllamaSetup</name>
+    <message>
+        <location filename="../modules/nexus/pages/ai/OllamaSetup.qml" line="+22"/>
+        <source>Checking…</source>
+        <translation>Проверка…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Not installed</source>
+        <translation>Не установлен</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Daemon not running. Start it with sudo systemctl start ollama</source>
+        <translation type="unfinished">Демон не запущен — запустите: sudo systemctl start ollama</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Reinstall Caelestia to restore the Ollama helper</source>
+        <translation>Переустановите Caelestia, чтобы восстановить помощник Ollama</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Installing…</source>
+        <translation>Установка…</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Installed.</source>
+        <translation>Установлено.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Canceled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Ollama install failed (%1)</source>
+        <translation>Не удалось установить Ollama (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>OpenAppsSection</name>
+    <message>
+        <location filename="../modules/bar/popouts/appmenu/OpenAppsSection.qml" line="+37"/>
+        <source>Open apps (%1)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>OptionsToolbar</name>
     <message>
-        <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+41"/>
+        <location filename="../modules/screenshot/regionSelector/OptionsToolbar.qml" line="+35"/>
         <source>Window Selector</source>
         <translation>Выбор окна</translation>
     </message>
@@ -11521,12 +12650,12 @@ Click to continue</source>
         <location line="-10"/>
         <location line="+33"/>
         <source>Default</source>
-        <translation type="unfinished">По умолчанию</translation>
+        <translation>По умолчанию</translation>
     </message>
     <message>
         <location line="-18"/>
         <source>Radial dial</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
@@ -11541,12 +12670,12 @@ Click to continue</source>
     <message>
         <location line="+13"/>
         <source>Fast</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Instant</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
@@ -11574,14 +12703,19 @@ Click to continue</source>
         <translation>Слева</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>OSD</source>
         <translation>OSD</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>Design &amp; Style</source>
         <translation>Оформление и стиль</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Turn on Enabled below to change these.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
@@ -11606,35 +12740,41 @@ Click to continue</source>
     <message>
         <location line="+6"/>
         <source>Screen placement</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Where the floating indicator appears</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+54"/>
         <source>Show over fullscreen apps</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+11"/>
+        <location line="+32"/>
+        <source>Turn on Enabled above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-18"/>
         <source>Slider animation</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Animation speed for volume/mic/brightness sliders</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+15"/>
         <source>Edge drawer</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-80"/>
         <source>Monitors</source>
         <translation>Мониторы</translation>
     </message>
@@ -11649,7 +12789,7 @@ Click to continue</source>
         <translation>Включить экранные индикаторы</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Volume</source>
         <translation>Громкость</translation>
     </message>
@@ -11659,7 +12799,7 @@ Click to continue</source>
         <translation>Показывать индикатор при изменении громкости динамиков</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Microphone</source>
         <translation>Микрофон</translation>
     </message>
@@ -11669,7 +12809,7 @@ Click to continue</source>
         <translation>Показывать индикатор при изменении громкости микрофона</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Brightness</source>
         <translation>Яркость</translation>
     </message>
@@ -11679,7 +12819,7 @@ Click to continue</source>
         <translation>Показывать индикатор при изменении яркости экрана</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Display indicator over fullscreen applications</source>
         <translation>Показывать индикатор поверх полноэкранных приложений</translation>
     </message>
@@ -11689,7 +12829,7 @@ Click to continue</source>
         <translation>Время</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Hide delay</source>
         <translation>Задержка скрытия</translation>
     </message>
@@ -11699,7 +12839,7 @@ Click to continue</source>
         <translation>Через сколько секунд индикатор скрывается</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+31"/>
         <source>Show on hover</source>
         <translation>Показывать при наведении</translation>
     </message>
@@ -11755,12 +12895,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+159"/>
+        <location line="+182"/>
         <source>GNOME Grid</source>
         <translation>Сетка GNOME</translation>
     </message>
     <message>
-        <location line="-151"/>
+        <location line="-174"/>
         <source>Linear</source>
         <translation>Линейная</translation>
     </message>
@@ -11811,12 +12951,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+156"/>
+        <location line="+190"/>
         <source>Back In</source>
         <translation>Замах, вход</translation>
     </message>
     <message>
-        <location line="-151"/>
+        <location line="-185"/>
         <source>Back Out</source>
         <translation>Замах, выход</translation>
     </message>
@@ -11826,12 +12966,12 @@ Click to continue</source>
         <translation>Отскок, выход</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Overview</source>
         <translation>Обзор</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>Activation</source>
         <translation>Активация</translation>
     </message>
@@ -11846,9 +12986,19 @@ Click to continue</source>
         <translation>Показ при наведении</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Open overview by hovering a corner instead of dragging</source>
         <translation>Открывать обзор наведением на угол, а не перетаскиванием</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Open on active screen only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Open overview only on the screen where it is triggered instead of all monitors</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
@@ -11856,7 +13006,7 @@ Click to continue</source>
         <translation>Размер зоны срабатывания</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Size of the corner activation areas in pixels</source>
         <translation>Размер угловых зон активации в пикселях</translation>
     </message>
@@ -11871,12 +13021,18 @@ Click to continue</source>
         <translation>Сколько протащить от угла, чтобы открыть обзор</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Corners</source>
         <translation>Углы</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
+        <location line="+31"/>
+        <source>Turn on Enable overview above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-28"/>
         <source>Top-Left corner</source>
         <translation>Левый верхний угол</translation>
     </message>
@@ -11901,27 +13057,32 @@ Click to continue</source>
         <translation>Поведение</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Window layout style</source>
         <translation>Раскладка окон</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>How window previews are arranged</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+24"/>
         <source>Blur the overview wallpaper</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+6"/>
+        <source>Overview blur intensity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+83"/>
         <source>How fast the window grid fades</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-86"/>
+        <location line="-97"/>
         <source>Disable wallpaper blur</source>
         <translation>Не размывать обои</translation>
     </message>
@@ -11936,7 +13097,7 @@ Click to continue</source>
         <translation>Размытие в обзоре</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+18"/>
         <source>Ambient color mode</source>
         <translation>Режим фонового цвета</translation>
     </message>
@@ -12059,7 +13220,7 @@ Click to continue</source>
         <translation>Настройка движка обоев, смешивания и эффектов</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+72"/>
         <source>Lock Screen</source>
         <translation>Экран блокировки</translation>
     </message>
@@ -12069,7 +13230,7 @@ Click to continue</source>
         <translation>Синхронизация обоев и настройки экрана блокировки</translation>
     </message>
     <message>
-        <location line="-49"/>
+        <location line="-66"/>
         <source>Colors</source>
         <translation>Цвета</translation>
     </message>
@@ -12094,7 +13255,7 @@ Click to continue</source>
         <translation>Острова, чистый чёрный, прозрачность</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+47"/>
         <location line="+7"/>
         <source>Desktop</source>
         <translation>Рабочий стол</translation>
@@ -12148,8 +13309,8 @@ Click to continue</source>
         <location line="+0"/>
         <location line="+10"/>
         <location line="+19"/>
-        <location line="+38"/>
-        <location line="+10"/>
+        <location line="+40"/>
+        <location line="+12"/>
         <location line="+10"/>
         <location line="+10"/>
         <location line="+10"/>
@@ -12160,7 +13321,7 @@ Click to continue</source>
         <translation>Отключено</translation>
     </message>
     <message>
-        <location line="-200"/>
+        <location line="-204"/>
         <source>Automatic window tiling, Krohnkite layout rules, and floating exceptions</source>
         <translation>Автоматический тайлинг окон, правила раскладки Krohnkite и исключения для плавающих окон</translation>
     </message>
@@ -12172,7 +13333,7 @@ Click to continue</source>
     <message>
         <location line="-17"/>
         <location line="+19"/>
-        <location line="+48"/>
+        <location line="+52"/>
         <location line="+10"/>
         <location line="+10"/>
         <location line="+104"/>
@@ -12180,99 +13341,84 @@ Click to continue</source>
         <translation>Включено</translation>
     </message>
     <message>
-        <location line="-349"/>
+        <location line="-370"/>
         <source>Wallpapers, colors, typography, effects</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Local wallpapers, online sources, and collections</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+32"/>
         <source>Wallpaper scaling, recoloring, video playback, and slideshows</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Wallpaper engine, scaling, slideshow timing, and video playback</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Scheme, accent color, and contrast</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+15"/>
         <source>Typography</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>%1% text, %2% spacing</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Fonts, the monospace font, and the shell&apos;s text, spacing and padding scales</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Blur, opacity, pitch black bezel mode, and corner radius</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+26"/>
         <source>Preset active, restore available</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Visual presets</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Quality and performance presets for transparency, blur, animations and the compositor&apos;s effects</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Lock screen wallpaper sync and fingerprint unlock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+11"/>
+        <location line="+22"/>
         <source>Desktop, icons, tiling, overview</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+17"/>
         <source>Visualizer, auto-hide, styling</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Right-click menu</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Desktop context menu entries, actions, and tools</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+30"/>
         <source>Panels</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Taskbar, dock, launcher, overlays</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
@@ -12280,7 +13426,7 @@ Click to continue</source>
         <translation>Монитор нагрузки, медиавизуализатор и виджеты часов дашборда</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Taskbar</source>
         <translation>Панель задач</translation>
     </message>
@@ -12377,38 +13523,58 @@ Click to continue</source>
         <translation>Погода</translation>
     </message>
     <message>
-        <location line="+310"/>
+        <location line="+274"/>
+        <source>Session, health, language, accessibility, storage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Shell health</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Overall health, one-click fixes, recovery, and checks by area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>See the shell&apos;s health at a glance, fix issues with one click or open where they belong, and understand restarts, safe mode, and config problems</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
         <source>Disks, partition free space, mount points, and removable drives</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Hardware specs, kernel release, Quickshell version, and license details</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Applications</source>
-        <translation type="unfinished">Приложения</translation>
+        <translation>Приложения</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Default apps, installed apps, shortcuts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+18"/>
         <source>Installed applications, launcher favorites, and uninstalled items</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+12"/>
         <source>System hotkeys, window management keys, and custom scripts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-481"/>
-        <location line="+121"/>
+        <location line="-496"/>
+        <location line="+123"/>
         <source>Performance</source>
         <translation>Нагрузка</translation>
     </message>
@@ -12433,7 +13599,7 @@ Click to continue</source>
         <translation>Независимый плавающий док-пилюля, увеличение, умное скрытие и закреплённые приложения</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Launcher</source>
         <translation>Лаунчер</translation>
     </message>
@@ -12453,24 +13619,54 @@ Click to continue</source>
         <translation>Выдвижная боковая панель, уведомления и быстрые виджеты</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-84"/>
         <source>Overview</source>
         <translation>Обзор</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-106"/>
+        <source>%1% text, %2% spacing, %3% padding</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Window Corners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Quality and performance presets for transparency, blur, animations, desktop widgets and the compositor&apos;s effects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Lock screen wallpaper sync, fingerprint and face unlock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+61"/>
         <source>Window overview, workspace thumbnails, and gesture hot corners</source>
         <translation>Обзор окон, миниатюры рабочих столов и горячие углы с жестами</translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+23"/>
+        <source>Dashboard Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>Panel Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Quick toggle panel</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Drawer trigger, the cards it shows, and the quick toggles inside it</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
@@ -12733,7 +13929,7 @@ Click to continue</source>
         <translation>Локальные модели Ollama, аккаунты Claude и настройки API-провайдеров</translation>
     </message>
     <message>
-        <location line="+88"/>
+        <location line="+99"/>
         <source>Apps</source>
         <translation>Приложения</translation>
     </message>
@@ -12773,17 +13969,17 @@ Click to continue</source>
         <translation>Просмотр и настройка сочетаний клавиш оболочки</translation>
     </message>
     <message>
-        <location line="-83"/>
+        <location line="-84"/>
         <source>Session</source>
         <translation>Сеанс</translation>
     </message>
     <message>
-        <location line="-7"/>
+        <location line="-17"/>
         <source>System</source>
         <translation>Система</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+19"/>
         <source>Power, lock, and logout options</source>
         <translation>Параметры питания, блокировки и выхода</translation>
     </message>
@@ -12793,64 +13989,64 @@ Click to continue</source>
         <translation>Управление выключением, перезагрузкой, сном, гибернацией, экраном блокировки и выходом</translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-90"/>
         <source>System Services</source>
         <translation>Системные службы</translation>
     </message>
     <message>
         <location line="-122"/>
         <source>Clipboard</source>
-        <translation type="unfinished">Буфер обмена</translation>
+        <translation>Буфер обмена</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>History limit, clear confirmation, and default panel</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Clipboard history panel, bar icon, and Meta+V target</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Connections &amp; Devices</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Network, Bluetooth, displays, sound</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+23"/>
         <source>Wi-Fi access points in range</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Remembered Wi-Fi profiles and stored credentials</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Wi-Fi hotspot sharing with other devices</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Paired Bluetooth accessories, discoverable visibility, and audio sinks</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Pair new device</source>
-        <translation type="unfinished">Новое устройство</translation>
+        <translation>Новое устройство</translation>
     </message>
     <message>
         <location line="+45"/>
         <source>Notifications, calendar, integrations</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
@@ -12865,35 +14061,30 @@ Click to continue</source>
     <message>
         <location line="+7"/>
         <source>Notification Behavior</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Popup corner, timeout, and display behavior</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>System toasts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>System toast events</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+20"/>
         <source>System media playback and active games on Discord</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+34"/>
-        <source>Session, language, accessibility, storage</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+15"/>
+        <location line="+59"/>
         <source>Language &amp; Region</source>
         <translation>Язык и регион</translation>
     </message>
@@ -12943,7 +14134,7 @@ Click to continue</source>
         <translation>Характеристики системы и версии</translation>
     </message>
     <message>
-        <location line="-84"/>
+        <location line="-94"/>
         <source>Discord Rich Presence</source>
         <translation>Discord Rich Presence</translation>
     </message>
@@ -12973,7 +14164,7 @@ Click to continue</source>
         <translation>Синхронизация Google, Nextcloud и локальных календарей ICS с панелью задач</translation>
     </message>
     <message>
-        <location line="+162"/>
+        <location line="+173"/>
         <location line="+8"/>
         <source>Plugins</source>
         <translation>Плагины</translation>
@@ -13007,15 +14198,20 @@ Click to continue</source>
     <message>
         <location line="+11"/>
         <source>Installed extensions and the plugin store</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Caelestia shell plugins and extensions</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+92"/>
+        <location line="+6"/>
+        <source>Plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+86"/>
         <source>Page under construction</source>
         <translation>Страница в разработке</translation>
     </message>
@@ -13025,17 +14221,17 @@ Click to continue</source>
         <translation>Эта страница недоступна в этой сборке. Обновите оболочку.</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-641"/>
         <source>Choose the cursor theme and size, with a separate theme for light and dark mode</source>
         <translation>Выберите тему и размер курсора, отдельную тему для светлого и тёмного режима</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-3"/>
         <source>Cursor</source>
         <translation>Курсор</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Light and dark pointer themes</source>
         <translation>Светлая и тёмная темы указателя</translation>
     </message>
@@ -13071,14 +14267,14 @@ Click to continue</source>
         <translation>Удалить Caelestia</translation>
     </message>
     <message>
-        <location line="+3359"/>
+        <location line="+3486"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+6"/>
         <location line="+6"/>
         <source>Typography</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-21"/>
@@ -13091,7 +14287,7 @@ Click to continue</source>
         <translation>Соответствовать размеру текста из настроек KDE</translation>
     </message>
     <message>
-        <location line="-3365"/>
+        <location line="-3492"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -13099,12 +14295,12 @@ Click to continue</source>
         <translation>Специальные возможности</translation>
     </message>
     <message>
-        <location line="+3350"/>
+        <location line="+3477"/>
         <source>Font scale</source>
         <translation>Масштаб шрифта</translation>
     </message>
     <message>
-        <location line="-3359"/>
+        <location line="-3486"/>
         <source>Reduce motion</source>
         <translation>Уменьшить движение</translation>
     </message>
@@ -13171,12 +14367,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+540"/>
+        <location line="+483"/>
         <source>Mode</source>
         <translation>Режим</translation>
     </message>
     <message>
-        <location line="-534"/>
+        <location line="-477"/>
         <source>Color intensity</source>
         <translation>Интенсивность цвета</translation>
     </message>
@@ -13197,6 +14393,9 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+7"/>
@@ -13206,7 +14405,7 @@ Click to continue</source>
         <translation>ИИ-ассистент</translation>
     </message>
     <message>
-        <location line="-97"/>
+        <location line="-118"/>
         <source>Download Ollama</source>
         <translation>Скачать Ollama</translation>
     </message>
@@ -13297,6 +14496,36 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
+        <source>opencode CLI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uses the opencode CLI and its login; read-only unless the chat&apos;s mode says otherwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Antigravity CLI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uses the agy CLI and its login; read-only unless the chat&apos;s mode says otherwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Codex CLI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uses the codex CLI, its login and its model; read-only unless the chat&apos;s mode says otherwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Log in to selected account</source>
         <translation>Войти в выбранный аккаунт</translation>
     </message>
@@ -13338,229 +14567,214 @@ Click to continue</source>
         <translation>Скрыто</translation>
     </message>
     <message>
-        <location line="+1006"/>
-        <source>Material shapes</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+122"/>
+        <location line="+1021"/>
         <source>Music visualizer style</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Center gap</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Space left between the two halves of the visualizer</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Engine</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Choose which visualizer renderer to use</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+27"/>
         <source>Enable music snowfall</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show falling particles on the desktop while music is playing</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Disable Quickshell desktop</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Show desktop icons</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Material You icons</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+21"/>
         <source>Desktop icon size</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Arrange icons automatically</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+62"/>
         <source>High dynamic range, and the wide color gamut that goes with it</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+42"/>
         <source>Speed, tap to click, natural scrolling</source>
-        <translation type="unfinished">Скорость, нажатие для клика, естественная прокрутка</translation>
+        <translation>Скорость, нажатие для клика, естественная прокрутка</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Repeat rate, layouts, advanced settings</source>
-        <translation type="unfinished">Частота повтора, раскладки, дополнительные настройки</translation>
+        <translation>Частота повтора, раскладки, дополнительные настройки</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>A dock of its own, separate from the taskbar</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+27"/>
+        <location line="+148"/>
         <source>Intelligent auto-hide</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Only hide when the focused window overlaps the dock</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+28"/>
         <source>Keep maximized windows out of the dock&apos;s area</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+28"/>
         <source>Thickness of the dock</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+7"/>
         <source>Gap between the dock pill and the screen edge</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
-        <source>Smoothly magnify icons and their neighbors under the mouse pointer</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+118"/>
+        <location line="+48"/>
         <source>Add or remove auto-enable targets</source>
-        <translation type="unfinished">Добавить или убрать цели автовключения</translation>
+        <translation>Добавить или убрать цели автовключения</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+50"/>
         <source>Magic lamp minimize</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Gap between windows</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+167"/>
         <source>Modern adds an avatar header, sort controls and a power menu at the top</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Go back to your profile picture</source>
-        <translation type="unfinished">Вернуться к фото профиля</translation>
+        <translation>Вернуться к фото профиля</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Alternative logo</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
         <source>KDE icon</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Logo size</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+20"/>
         <source>Search the system with KRunner</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>See system-wide results without typing &gt;search.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Default groups apps by category, Simple shows one flat grid, and Compact lists them in rows</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Tooltip shows the full name on hover, Shrink icon makes room for more lines, and Flip icon turns the tile over</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Shutdown, sleep, logout, and restart from the launcher</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+84"/>
         <source>Download wallpapers from Wallhaven</source>
-        <translation type="unfinished">Скачать обои с Wallhaven</translation>
+        <translation>Скачать обои с Wallhaven</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Browse and download community wallpapers</source>
-        <translation type="unfinished">Просматривайте и загружайте обои от сообщества</translation>
+        <translation>Просматривайте и загружайте обои от сообщества</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Organize library with custom tags</source>
-        <translation type="unfinished">Упорядочивайте библиотеку с помощью пользовательских тегов</translation>
+        <translation>Упорядочивайте библиотеку с помощью пользовательских тегов</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Launch the main wallpaper picker interface</source>
-        <translation type="unfinished">Открыть основной интерфейс выбора обоев</translation>
+        <translation>Открыть основной интерфейс выбора обоев</translation>
     </message>
     <message>
         <location line="+20"/>
         <source>Blur the whole wallpaper instead of only the area behind the widgets</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+47"/>
         <source>Lock screen transitions</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Animate when locking and unlocking</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+82"/>
         <source>Show all networks</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+44"/>
         <source>Show popups in fullscreen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
@@ -13579,37 +14793,37 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+5"/>
         <source>Notification Behavior</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-84"/>
         <source>Popup corner</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+85"/>
         <source>Position, timeout, and display behavior</source>
-        <translation type="unfinished">Положение, таймаут и поведение показа</translation>
+        <translation>Положение, таймаут и поведение показа</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+849"/>
+        <location line="+1014"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+6"/>
         <location line="+7"/>
         <source>System toasts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-882"/>
+        <location line="-1047"/>
         <source>Fullscreen behavior, appearance, and sound</source>
-        <translation type="unfinished">Поведение в полноэкранном режиме, вид и звук</translation>
+        <translation>Поведение в полноэкранном режиме, вид и звук</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+757"/>
+        <location line="+922"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
@@ -13624,267 +14838,252 @@ Click to continue</source>
         <location line="+6"/>
         <location line="+6"/>
         <source>System toast events</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-834"/>
+        <location line="-999"/>
         <source>Choose which system changes show a toast</source>
-        <translation type="unfinished">Какие изменения в системе показывать тостом</translation>
+        <translation>Какие изменения в системе показывать тостом</translation>
     </message>
     <message>
         <location line="+19"/>
         <source>Screen placement</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Where the floating indicator appears</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+34"/>
         <source>Show over fullscreen apps</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+14"/>
         <source>Slider animation</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Animation speed for volume/mic/brightness sliders</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+86"/>
         <source>How window previews are arranged</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+14"/>
         <source>Blur the overview wallpaper</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+53"/>
         <source>How fast the window grid fades</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+76"/>
         <source>Played when a timer or focus phase ends</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Broadcast your status to Vesktop</source>
-        <translation type="unfinished">Транслировать ваш статус в Vesktop</translation>
+        <translation>Транслировать ваш статус в Vesktop</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Visualizer bars</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Number of bars in the audio visualizers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Visualizer input</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Audio the visualizers react to</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+31"/>
         <source>Screen reader, sticky keys, bounce keys</source>
-        <translation type="unfinished">Экранный диктор, залипание клавиш, отскок клавиш</translation>
+        <translation>Экранный диктор, залипание клавиш, отскок клавиш</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>System proxy</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Startup applications</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
-        <source>Media speed</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Playback speed multiplier for animated session media</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="+28"/>
         <source>Show the sidebar at the edge of the screen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Reveal when the pointer reaches the screen edge</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Hover threshold</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Span of the screen edge that opens the sidebar</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+100"/>
         <source>Window switcher</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+22"/>
-        <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+21"/>
+        <location line="+195"/>
         <source>Indicators, window icons</source>
-        <translation type="unfinished">Индикаторы, значки окон</translation>
+        <translation>Индикаторы, значки окон</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Icon, title, popout</source>
-        <translation type="unfinished">Значок, заголовок, всплывающая панель</translation>
+        <translation>Значок, заголовок, всплывающая панель</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Greeting display, popout</source>
-        <translation type="unfinished">Показ приветствия, всплывающее окно</translation>
+        <translation>Показ приветствия, всплывающее окно</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>System tray icons</source>
-        <translation type="unfinished">Значки системного лотка</translation>
+        <translation>Значки системного лотка</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Visible indicators</source>
-        <translation type="unfinished">Видимые индикаторы</translation>
+        <translation>Видимые индикаторы</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Date, icon, background</source>
-        <translation type="unfinished">Дата, значок, фон</translation>
+        <translation>Дата, значок, фон</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Positioning, recoloring</source>
-        <translation type="unfinished">Расположение, перекрашивание</translation>
+        <translation>Расположение, перекрашивание</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Contributions, token setup</source>
-        <translation type="unfinished">Активность, настройка токена</translation>
+        <translation>Активность, настройка токена</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Media widget, visualizer, volume</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Widget units</source>
-        <translation type="unfinished">Единицы виджета</translation>
+        <translation>Единицы виджета</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Widget pill</source>
-        <translation type="unfinished">Пилюля виджета</translation>
+        <translation>Пилюля виджета</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Indicator visibility, automatic checks</source>
-        <translation type="unfinished">Видимость индикатора, автопроверка</translation>
+        <translation>Видимость индикатора, автопроверка</translation>
     </message>
     <message>
         <location line="+20"/>
         <source>Widget background opacity</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Rounded rectangle widgets</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+48"/>
         <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+21"/>
         <source>Customize scale and font for each popout type</source>
-        <translation type="unfinished">Масштаб и шрифт для каждого типа всплывающих окон</translation>
+        <translation>Масштаб и шрифт для каждого типа всплывающих окон</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Add, remove or reorder components</source>
-        <translation type="unfinished">Добавление, удаление и порядок компонентов</translation>
+        <translation>Добавление, удаление и порядок компонентов</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Workspaces, tray, status icons, clock, dock and more</source>
-        <translation type="unfinished">Рабочие столы, лоток, значки состояния, часы, док и другое</translation>
+        <translation>Рабочие столы, лоток, значки состояния, часы, док и другое</translation>
     </message>
     <message>
         <location line="+14"/>
         <source>Scroll on the half of the bar that adjusts volume</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Scroll on the half of the bar that adjusts brightness</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Swap volume and brightness sides</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Put brightness where volume normally scrolls, and volume on the other half</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+90"/>
         <source>Show toasts in fullscreen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+15"/>
         <source>Where the stack grows from. Automatic keeps the current corner</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+20"/>
         <source>Volume and sound selector</source>
-        <translation type="unfinished">Выбор громкости и звука</translation>
+        <translation>Выбор громкости и звука</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -13897,7 +15096,7 @@ Click to continue</source>
         <translation>Используется для всех текстовых стилей в оболочке</translation>
     </message>
     <message>
-        <location line="-3151"/>
+        <location line="-3257"/>
         <location line="+7"/>
         <location line="+6"/>
         <location line="+6"/>
@@ -13907,16 +15106,16 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+7"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+7"/>
+        <location line="+6"/>
         <location line="+6"/>
         <source>Theme &amp; Effects</source>
         <translation>Тема и эффекты</translation>
     </message>
     <message>
-        <location line="+3065"/>
+        <location line="+3172"/>
         <source>Monospace font</source>
         <translation>Моноширинный шрифт</translation>
     </message>
@@ -13926,13 +15125,13 @@ Click to continue</source>
         <translation>Используется для кода, предпросмотра терминала и меток фиксированной ширины</translation>
     </message>
     <message>
-        <location line="-3153"/>
-        <location line="+3125"/>
+        <location line="-3259"/>
+        <location line="+3231"/>
         <source>Transparency</source>
         <translation>Прозрачность</translation>
     </message>
     <message>
-        <location line="-3124"/>
+        <location line="-3230"/>
         <source>Enable transparency across the shell</source>
         <translation>Включить прозрачность во всей оболочке</translation>
     </message>
@@ -13947,7 +15146,7 @@ Click to continue</source>
         <translation>Непрозрачность слоёв</translation>
     </message>
     <message>
-        <location line="+3160"/>
+        <location line="+3266"/>
         <source>Spacing scale</source>
         <translation>Масштаб интервалов</translation>
     </message>
@@ -13957,7 +15156,7 @@ Click to continue</source>
         <translation>Масштаб отступов</translation>
     </message>
     <message>
-        <location line="-3133"/>
+        <location line="-3246"/>
         <source>Animation preset</source>
         <translation>Пресет анимации</translation>
     </message>
@@ -13987,12 +15186,7 @@ Click to continue</source>
         <translation>Масштаб скругления углов</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Multiplies the shell&apos;s corner rounding</source>
-        <translation>Множитель скругления углов оболочки</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+13"/>
         <source>Blur deform</source>
         <translation>Деформация размытия</translation>
     </message>
@@ -14005,12 +15199,12 @@ Click to continue</source>
         <location line="+1"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+1818"/>
+        <location line="+1740"/>
         <source>Apps</source>
         <translation>Приложения</translation>
     </message>
     <message>
-        <location line="-1827"/>
+        <location line="-1749"/>
         <source>All apps</source>
         <translation>Все приложения</translation>
     </message>
@@ -14040,12 +15234,12 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+6"/>
         <location line="+7"/>
-        <location line="+2413"/>
+        <location line="+2369"/>
         <source>Discord Rich Presence</source>
         <translation>Discord Rich Presence</translation>
     </message>
     <message>
-        <location line="-2435"/>
+        <location line="-2391"/>
         <source>Auto-detect Steam games</source>
         <translation>Автоопределение игр Steam</translation>
     </message>
@@ -14092,12 +15286,12 @@ Click to continue</source>
         <location line="+6"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+433"/>
+        <location line="+349"/>
         <source>Audio</source>
         <translation>Аудио</translation>
     </message>
     <message>
-        <location line="-466"/>
+        <location line="-382"/>
         <source>Muted</source>
         <translation>Без звука</translation>
     </message>
@@ -14113,7 +15307,7 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+2506"/>
+        <location line="+2462"/>
         <location line="+7"/>
         <location line="+6"/>
         <location line="+6"/>
@@ -14128,19 +15322,19 @@ Click to continue</source>
         <translation>Звуки</translation>
     </message>
     <message>
-        <location line="-2560"/>
+        <location line="-2516"/>
         <source>Muted notification apps</source>
         <translation>Приложения без звука уведомлений</translation>
     </message>
     <message>
         <location line="+7"/>
         <location line="+88"/>
-        <location line="+90"/>
+        <location line="+13"/>
         <source>Enable component</source>
         <translation>Включить компонент</translation>
     </message>
     <message>
-        <location line="-177"/>
+        <location line="-100"/>
         <source>Display the focused application&apos;s menu in the bar</source>
         <translation>Показывать меню активного приложения на панели</translation>
     </message>
@@ -14153,13 +15347,13 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+371"/>
-        <location line="+2191"/>
+        <location line="+287"/>
+        <location line="+2383"/>
         <source>App menu</source>
         <translation>Меню приложений</translation>
     </message>
     <message>
-        <location line="-2606"/>
+        <location line="-2714"/>
         <source>Show application icon</source>
         <translation>Показывать значок приложения</translation>
     </message>
@@ -14200,58 +15394,57 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+318"/>
+        <location line="+227"/>
         <source>Auto-hide</source>
         <translation>Автоскрытие</translation>
     </message>
     <message>
-        <location line="-317"/>
+        <location line="-226"/>
         <source>Hide the widget when no application window is active</source>
         <translation>Скрывать виджет, когда нет активного окна приложения</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+148"/>
+        <location line="+71"/>
         <source>Enable popout</source>
         <translation>Включить всплывающую панель</translation>
     </message>
     <message>
-        <location line="-147"/>
+        <location line="-70"/>
         <source>Show the application menu panel on click</source>
         <translation>Показывать панель меню приложения по нажатию</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+318"/>
+        <location line="+234"/>
         <source>Max title length</source>
         <translation>Макс. длина заголовка</translation>
     </message>
     <message>
-        <location line="-317"/>
+        <location line="-233"/>
         <source>Maximum characters to display for the application name</source>
         <translation>Максимальное число символов для названия приложения</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+45"/>
-        <location line="+231"/>
+        <location line="+199"/>
         <location line="+216"/>
         <source>Background</source>
         <translation>Фон</translation>
     </message>
     <message>
-        <location line="-491"/>
+        <location line="-414"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+363"/>
-        <location line="+2195"/>
+        <location line="+279"/>
+        <location line="+2387"/>
         <source>Clock</source>
         <translation>Часы</translation>
     </message>
     <message>
-        <location line="-2579"/>
+        <location line="-2687"/>
         <source>Show date</source>
         <translation>Показывать дату</translation>
     </message>
@@ -14282,124 +15475,66 @@ Click to continue</source>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+279"/>
+        <location line="+665"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
         <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+286"/>
-        <location line="+625"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+1333"/>
+        <location line="+1608"/>
         <source>Dock</source>
         <translation>Док</translation>
     </message>
     <message>
-        <location line="-2554"/>
-        <location line="+1107"/>
+        <location line="-1694"/>
         <source>Icon size</source>
         <translation>Размер значков</translation>
     </message>
     <message>
-        <location line="-1079"/>
-        <location line="+432"/>
-        <location line="+724"/>
+        <location line="-584"/>
+        <location line="+626"/>
         <source>Recolor icons</source>
         <translation>Перекрашивать значки</translation>
     </message>
     <message>
-        <location line="-1155"/>
-        <source>Recolor application icons using the system theme</source>
-        <translation>Перекрашивать значки приложений в цвета системной темы</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Show app badges</source>
-        <translation>Показывать значки приложений</translation>
-    </message>
-    <message>
-        <location line="+1023"/>
-        <location line="+1419"/>
+        <location line="-66"/>
+        <location line="+1579"/>
         <source>Filter by current desktop</source>
         <translation>Только текущий рабочий стол</translation>
     </message>
     <message>
-        <location line="-2434"/>
-        <source>Only show applications and windows belonging to the active virtual desktop</source>
-        <translation>Показывать только приложения и окна активного виртуального рабочего стола</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <location line="+1100"/>
+        <location line="-1531"/>
         <source>Launch animation style</source>
         <translation>Стиль анимации запуска</translation>
     </message>
     <message>
-        <location line="-1099"/>
-        <location line="+1100"/>
-        <source>Animation or indicator style when an application is launching</source>
-        <translation>Стиль анимации или индикатора при запуске приложения</translation>
-    </message>
-    <message>
-        <location line="-1094"/>
-        <location line="+995"/>
+        <location line="-54"/>
         <source>Window grouping</source>
         <translation>Группировка окон</translation>
     </message>
     <message>
-        <location line="-981"/>
-        <location line="+1002"/>
-        <location line="+1412"/>
+        <location line="+24"/>
+        <location line="+1541"/>
         <source>Preview window on desktop</source>
         <translation>Показ окна на рабочем столе</translation>
     </message>
     <message>
-        <location line="-2413"/>
-        <location line="+1002"/>
-        <source>Highlight and show the window itself on the workspace while hovering over dock previews</source>
-        <translation>При наведении на превью в доке подсвечивать и показывать само окно на рабочем столе</translation>
-    </message>
-    <message>
-        <location line="-996"/>
+        <location line="-2503"/>
         <source>Component background</source>
         <translation>Фон компонента</translation>
     </message>
@@ -14410,13 +15545,13 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+285"/>
-        <location line="+2197"/>
+        <location line="+278"/>
+        <location line="+2389"/>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
     <message>
-        <location line="-2476"/>
+        <location line="-2661"/>
         <location line="+6"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -14439,13 +15574,13 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+96"/>
-        <location line="+2204"/>
+        <location line="+89"/>
+        <location line="+2396"/>
         <source>Greeter</source>
         <translation>Приветствие</translation>
     </message>
     <message>
-        <location line="-2436"/>
+        <location line="-2621"/>
         <source>Inverted</source>
         <translation>Инвертировать</translation>
     </message>
@@ -14561,28 +15696,11 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+7"/>
-        <location line="+389"/>
         <source>Media</source>
         <translation>Медиа</translation>
     </message>
     <message>
-        <location line="-425"/>
-        <source>Display animated frequency bars next to the title</source>
-        <translation>Показывать анимированные полосы частот рядом с заголовком</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Inverted text direction</source>
-        <translation>Инвертированное направление текста</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Rotate the title the opposite way when the bar is vertical</source>
-        <translation>Поворачивать заголовок в обратную сторону, когда панель вертикальная</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="-29"/>
         <source>Hide the widget when no media source is available</source>
         <translation>Скрывать виджет, когда нет источника медиа</translation>
     </message>
@@ -14592,12 +15710,7 @@ Click to continue</source>
         <translation>Показывать заголовок</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Show the track title in the bar, otherwise show an icon</source>
-        <translation>Показывать название трека на панели, иначе показывать значок</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="+15"/>
         <source>Character count before the track title is cut off</source>
         <translation>Число символов до обрезки названия трека</translation>
     </message>
@@ -14626,13 +15739,13 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+367"/>
-        <location line="+1905"/>
+        <location line="+1926"/>
+        <location line="+538"/>
         <source>Performance</source>
         <translation>Нагрузка</translation>
     </message>
     <message>
-        <location line="-2288"/>
+        <location line="-2480"/>
         <source>Show values</source>
         <translation>Показывать значения</translation>
     </message>
@@ -14673,13 +15786,13 @@ Click to continue</source>
     </message>
     <message>
         <location line="+24"/>
-        <location line="+394"/>
+        <location line="+361"/>
         <source>Battery</source>
         <translation>Батарея</translation>
     </message>
     <message>
-        <location line="-388"/>
-        <location line="+225"/>
+        <location line="-355"/>
+        <location line="+220"/>
         <location line="+1"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -14687,14 +15800,14 @@ Click to continue</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location line="-216"/>
+        <location line="-211"/>
         <source>Lock status</source>
         <translation>Lock-клавиши</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+388"/>
-        <location line="+1054"/>
+        <location line="+355"/>
+        <location line="+1113"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
@@ -14706,8 +15819,8 @@ Click to continue</source>
         <translation>Сеть</translation>
     </message>
     <message>
-        <location line="-1480"/>
-        <location line="+1585"/>
+        <location line="-1506"/>
+        <location line="+1611"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+6"/>
@@ -14715,7 +15828,7 @@ Click to continue</source>
         <translation>Уведомления</translation>
     </message>
     <message>
-        <location line="-1599"/>
+        <location line="-1625"/>
         <source>Peripheral battery</source>
         <translation>Батарея периферии</translation>
     </message>
@@ -14731,13 +15844,13 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+2162"/>
-        <location line="+203"/>
+        <location line="+2354"/>
+        <location line="+202"/>
         <source>Now playing</source>
         <translation>Сейчас играет</translation>
     </message>
     <message>
-        <location line="-2359"/>
+        <location line="-2550"/>
         <source>Show screenshot buttons</source>
         <translation>Показывать кнопки снимка экрана</translation>
     </message>
@@ -14750,12 +15863,12 @@ Click to continue</source>
         <location line="+1"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+2532"/>
+        <location line="+2724"/>
         <source>Screen Capture</source>
         <translation>Захват экрана</translation>
     </message>
     <message>
-        <location line="-2541"/>
+        <location line="-2733"/>
         <source>Show recording buttons</source>
         <translation>Показывать кнопки записи</translation>
     </message>
@@ -14776,90 +15889,80 @@ Click to continue</source>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+1377"/>
+        <location line="+1403"/>
         <source>Wi-Fi</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location line="-1376"/>
+        <location line="-1402"/>
         <source>Show the Wi-Fi icon alongside the network icon</source>
         <translation>Показывать значок Wi-Fi рядом со значком сети</translation>
     </message>
     <message>
         <location line="-6"/>
         <location line="+7"/>
-        <location line="+2098"/>
+        <location line="+2290"/>
         <source>Status icons</source>
         <translation>Значки состояния</translation>
     </message>
     <message>
-        <location line="-2068"/>
+        <location line="-2258"/>
         <source>Popout on hover</source>
         <translation>Окно при наведении</translation>
     </message>
     <message>
-        <location line="-23"/>
-        <location line="+6"/>
-        <location line="+6"/>
-        <location line="+6"/>
+        <location line="-25"/>
         <location line="+7"/>
-        <location line="+2059"/>
+        <location line="+7"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+2250"/>
         <source>Tray</source>
         <translation>Лоток</translation>
     </message>
     <message>
-        <location line="-2067"/>
-        <source>Compact</source>
-        <translation>Компактно</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Show the tray menu popout when hovering</source>
-        <translation>Показывать меню лотка при наведении</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="-2245"/>
         <source>Show update indicator</source>
         <translation>Показывать индикатор обновлений</translation>
     </message>
     <message>
         <location line="+1"/>
         <location line="+7"/>
-        <location line="+2102"/>
-        <location line="+313"/>
+        <location line="+2293"/>
+        <location line="+312"/>
         <location line="+6"/>
         <location line="+7"/>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Updates</source>
         <translation>Обновления</translation>
     </message>
     <message>
-        <location line="-2436"/>
+        <location line="-2627"/>
         <source>Turn on update checking</source>
         <translation>Включить проверку обновлений</translation>
     </message>
     <message>
         <location line="+7"/>
-        <location line="+974"/>
+        <location line="+972"/>
         <source>Temperature</source>
         <translation>Температура</translation>
     </message>
     <message>
-        <location line="-973"/>
-        <location line="+974"/>
+        <location line="-971"/>
+        <location line="+972"/>
         <source>Units for weather temperatures</source>
         <translation>Единицы температуры в погоде</translation>
     </message>
     <message>
-        <location line="-973"/>
+        <location line="-971"/>
         <location line="+7"/>
-        <location line="+182"/>
-        <location line="+1892"/>
+        <location line="+263"/>
+        <location line="+2002"/>
         <source>Weather</source>
         <translation>Погода</translation>
     </message>
     <message>
-        <location line="-2076"/>
+        <location line="-2267"/>
         <source>Location</source>
         <translation>Расположение</translation>
     </message>
@@ -14882,15 +15985,14 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+6"/>
-        <location line="+6"/>
         <location line="+7"/>
-        <location line="+1946"/>
-        <location line="+195"/>
+        <location line="+2143"/>
+        <location line="+194"/>
         <source>Workspaces</source>
         <translation>Рабочие столы</translation>
     </message>
     <message>
-        <location line="-2194"/>
+        <location line="-2384"/>
         <source>Active indicator</source>
         <translation>Индикатор активного</translation>
     </message>
@@ -14915,249 +16017,183 @@ Click to continue</source>
         <translation>Стиль индикатора</translation>
     </message>
     <message>
-        <location line="-1047"/>
+        <location line="-984"/>
         <source>%1 installed</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+25"/>
         <source>KDE text size</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Shell font scale</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Only affects the shell</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
         <source>KDE accessibility settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Zoom, filters, and their shortcuts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+85"/>
         <source>OpenAI</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location line="+82"/>
         <source>Show Caelestia mode</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+32"/>
         <source>Bezel blend</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Paint the shell pure black so it disappears into the display bezel</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+25"/>
         <source>Background blur</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>High quality blur masks</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Off uses KWin&apos;s faster blur</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Blur corner quality</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Higher values cost frames</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Animations</source>
-        <translation type="unfinished">Анимации</translation>
+        <translation>Анимации</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Animate the shell&apos;s surfaces as they open, move and close</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
+        <location line="+2542"/>
         <source>Animation speed</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-2541"/>
         <source>Multiplier applied to every animation duration</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Pixels. Set to 0 for a borderless look</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+37"/>
         <source>Force system defaults</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Browse installed apps, set favorites and hidden</source>
-        <translation type="unfinished">Установленные приложения, избранные и скрытые</translation>
+        <translation>Установленные приложения, избранные и скрытые</translation>
     </message>
     <message>
         <location line="+59"/>
         <source>Show inactive devices</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+19"/>
         <source>Notification and feedback sounds</source>
-        <translation type="unfinished">Звуки уведомлений и обратной связи</translation>
+        <translation>Звуки уведомлений и обратной связи</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Applications that send nothing, or send without a sound</source>
-        <translation type="unfinished">Приложения, которые ничего не отправляют или отправляют без звука</translation>
+        <translation>Приложения, которые ничего не отправляют или отправляют без звука</translation>
     </message>
     <message>
-        <location line="+101"/>
-        <source>Size of app icons in the dock; a tile never grows past the bar, so raise the bar scale for more room</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Render a solid background behind the dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Launcher button</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Pin a launcher tile to the start of the dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Magnify on hover</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Grow the icons under the pointer, like the floating dock</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Show the badge count, progress, and urgency an app publishes on its icon</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Filter by current virtual desktop</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+15"/>
-        <source>Whether an app&apos;s windows share one icon, put only the first window on the pinned icon, or each get their own</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+6"/>
-        <location line="+1002"/>
+        <location line="+1056"/>
         <source>Preview on hover</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1001"/>
-        <location line="+1002"/>
-        <source>Show the window list when hovering an app icon; off keeps it behind the right-click menu</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="-937"/>
+        <location line="-904"/>
         <source>Morning greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+18"/>
         <source>Afternoon greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+18"/>
         <source>Evening greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+18"/>
         <source>Night greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+20"/>
         <source>Slideshow greeting</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Custom text in the bar; supports {user}</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Slideshow greeting icon</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Add media folder</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Select a folder containing images, GIFs, or videos</source>
-        <translation type="unfinished">Выберите папку, содержащую изображения, GIF или видео</translation>
+        <translation>Выберите папку, содержащую изображения, GIF или видео</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Add media file</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Select specific image, GIF, or video file to include</source>
-        <translation type="unfinished">Выберите изображение, GIF или видео для добавления</translation>
+        <translation>Выберите изображение, GIF или видео для добавления</translation>
     </message>
     <message>
-        <location line="+20"/>
-        <source>Show visualizer</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+72"/>
+        <location line="+85"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
@@ -15174,37 +16210,37 @@ Click to continue</source>
         <location line="+6"/>
         <location line="+6"/>
         <source>Per-element scaling offset</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+26"/>
         <source>Toggle &amp; rearrange</source>
-        <translation type="unfinished">Включение и порядок</translation>
+        <translation>Включение и порядок</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Rearranging moved to Toggle &amp; rearrange</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Tray style</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Choose between the overflow box and expanding inline on the bar</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <source>Periodic checks and the indicator are off</source>
-        <translation type="unfinished">Периодические проверки и индикатор выключены</translation>
+        <translation>Периодические проверки и индикатор выключены</translation>
     </message>
     <message>
         <location line="+14"/>
         <source>Set the weather location</source>
-        <translation type="unfinished">Укажите местоположение для погоды</translation>
+        <translation>Укажите местоположение для погоды</translation>
     </message>
     <message>
         <location line="+38"/>
@@ -15228,11 +16264,6 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <source>Windows on special workspaces</source>
-        <translation>Окна на специальных рабочих столах</translation>
-    </message>
-    <message>
-        <location line="+6"/>
         <source>Max window icons</source>
         <translation>Макс. значков окон</translation>
     </message>
@@ -15248,12 +16279,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+12"/>
-        <location line="+1630"/>
+        <location line="+1675"/>
         <source>Discoverable</source>
         <translation>Видимость</translation>
     </message>
     <message>
-        <location line="-1629"/>
+        <location line="-1674"/>
         <source>Allow nearby devices to find this one</source>
         <translation>Разрешить устройствам поблизости находить это</translation>
     </message>
@@ -15269,12 +16300,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+649"/>
+        <location line="+683"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location line="-648"/>
+        <location line="-682"/>
         <location line="+6"/>
         <location line="+7"/>
         <source>Calendar</source>
@@ -15298,12 +16329,12 @@ Click to continue</source>
     <message>
         <location line="+6"/>
         <source>Default clipboard</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Which clipboard panel Meta+V opens</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -15311,50 +16342,43 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <source>Clipboard</source>
-        <translation type="unfinished">Буфер обмена</translation>
+        <translation>Буфер обмена</translation>
     </message>
     <message>
         <location line="-16"/>
         <source>Bar status icon</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show the clipboard icon in the bar status pill</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
-        <location line="+296"/>
-        <location line="+560"/>
-        <location line="+512"/>
-        <location line="+328"/>
+        <location line="+327"/>
+        <location line="+553"/>
+        <location line="+539"/>
+        <location line="+342"/>
         <location line="+21"/>
-        <location line="+571"/>
+        <location line="+723"/>
         <source>Enabled</source>
         <translation>Включено</translation>
     </message>
     <message>
-        <location line="-2281"/>
-        <location line="+908"/>
-        <location line="+1380"/>
+        <location line="-2380"/>
+        <location line="+821"/>
+        <location line="+1566"/>
         <source>Reveal when the cursor reaches the screen edge</source>
         <translation>Показывать, когда курсор доходит до края экрана</translation>
     </message>
     <message>
-        <location line="-2294"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+5"/>
-        <location line="+1"/>
+        <location line="-2484"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
-        <location line="+7"/>
-        <location line="+7"/>
+        <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+7"/>
@@ -15364,47 +16388,27 @@ Click to continue</source>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <location line="+7"/>
         <source>Dashboard</source>
         <translation>Дашборд</translation>
     </message>
     <message>
-        <location line="-156"/>
-        <location line="+908"/>
-        <location line="+503"/>
+        <location line="+5"/>
+        <location line="+821"/>
+        <location line="+523"/>
         <location line="+27"/>
-        <location line="+280"/>
-        <location line="+282"/>
+        <location line="+294"/>
+        <location line="+434"/>
         <location line="+288"/>
         <source>Show on hover</source>
         <translation>Показывать при наведении</translation>
     </message>
     <message>
-        <location line="-2281"/>
-        <source>Dashboard profile picture shape</source>
-        <translation>Форма аватара в дашборде</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Choose the shape of the profile picture on the dashboard</source>
-        <translation>Форма аватара профиля в дашборде</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="-2472"/>
         <source>Show clock seconds</source>
         <translation>Секунды на часах</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Display seconds below the clock in the dashboard</source>
-        <translation>Показывать секунды под часами в дашборде</translation>
-    </message>
-    <message>
-        <location line="+30"/>
+        <location line="+119"/>
         <source>Notes</source>
         <translation>Заметки</translation>
     </message>
@@ -15414,50 +16418,23 @@ Click to continue</source>
         <translation>Терминал</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Apply system theme colors to the media GIF</source>
-        <translation>Применять цвета системной темы к медиа-GIF</translation>
-    </message>
-    <message>
-        <location line="-1"/>
-        <source>Recolor media GIF</source>
-        <translation>Перекрашивать медиа-GIF</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Replace the media GIF with audio-reactive material shapes</source>
-        <translation>Заменить медиа-GIF фигурами Material, реагирующими на звук</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <location line="+1433"/>
+        <location line="+1410"/>
         <source>Ambient color mode</source>
         <translation>Режим фонового цвета</translation>
     </message>
     <message>
-        <location line="-1427"/>
-        <location line="+1433"/>
+        <location line="+6"/>
         <source>Ambient glow opacity</source>
         <translation>Непрозрачность фонового свечения</translation>
     </message>
     <message>
-        <location line="-1427"/>
-        <source>Welcome splash</source>
-        <translation>Приветствие</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Show a welcome message on the dashboard</source>
-        <translation>Показывать приветственное сообщение в дашборде</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <location line="+1551"/>
+        <location line="-1486"/>
+        <location line="+1624"/>
         <source>GPU</source>
         <translation>ГП</translation>
     </message>
     <message>
-        <location line="-1545"/>
+        <location line="-1618"/>
         <source>CPU</source>
         <translation>ЦП</translation>
     </message>
@@ -15468,51 +16445,51 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+1707"/>
+        <location line="+1780"/>
         <source>Storage</source>
         <translation>Накопитель</translation>
     </message>
     <message>
-        <location line="-1695"/>
-        <location line="+836"/>
-        <location line="+1333"/>
+        <location line="-1761"/>
+        <location line="+868"/>
+        <location line="+1519"/>
         <source>Hover trigger depth</source>
         <translation>Глубина зоны наведения</translation>
     </message>
     <message>
-        <location line="-2168"/>
+        <location line="-2386"/>
         <source>Distance in from the screen edge that opens the dashboard</source>
         <translation>Расстояние от края экрана, на котором открывается дашборд</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+836"/>
-        <location line="+1333"/>
+        <location line="+868"/>
+        <location line="+1519"/>
         <source>Hover trigger width</source>
         <translation>Ширина зоны наведения</translation>
     </message>
     <message>
-        <location line="-2168"/>
+        <location line="-2386"/>
         <source>How much of the top edge opens the dashboard, as a percentage of its width</source>
         <translation>Какая часть верхнего края открывает дашборд, в процентах от его ширины</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+253"/>
-        <location line="+583"/>
-        <location line="+476"/>
-        <location line="+280"/>
-        <location line="+577"/>
+        <location line="+434"/>
+        <location line="+434"/>
+        <location line="+503"/>
+        <location line="+287"/>
+        <location line="+729"/>
         <source>Drag threshold</source>
         <translation>Порог перетаскивания</translation>
     </message>
     <message>
-        <location line="-2168"/>
+        <location line="-2386"/>
         <source>Pixels dragged before the dashboard opens</source>
         <translation>Сколько пикселей протащить, чтобы открылся дашборд</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+24"/>
         <source>Invert colors</source>
         <translation>Инвертировать цвета</translation>
     </message>
@@ -15534,12 +16511,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="-69"/>
-        <location line="+184"/>
+        <location line="+361"/>
         <source>Alignment</source>
         <translation>Выравнивание</translation>
     </message>
     <message>
-        <location line="-178"/>
+        <location line="-355"/>
         <source>Auto-hide lyrics</source>
         <translation>Автоскрытие текста песни</translation>
     </message>
@@ -15650,8 +16627,17 @@ Click to continue</source>
         <translation>Держать значки рабочего стола плотно; перетаскивание одного меняет порядок остальных</translation>
     </message>
     <message>
+        <location line="+8"/>
+        <location line="+7"/>
+        <location line="+7"/>
         <location line="+7"/>
         <location line="+6"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -15661,7 +16647,7 @@ Click to continue</source>
         <translation>Дисплеи</translation>
     </message>
     <message>
-        <location line="-36"/>
+        <location line="-71"/>
         <source>Resolution &amp; refresh rate</source>
         <translation>Разрешение и частота обновления</translation>
     </message>
@@ -15691,7 +16677,7 @@ Click to continue</source>
         <translation>HDR</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+42"/>
         <source>Mouse &amp; touchpad</source>
         <translation>Мышь и тачпад</translation>
     </message>
@@ -15701,18 +16687,13 @@ Click to continue</source>
         <translation>Клавиатура</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Enable dock panel</source>
-        <translation>Включить панель дока</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <location line="+1649"/>
+        <location line="+128"/>
+        <location line="+1686"/>
         <source>Screen edge</source>
         <translation>Край экрана</translation>
     </message>
     <message>
-        <location line="-1648"/>
+        <location line="-1685"/>
         <source>Position of the floating dock on the screen</source>
         <translation>Положение плавающего дока на экране</translation>
     </message>
@@ -15738,12 +16719,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+1614"/>
+        <location line="+1651"/>
         <source>Dodge focused window only</source>
         <translation>Уступать только активному окну</translation>
     </message>
     <message>
-        <location line="-1607"/>
+        <location line="-1644"/>
         <source>Reveal on mouse hover</source>
         <translation>Показывать при наведении мыши</translation>
     </message>
@@ -15773,23 +16754,13 @@ Click to continue</source>
         <translation>Резервировать место на экране</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>How multiple windows of the same app share a dock icon</source>
-        <translation>Как несколько окон одного приложения делят значок в доке</translation>
-    </message>
-    <message>
         <location line="+7"/>
-        <source>Only show applications and windows belonging to the active virtual workspace</source>
-        <translation>Показывать только приложения и окна активного виртуального рабочего стола</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <location line="+1524"/>
+        <location line="+1589"/>
         <source>Island mode</source>
         <translation>Режим островка</translation>
     </message>
     <message>
-        <location line="-1523"/>
+        <location line="-1588"/>
         <source>Detach the dock from screen edges into a floating island pill</source>
         <translation>Отделить док от краёв экрана в плавающую пилюлю-островок</translation>
     </message>
@@ -15819,12 +16790,7 @@ Click to continue</source>
         <translation>Размер дока</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Size of application icons in the dock</source>
-        <translation>Размер значков приложений в доке</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Floating distance</source>
         <translation>Отступ от края</translation>
     </message>
@@ -15849,39 +16815,19 @@ Click to continue</source>
         <translation>Расстояние между соседними значками</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-185"/>
         <source>Icon magnification on hover</source>
         <translation>Увеличение значков при наведении</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+6"/>
         <source>Maximum magnification</source>
         <translation>Максимальное увеличение</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Peak scale multiplier for hovered dock icons</source>
-        <translation>Пиковый множитель масштаба для значков дока под курсором</translation>
-    </message>
-    <message>
-        <location line="+13"/>
+        <location line="+12"/>
         <source>Running indicator style</source>
         <translation>Стиль индикатора запуска</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Visual shape for active and running application indicators</source>
-        <translation>Внешний вид индикаторов активных и запущенных приложений</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Show running indicators</source>
-        <translation>Показывать индикаторы запуска</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Display pips or bars below running applications</source>
-        <translation>Показывать точки или полоски под запущенными приложениями</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -15889,44 +16835,19 @@ Click to continue</source>
         <translation>Показывать значки непрочитанного</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Display notification count, progress, and urgency badges on app icons</source>
-        <translation>Показывать счётчик уведомлений, прогресс и важность на значках приложений</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="-30"/>
         <source>Show app launcher icon</source>
         <translation>Показывать значок лаунчера</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Display an application launcher button directly on the dock</source>
-        <translation>Показывать кнопку лаунчера прямо в доке</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Apply system theme palette colors to monochrome and app icons</source>
-        <translation>Применять цвета системной палитры к монохромным значкам и значкам приложений</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+42"/>
         <source>Show labels</source>
         <translation>Показывать подписи</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Display text label next to each dock application icon</source>
-        <translation>Показывать текстовую подпись рядом со значком каждого приложения в доке</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Label size</source>
         <translation>Размер подписи</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Font size in pixels for application labels</source>
-        <translation>Размер шрифта подписей приложений в пикселях</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -15934,19 +16855,9 @@ Click to continue</source>
         <translation>Фиксированная ширина подписи</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Use a uniform fixed width instead of adapting to text length</source>
-        <translation>Использовать одинаковую фиксированную ширину вместо подстройки под длину текста</translation>
-    </message>
-    <message>
         <location line="+6"/>
         <source>Label width</source>
         <translation>Ширина подписи</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Fixed width in pixels for application labels</source>
-        <translation>Фиксированная ширина подписей приложений в пикселях</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -15954,12 +16865,7 @@ Click to continue</source>
         <translation>Максимальная ширина подписи</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Maximum width cap in pixels before truncating with ellipsis</source>
-        <translation>Предельная ширина в пикселях до обрезки многоточием</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+125"/>
         <source>Focus sessions</source>
         <translation>Сеансы концентрации</translation>
     </message>
@@ -15972,12 +16878,12 @@ Click to continue</source>
         <location line="+1"/>
         <location line="+7"/>
         <location line="+6"/>
-        <location line="+745"/>
+        <location line="+742"/>
         <source>Focus Sessions</source>
         <translation>Сеансы концентрации</translation>
     </message>
     <message>
-        <location line="-753"/>
+        <location line="-750"/>
         <source>Follow the calendar</source>
         <translation>Следовать календарю</translation>
     </message>
@@ -16003,46 +16909,16 @@ Click to continue</source>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
-        <location line="+6"/>
-        <location line="+6"/>
-        <location line="+6"/>
-        <location line="+6"/>
-        <location line="+6"/>
         <source>Game Mode</source>
         <translation>Игровой режим</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-26"/>
         <source>Target windows</source>
         <translation>Целевые окна</translation>
     </message>
     <message>
         <location line="+7"/>
-        <source>Disable animations</source>
-        <translation>Отключать анимации</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable blur</source>
-        <translation>Отключать размытие</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable gaps and rounding</source>
-        <translation>Отключать отступы и скругления</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable shadows</source>
-        <translation>Отключать тени</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Disable window transparency</source>
-        <translation>Отключать прозрачность окон</translation>
-    </message>
-    <message>
-        <location line="+6"/>
         <source>Disable shell transparency</source>
         <translation>Отключать прозрачность оболочки</translation>
     </message>
@@ -16064,12 +16940,12 @@ Click to continue</source>
     <message>
         <location line="+6"/>
         <location line="+1"/>
-        <location line="+526"/>
+        <location line="+553"/>
         <source>Hotspot</source>
         <translation>Точка доступа</translation>
     </message>
     <message>
-        <location line="-521"/>
+        <location line="-548"/>
         <location line="+2"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -16325,6 +17201,7 @@ Click to continue</source>
     <message>
         <location line="+7"/>
         <location line="+7"/>
+        <location line="+7"/>
         <location line="+6"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -16439,7 +17316,7 @@ Click to continue</source>
         <translation>Сколько пикселей протащить, чтобы открылся лаунчер</translation>
     </message>
     <message>
-        <location line="-997"/>
+        <location line="-1008"/>
         <source>Max clipboard entries</source>
         <translation>Макс. записей буфера обмена</translation>
     </message>
@@ -16459,13 +17336,13 @@ Click to continue</source>
         <translation>Спрашивать перед очисткой истории буфера обмена</translation>
     </message>
     <message>
-        <location line="+995"/>
-        <location line="+714"/>
+        <location line="+1006"/>
+        <location line="+748"/>
         <source>Vim keybinds</source>
         <translation>Клавиши Vim</translation>
     </message>
     <message>
-        <location line="-713"/>
+        <location line="-747"/>
         <source>Navigate results with Ctrl+hjkl</source>
         <translation>Навигация по результатам через Ctrl+hjkl</translation>
     </message>
@@ -16543,6 +17420,9 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -16559,7 +17439,7 @@ Click to continue</source>
         <translation>Экран блокировки</translation>
     </message>
     <message>
-        <location line="-106"/>
+        <location line="-126"/>
         <source>Lock screen wallpaper</source>
         <translation>Обои экрана блокировки</translation>
     </message>
@@ -16585,11 +17465,13 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
+        <location line="+20"/>
         <source>Tries before falling back to password</source>
         <translation>Попыток до перехода к паролю</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-1107"/>
+        <location line="+1127"/>
         <source>Profile picture shape</source>
         <translation>Форма аватара</translation>
     </message>
@@ -16607,16 +17489,6 @@ Click to continue</source>
         <location line="+1"/>
         <source>Continuously rotate the profile picture shape</source>
         <translation>Непрерывно вращать форму аватара профиля</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Lock on startup</source>
-        <translation>Блокировать при запуске</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Lock the session shortly after logging in</source>
-        <translation>Блокировать сеанс сразу после входа</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -16886,12 +17758,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+701"/>
+        <location line="+866"/>
         <source>Volume</source>
         <translation>Громкость</translation>
     </message>
     <message>
-        <location line="-700"/>
+        <location line="-865"/>
         <source>Show indicator on speaker volume changes</source>
         <translation>Показывать индикатор при изменении громкости динамиков</translation>
     </message>
@@ -16907,12 +17779,12 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+694"/>
+        <location line="+859"/>
         <source>Brightness</source>
         <translation>Яркость</translation>
     </message>
     <message>
-        <location line="-693"/>
+        <location line="-858"/>
         <source>Show indicator on display brightness changes</source>
         <translation>Показывать индикатор при изменении яркости экрана</translation>
     </message>
@@ -16971,6 +17843,7 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
+        <location line="+7"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
@@ -16978,6 +17851,7 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
+        <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+7"/>
@@ -16989,7 +17863,7 @@ Click to continue</source>
         <translation>Обзор</translation>
     </message>
     <message>
-        <location line="-101"/>
+        <location line="-107"/>
         <source>Trigger area size</source>
         <translation>Размер зоны срабатывания</translation>
     </message>
@@ -17044,7 +17918,7 @@ Click to continue</source>
         <translation>Размытие в обзоре</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+25"/>
         <source>Animation easing type</source>
         <translation>Кривая плавности</translation>
     </message>
@@ -17089,18 +17963,12 @@ Click to continue</source>
         <translation>Скорость затухания сетки</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Git URL</source>
-        <translation>URL репозитория Git</translation>
-    </message>
-    <message>
-        <location line="-2712"/>
-        <location line="+2713"/>
+        <location line="-2680"/>
         <source>Plugins</source>
         <translation>Плагины</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+2701"/>
         <source>Advertise this machine so nearby devices can send to it</source>
         <translation>Объявлять этот компьютер, чтобы ближайшие устройства могли отправлять на него файлы</translation>
     </message>
@@ -17109,12 +17977,12 @@ Click to continue</source>
         <location line="+1"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+758"/>
+        <location line="+910"/>
         <source>Quick Share</source>
         <translation>Quick Share</translation>
     </message>
     <message>
-        <location line="-760"/>
+        <location line="-912"/>
         <source>Start automatically</source>
         <translation>Запускать автоматически</translation>
     </message>
@@ -17124,8 +17992,7 @@ Click to continue</source>
         <translation>Включать Quick Share при запуске оболочки</translation>
     </message>
     <message>
-        <location line="+712"/>
-        <location line="+7"/>
+        <location line="+864"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -17136,20 +18003,10 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <source>Quick toggle panel</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-9"/>
-        <source>Custom order</source>
-        <translation>Свой порядок</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Rearrange toggles with drag handles</source>
-        <translation>Менять порядок переключателей с помощью маркеров перетаскивания</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="-2"/>
         <source>Toggles per page</source>
         <translation>Переключателей на странице</translation>
     </message>
@@ -17159,17 +18016,7 @@ Click to continue</source>
         <translation>Элементов на каждой странице панели</translation>
     </message>
     <message>
-        <location line="-2205"/>
-        <source>Media refresh</source>
-        <translation>Обновление медиа</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>How often the media position updates (ms)</source>
-        <translation>Как часто обновляется позиция воспроизведения (мс)</translation>
-    </message>
-    <message>
-        <location line="+1431"/>
+        <location line="-918"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -17190,17 +18037,7 @@ Click to continue</source>
         <translation>Системные службы</translation>
     </message>
     <message>
-        <location line="-1531"/>
-        <source>System stats refresh</source>
-        <translation>Обновление статистики системы</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>CPU, memory and GPU update interval (seconds)</source>
-        <translation>Интервал обновления ЦП, памяти и ГП (секунды)</translation>
-    </message>
-    <message>
-        <location line="+1055"/>
+        <location line="-489"/>
         <source>Wi-Fi rescan</source>
         <translation>Поиск сетей Wi-Fi</translation>
     </message>
@@ -17210,7 +18047,7 @@ Click to continue</source>
         <translation>Как часто обновляется список доступных сетей (секунды)</translation>
     </message>
     <message>
-        <location line="+366"/>
+        <location line="+380"/>
         <source>Lyrics backend</source>
         <translation>Источник текста песен</translation>
     </message>
@@ -17347,7 +18184,7 @@ Click to continue</source>
         <translation>Вкладка, открываемая с боковой панелью</translation>
     </message>
     <message>
-        <location line="-2722"/>
+        <location line="-2677"/>
         <source>Show News tab</source>
         <translation>Вкладка «Новости»</translation>
     </message>
@@ -17362,7 +18199,7 @@ Click to continue</source>
         <translation>Показывать переключатель режима Caelestia под уведомлениями</translation>
     </message>
     <message>
-        <location line="+2720"/>
+        <location line="+2675"/>
         <source>Notification volume</source>
         <translation>Громкость уведомлений</translation>
     </message>
@@ -17433,31 +18270,55 @@ Click to continue</source>
     </message>
     <message>
         <location line="+1"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+6"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
+        <location line="+6"/>
+        <location line="+6"/>
         <location line="+7"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+6"/>
         <source>Window Switcher</source>
         <translation>Переключатель окон</translation>
     </message>
     <message>
-        <location line="-29"/>
+        <location line="-91"/>
         <source>Only show windows belonging to the active virtual desktop</source>
         <translation>Показывать только окна активного виртуального рабочего стола</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-20"/>
         <source>Highlight and show the window itself on the workspace while cycling Alt+Tab</source>
         <translation>При переборе Alt+Tab подсвечивать и показывать само окно на рабочем столе</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+52"/>
         <source>Layout</source>
         <translation>Макет</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-19"/>
         <source>Show minimized windows</source>
         <translation>Показывать свёрнутые окна</translation>
     </message>
@@ -17467,7 +18328,7 @@ Click to continue</source>
         <translation>Включать свёрнутые окна в переключатель окон</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-8"/>
         <source>Show windows from all screens</source>
         <translation>Окна со всех экранов</translation>
     </message>
@@ -17477,7 +18338,7 @@ Click to continue</source>
         <translation>Включать окна со всех подключённых мониторов</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+91"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -17489,12 +18350,12 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+109"/>
+        <location line="+108"/>
         <source>Elements &amp; Modules</source>
         <translation>Элементы и модули</translation>
     </message>
     <message>
-        <location line="-104"/>
+        <location line="-103"/>
         <source>Persistent</source>
         <translation>Постоянная</translation>
     </message>
@@ -17511,7 +18372,7 @@ Click to continue</source>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
-        <location line="+7"/>
+        <location line="+6"/>
         <location line="+7"/>
         <location line="+7"/>
         <location line="+7"/>
@@ -17528,7 +18389,7 @@ Click to continue</source>
         <translation>Панель задач</translation>
     </message>
     <message>
-        <location line="-126"/>
+        <location line="-125"/>
         <source>Detach the bar from screen edges into a floating island pill</source>
         <translation>Отделить панель от краёв экрана в плавающую пилюлю-островок</translation>
     </message>
@@ -17553,12 +18414,7 @@ Click to continue</source>
         <translation>Край экрана, у которого стоит панель</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Reveal the bar when the cursor reaches the screen edge</source>
-        <translation>Показывать панель, когда курсор доходит до края экрана</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+12"/>
         <source>Bar scale</source>
         <translation>Масштаб панели</translation>
     </message>
@@ -17578,12 +18434,471 @@ Click to continue</source>
         <translation>Масштабирует превью панели задач при наведении</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-190"/>
+        <location line="+196"/>
         <source>Live window previews</source>
         <translation>Живые превью окон</translation>
     </message>
     <message>
+        <location line="-2983"/>
+        <source>Multiplies the shell and window corner rounding</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+3466"/>
+        <location line="+6"/>
+        <source>Window Corners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-3091"/>
+        <source>Show the track title and source in the horizontal bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Show controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show previous, play/pause, and next buttons in the bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+187"/>
+        <source>Collapse extra icons into the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Icons marked In box wait in the tray box. When off, every shown icon stays on the bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+7"/>
+        <source>Draw a pill behind the tray box and its icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+178"/>
+        <source>Enable Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Media player flair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Recolor custom media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Media file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Welcome message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Welcome message text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Glow opacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Update interval</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Milliseconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <location line="+6"/>
+        <source>Dashboard settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+134"/>
+        <source>Projection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Extend the desktop, show the same picture on every screen, or use one screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Lock screen display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show the lock screen on one screen and leave the others frosted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Remember window locations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Put windows back where they were when the same screens reconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Minimize windows on disconnect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hide windows that were on a screen when that screen goes away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Primary display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Where new windows and the shell open by default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Mirror</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show the same picture as another screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Variable refresh rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Follow the game&apos;s frame rate instead of a fixed refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>RGB range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Automatic, full or limited color levels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Color profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Path to an ICC profile, or empty to use the display default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Show apps from all monitors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+72"/>
+        <source>Only show label for opened apps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Sync pinned apps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Share the same pinned applications list between Dock Panel and Bar Dock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <source>Dock panel settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+249"/>
+        <source>Open at OS logo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Open the launcher anchored to the OS logo button position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+239"/>
+        <source>Face unlock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Face authentication provider</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Which face recognition tool to use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Face authentication attempts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Face unlock on wake</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Start face authentication after resuming from sleep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+355"/>
+        <source>Open on active screen only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Open overview only on the screen where it is triggered instead of all monitors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+65"/>
+        <source>Overview blur intensity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>Only run widgets when the desktop is visible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pause desktop widgets and background effects while a maximized or fullscreen window covers the desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+154"/>
+        <source>Playback speed multiplier for the session animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+128"/>
+        <source>Forward</source>
+        <translation>Вперёд</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Backward</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Current application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Applications only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Switch when the shortcut is released</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Turn off to keep the switcher open until you press Enter or click a window.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Start on the next window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Skip the current window when possible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delay in milliseconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A quick tap can switch windows before the panel opens.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Selection on hover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>H, J, K, and L navigation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Enable window search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Type to search, or press Ctrl+F to open search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Show search when opening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Window order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Show one entry per application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Each entry switches to the most recently focused matching window.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Place minimized windows last</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Include fullscreen windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Use a scrolling carousel, a grid of previews, or compact application icons.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Tile size as a percentage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Grid columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Use 0 to choose the column count automatically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Window titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Include application names in titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Window controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You can also use Ctrl+Shift+W to close, Ctrl+Shift+M to minimize or restore, and Ctrl+Shift+F to toggle fullscreen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Show on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Screen connector</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Use a connector name such as DP-1. If it is unavailable, the switcher follows the pointer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Center the carousel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+165"/>
         <source>Scale with bar size</source>
         <translation>Масштаб вместе с панелью</translation>
     </message>
@@ -17720,7 +19035,7 @@ Click to continue</source>
     <message>
         <location line="+29"/>
         <source>Multiplies every text size in the shell</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+18"/>
@@ -17739,21 +19054,56 @@ Click to continue</source>
     </message>
     <message>
         <location line="+6"/>
+        <source>Wait before offering a release</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A new release is offered once it has settled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>System packages</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Also notify about distribution and Flatpak updates. Turn off if your system already does</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+218"/>
+        <source>skwd-wall</source>
+        <translation>skwd-wall</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Launch skwd-wall wallpaper changer</source>
+        <translation>Запустить сменщик обоев skwd-wall</translation>
     </message>
     <message>
         <location line="+6"/>
-        <source>Backup folder</source>
-        <translation>Папка резервных копий</translation>
+        <source>Caelestia</source>
+        <translation>Caelestia</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+1"/>
+        <source>Launch Caelestia wallpaper changer</source>
+        <translation>Запустить сменщик обоев Caelestia</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Rounded window corners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>ShapeCorners effect dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-218"/>
         <source>Distance in from the screen edge that opens the quick toggles</source>
         <translation>Расстояние от края экрана, на котором открываются быстрые настройки</translation>
     </message>
@@ -17798,7 +19148,7 @@ Click to continue</source>
         <translation>Показывать карточку «Быстрые настройки»</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+13"/>
         <source>Wallpaper engine</source>
         <translation>Движок обоев</translation>
     </message>
@@ -17830,18 +19180,20 @@ Click to continue</source>
         <location line="+6"/>
         <location line="+6"/>
         <location line="+6"/>
+        <location line="+7"/>
+        <location line="+7"/>
         <source>Wallpaper Settings</source>
         <translation>Настройки обоев</translation>
     </message>
     <message>
-        <location line="-131"/>
+        <location line="-145"/>
         <source>General Settings</source>
         <translation>Общие настройки</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Configure wallpaper engine and display options</source>
-        <translation type="unfinished">Настройка движка обоев и параметров отображения</translation>
+        <translation>Настройка движка обоев и параметров отображения</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -17851,7 +19203,7 @@ Click to continue</source>
     <message>
         <location line="+1"/>
         <source>Blend and layer multiple wallpapers</source>
-        <translation type="unfinished">Смешивание и наложение нескольких обоев</translation>
+        <translation>Смешивание и наложение нескольких обоев</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -17861,7 +19213,7 @@ Click to continue</source>
     <message>
         <location line="+1"/>
         <source>Post-processing, blur, and visual filters</source>
-        <translation type="unfinished">Постобработка, размытие и визуальные фильтры</translation>
+        <translation>Постобработка, размытие и визуальные фильтры</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -17876,42 +19228,42 @@ Click to continue</source>
     <message>
         <location line="+6"/>
         <source>Span across screens</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Draw one picture over the whole desktop instead of the same crop on every screen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Enable per-screen wallpapers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Give any monitor its own picture and scaling; the others keep the shared wallpaper</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Scaling</source>
-        <translation type="unfinished">Масштаб</translation>
+        <translation>Масштаб</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>How this monitor&apos;s picture fits its screen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Reset per-screen wallpapers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Use the shared wallpaper on every monitor again</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
@@ -17961,7 +19313,7 @@ Click to continue</source>
     <message>
         <location line="+1"/>
         <source>Manage wallpaper playlists and transition intervals</source>
-        <translation type="unfinished">Управление плейлистами обоев и интервалами смены</translation>
+        <translation>Управление плейлистами обоев и интервалами смены</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -17971,7 +19323,7 @@ Click to continue</source>
     <message>
         <location line="+1"/>
         <source>Time-based wallpaper rules and schedules</source>
-        <translation type="unfinished">Правила и расписания смены обоев по времени</translation>
+        <translation>Правила и расписания смены обоев по времени</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -17989,36 +19341,14 @@ Click to continue</source>
         <translation>Случайный порядок</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+7"/>
-        <location line="+7"/>
+        <location line="-2689"/>
         <source>Cursor</source>
         <translation>Курсор</translation>
     </message>
     <message>
-        <location line="+20"/>
-        <source>Light mode</source>
-        <translation>Светлый режим</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Used while the shell is in light mode</source>
-        <translation>Используется, когда оболочка в светлом режиме</translation>
-    </message>
-    <message>
-        <location line="-9"/>
-        <source>Dark mode</source>
-        <translation>Тёмный режим</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Used while the shell is in dark mode</source>
-        <translation>Используется, когда оболочка в тёмном режиме</translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="-2"/>
         <source>Size</source>
-        <translation type="unfinished">Размер</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -18029,7 +19359,7 @@ Click to continue</source>
 <context>
     <name>PasswordPill</name>
     <message>
-        <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/PasswordPill.qml" line="+95"/>
+        <location filename="../../src/kde/shells/caelestia.desktop/contents/lockscreen/components/PasswordPill.qml" line="+124"/>
         <source>Please wait...</source>
         <translation>Подождите...</translation>
     </message>
@@ -18038,11 +19368,16 @@ Click to continue</source>
         <source>Enter your password</source>
         <translation>Введите пароль</translation>
     </message>
+    <message>
+        <location line="+0"/>
+        <source>Scanning face...</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>PerfBattery</name>
     <message>
-        <location filename="../modules/bar/components/performance/PerfBattery.qml" line="+12"/>
+        <location filename="../modules/bar/components/performance/PerfBattery.qml" line="+10"/>
         <source>N/A</source>
         <translation>Н/Д</translation>
     </message>
@@ -18050,7 +19385,7 @@ Click to continue</source>
 <context>
     <name>Performance</name>
     <message>
-        <location filename="../modules/dashboard/Performance.qml" line="+49"/>
+        <location filename="../modules/dashboard/Performance.qml" line="+47"/>
         <source>No widgets enabled</source>
         <translation>Нет включённых виджетов</translation>
     </message>
@@ -18062,12 +19397,12 @@ Click to continue</source>
     <message>
         <location line="+30"/>
         <source>Overview</source>
-        <translation type="unfinished">Обзор</translation>
+        <translation>Обзор</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Processes</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+22"/>
@@ -18078,133 +19413,153 @@ Click to continue</source>
     <message>
         <location line="-34"/>
         <source>Memory</source>
-        <translation type="unfinished">Память</translation>
+        <translation>Память</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+56"/>
         <source>GPU</source>
         <translation>ГП</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Detecting GPU...</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>None</source>
-        <translation type="unfinished">Нет</translation>
+        <translation>Нет</translation>
     </message>
 </context>
 <context>
     <name>PerformancePage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+23"/>
+        <location filename="../modules/nexus/pages/wallandstyle/PerformancePage.qml" line="+25"/>
         <source>Performance</source>
-        <translation type="unfinished">Нагрузка</translation>
+        <translation>Нагрузка</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Pick how much of the shell&apos;s visual work stays on. The first preset you apply saves the values you have now, and Restore my settings brings them back.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Game Mode is on and already controls the compositor&apos;s blur and animations. Turn it off before applying a preset.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Presets</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+32"/>
+        <source>Desktop widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Turn off Disable Quickshell desktop to use desktop widgets.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Only run widgets when the desktop is visible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pause desktop widgets and background effects while a maximized or fullscreen window covers the desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Your settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Restore my settings</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Put back the values from before the preset</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>The values to restore are saved the first time you apply a preset.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
         <source>Apply %1?</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>%1 Your current values are saved first, and Restore my settings brings them back.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Apply</source>
-        <translation type="unfinished">Применить</translation>
+        <translation>Применить</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Restore my settings?</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>This puts back every effect value from before you applied a preset, including the compositor&apos;s blur and animations.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Restore</source>
-        <translation type="unfinished">Восстановить</translation>
+        <translation>Восстановить</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
 </context>
 <context>
     <name>PerformancePresets</name>
     <message>
-        <location filename="../services/PerformancePresets.qml" line="+134"/>
+        <location filename="../services/PerformancePresets.qml" line="+115"/>
         <source>Quality</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Every effect on: transparency, animations, visualizer and the compositor&apos;s blur</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>This turns on the shell&apos;s transparency, animations, visualizer and the compositor&apos;s blur and animations.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+21"/>
         <source>Performance</source>
-        <translation type="unfinished">Нагрузка</translation>
+        <translation>Нагрузка</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>Transparency, blur, animations, visualizer and overlay effects off</source>
-        <translation type="unfinished"/>
+        <source>Transparency, blur, animations, visualizer and overlay effects off, widgets pause when hidden</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>This turns off transparency, blur, animations, the visualizer and the compositor&apos;s effects.</source>
-        <translation type="unfinished"/>
+        <source>This turns off transparency, blur, animations, the visualizer and the compositor&apos;s effects, and pauses desktop widgets while the desktop is covered.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -18223,7 +19578,7 @@ Click to continue</source>
 <context>
     <name>Players</name>
     <message>
-        <location filename="../services/Players.qml" line="+298"/>
+        <location filename="../services/Players.qml" line="+287"/>
         <source>Now Playing</source>
         <translation>Сейчас играет</translation>
     </message>
@@ -18264,22 +19619,396 @@ Click to continue</source>
     </message>
 </context>
 <context>
-    <name>PluginSettingsPopup</name>
+    <name>PluginCard</name>
     <message>
-        <location filename="../modules/nexus/pages/PluginSettingsPopup.qml" line="+99"/>
+        <location filename="../modules/nexus/common/PluginCard.qml" line="+50"/>
+        <location line="+60"/>
+        <source>by %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-59"/>
+        <source>version %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+95"/>
+        <source>Full access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>+%1</source>
+        <translation>+%1</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Installing…</source>
+        <translation>Установка…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install</source>
+        <translation>Установить</translation>
+    </message>
+</context>
+<context>
+    <name>PluginConsentDialog</name>
+    <message>
+        <location filename="../modules/nexus/common/PluginConsentDialog.qml" line="+30"/>
+        <source>Turn on %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>It runs inside the shell, so it can reach anything this session can. It declares these:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Turn on</source>
+        <translation>Включить</translation>
+    </message>
+    <message>
+        <location line="+38"/>
+        <source>Plugins that bypass the documented API can still reach more.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginDetailPage</name>
+    <message>
+        <location filename="../modules/nexus/pages/plugins/PluginDetailPage.qml" line="+48"/>
+        <source>KWin effect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Theme</source>
+        <translation>Тема</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>QuickShell plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+63"/>
+        <source>Plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>Version %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>by %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Update %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Installing…</source>
+        <translation>Установка…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install</source>
+        <translation>Установить</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Installing this plugin restarts the shell. Switching it on and off does not.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>This is a KWin effect: the switch loads its settings front-end, not the effect itself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>This plugin is switched on but did not load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>What it adds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Bar widget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Desktop widget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Right-click menu and launcher</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Launcher</source>
+        <translation>Лаунчер</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right-click menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>What it can reach</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Full access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 declared</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>It declares nothing, so it can do anything this session can. Install plugins you trust.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Only what is listed here is offered through the documented plugin API.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>This shell is too old to grant it. Update Caelestia to use this part of the plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Information</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Type</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Category</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>License</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Requires Caelestia</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 or newer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Repository</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Homepage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+48"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location line="+72"/>
-        <source>Done</source>
-        <translation>Готово</translation>
+        <location line="+13"/>
+        <source>Manage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Restart Shell</source>
+        <translation>Перезапустить оболочку</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Runs the shell again from disk. Needed after editing a plugin&apos;s files; switching one on and off is already live.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Reset settings</source>
+        <translation>Сбросить настройки</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Puts every setting back to the value the plugin declares.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <location line="+17"/>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-16"/>
+        <source>Deletes the plugin folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Remove %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This deletes the plugin folder from disk. Its settings are kept, so installing it again brings them back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginLoader</name>
+    <message>
+        <location filename="../services/PluginLoader.qml" line="+150"/>
+        <source>The manifest is not valid JSON.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The manifest is missing an id or a name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+86"/>
+        <source>The plugin could not be created.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginRow</name>
+    <message>
+        <location filename="../modules/nexus/common/PluginRow.qml" line="+52"/>
+        <source>version %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+73"/>
+        <source>by %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-73"/>
+        <source>Installed</source>
+        <translation>Установлено</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Not installed</source>
+        <translation>Не установлен</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Failed to load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>%1 → %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+59"/>
+        <source>Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Update %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Installing…</source>
+        <translation>Установка…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install</source>
+        <translation>Установить</translation>
+    </message>
+</context>
+<context>
+    <name>PluginSourceDialog</name>
+    <message>
+        <location filename="../modules/nexus/common/PluginSourceDialog.qml" line="+21"/>
+        <source>Install from URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A plugin runs inside the shell with the same access as this session. The repository root must contain metadata.json.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Installing…</source>
+        <translation>Установка…</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install</source>
+        <translation>Установить</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Git URL</source>
+        <translation>URL репозитория Git</translation>
     </message>
 </context>
 <context>
     <name>PluginStore</name>
     <message>
-        <location filename="../services/PluginStore.qml" line="+82"/>
+        <location filename="../services/PluginStore.qml" line="+107"/>
         <source>Plugin update available</source>
         <translation>Доступно обновление плагина</translation>
     </message>
@@ -18299,120 +20028,370 @@ Click to continue</source>
         <translation>Плагинов можно обновить: %1</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+205"/>
         <source>Enter a valid git URL</source>
         <translation>Введите корректный URL Git</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+10"/>
         <source>Cloning plugin...</source>
         <translation>Клонирование плагина...</translation>
     </message>
     <message>
         <location line="+27"/>
-        <location line="+5"/>
+        <location line="+10"/>
         <source>Install failed</source>
         <translation>Не удалось установить</translation>
     </message>
 </context>
 <context>
+    <name>PluginWords</name>
+    <message>
+        <location filename="../modules/nexus/common/PluginWords.qml" line="+17"/>
+        <source>Appearance</source>
+        <translation>Внешний вид</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Widgets</source>
+        <translation>Виджеты</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Utilities</source>
+        <translation>Утилиты</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Fun</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Commands</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Reads files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Writes files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Network</source>
+        <translation>Сеть</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Session</source>
+        <translation>Сеанс</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clipboard</source>
+        <translation>Буфер обмена</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Notifications</source>
+        <translation>Уведомления</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Theme</source>
+        <translation>Тема</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Bar widget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Desktop widget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Menu entries</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Runs commands and opens applications.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Reads files outside its own folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Writes files outside its own folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Sends and receives data over the network.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Can lock, log out, suspend, or restart.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Reads what you copy, and writes to it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Posts notifications.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Changes colours, the wallpaper, and the scheme.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Adds a widget to the bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Adds a widget to the desktop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Adds entries to menus.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Full access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 of %2 granted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n capability(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Official</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Community</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Made by the Caelestia plugin maintainers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Made by a community contributor, not the Caelestia maintainers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Ships with Caelestia</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PluginsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/PluginsPage.qml" line="+86"/>
+        <location filename="../modules/nexus/pages/PluginsPage.qml" line="+30"/>
+        <source>Browse</source>
+        <translation>Обзор</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Updates</source>
+        <translation>Обновления</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Official first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Recently updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Name (A–Z)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>Official</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Community</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>The store could not be reached</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Try again</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Nothing matches %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Nothing matches these filters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Try another search, or clear what you are looking for.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Clear search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Plugins you install from the store are listed here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Browse the store</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Everything is up to date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Everything in the store is installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>1 plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Updated %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
         <source>Plugins</source>
         <translation>Плагины</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+4"/>
         <source>Updating %1 of %2</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Update all (%1)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>Refresh</source>
-        <translation>Обновить</translation>
+        <location line="+144"/>
+        <source>Plugins are not loaded. Switch off the plugin that broke the shell, then turn plugins back on.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+0"/>
+        <source>Plugins are not loaded. %1 was the last plugin switched on, so start there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Turn plugins back on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-141"/>
         <source>Restart Shell</source>
         <translation>Перезапустить оболочку</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+58"/>
+        <source>Search plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Install from URL…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Clear filters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>Plugin safe mode is active</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Plugins are not loaded. Disable a problematic plugin, then run caelestia safe-mode off to restore normal operation.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+11"/>
-        <location line="+367"/>
+        <location line="-300"/>
         <source>Installed</source>
         <translation>Установлено</translation>
     </message>
     <message>
-        <location line="-358"/>
-        <source>Store</source>
-        <translation>Магазин</translation>
-    </message>
-    <message>
-        <location line="+34"/>
-        <source>A shell restart is required for changes to take effect</source>
-        <translation>Чтобы изменения вступили в силу, перезапустите оболочку</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Shell Plugins</source>
-        <translation>Плагины оболочки</translation>
-    </message>
-    <message>
-        <location line="+73"/>
-        <source>User Installed</source>
-        <translation>Пользовательские</translation>
-    </message>
-    <message>
-        <location line="+103"/>
+        <location line="+86"/>
         <source>No plugins installed</source>
         <translation>Плагины не установлены</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Install from source</source>
-        <translation>Установить из исходников</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Git URL</source>
-        <translation>URL репозитория Git</translation>
-    </message>
-    <message>
-        <location line="+24"/>
-        <source>The repository root must contain metadata.json. A plugin runs inside the shell with the same access as this session.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+47"/>
-        <source>Loading store...</source>
-        <translation>Загрузка магазина...</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Available Plugins</source>
-        <translation>Доступные плагины</translation>
-    </message>
-    <message>
-        <location line="-48"/>
-        <location line="+90"/>
-        <source>Install</source>
-        <translation>Установить</translation>
     </message>
 </context>
 <context>
@@ -18431,7 +20410,7 @@ Click to continue</source>
 <context>
     <name>Preview</name>
     <message>
-        <location filename="../modules/windowinfo/Preview.qml" line="+86"/>
+        <location filename="../modules/windowinfo/Preview.qml" line="+84"/>
         <source>No active client</source>
         <translation>Нет активного клиента</translation>
     </message>
@@ -18467,15 +20446,23 @@ Click to continue</source>
 <context>
     <name>ProcessCard</name>
     <message>
-        <location filename="../modules/dashboard/performance/ProcessCard.qml" line="+56"/>
+        <location filename="../modules/dashboard/performance/ProcessCard.qml" line="+53"/>
         <source>Collecting data...</source>
-        <translation type="unfinished">Сбор данных...</translation>
+        <translation>Сбор данных...</translation>
+    </message>
+</context>
+<context>
+    <name>PromptSuggestions</name>
+    <message>
+        <location filename="../modules/sidebar/ai/PromptSuggestions.qml" line="+27"/>
+        <source>Suggestions</source>
+        <translation>Подсказки</translation>
     </message>
 </context>
 <context>
     <name>Proxy</name>
     <message>
-        <location filename="../services/Proxy.qml" line="+21"/>
+        <location filename="../services/Proxy.qml" line="+20"/>
         <source>Manual, no address set</source>
         <translation>Вручную, адрес не задан</translation>
     </message>
@@ -18490,7 +20477,7 @@ Click to continue</source>
         <translation>Выкл</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>The proxy settings could not be written.</source>
         <translation>Не удалось записать настройки прокси.</translation>
     </message>
@@ -18498,7 +20485,7 @@ Click to continue</source>
 <context>
     <name>QuickShare</name>
     <message>
-        <location filename="../services/QuickShare.qml" line="+111"/>
+        <location filename="../services/QuickShare.qml" line="+101"/>
         <source>Sending %1 to %2.
 Check that %3 shows the same code before sending: %4</source>
         <translation>Отправка %1 на %2.
@@ -18510,7 +20497,7 @@ Check that %3 shows the same code before sending: %4</source>
         <translation>%1 хочет отправить вам %2 (%3)</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>
 Check that %1 shows this code before accepting: %2</source>
         <translation>
@@ -18521,12 +20508,12 @@ Check that %1 shows this code before accepting: %2</source>
         <location line="+8"/>
         <location line="+28"/>
         <location line="+28"/>
-        <location line="+21"/>
+        <location line="+20"/>
         <source>Quick Share</source>
         <translation>Quick Share</translation>
     </message>
     <message>
-        <location line="-84"/>
+        <location line="-83"/>
         <source>Quick Share needs administrator rights to start Avahi and open the transfer port.</source>
         <translation>Для запуска Avahi и открытия порта передачи Quick Share нужны права администратора.</translation>
     </message>
@@ -18587,7 +20574,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>QuickShareDeviceSelector</name>
     <message>
-        <location filename="../modules/utilities/QuickShareDeviceSelector.qml" line="+45"/>
+        <location filename="../modules/utilities/QuickShareDeviceSelector.qml" line="+44"/>
         <source>Send a file</source>
         <translation>Отправить файл</translation>
     </message>
@@ -18620,7 +20607,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>QuickShareList</name>
     <message>
-        <location filename="../modules/utilities/cards/QuickShareList.qml" line="+90"/>
+        <location filename="../modules/utilities/cards/QuickShareList.qml" line="+89"/>
         <source>Quick Share</source>
         <translation>Quick Share</translation>
     </message>
@@ -18678,7 +20665,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>QuickSharePage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+12"/>
+        <location filename="../modules/nexus/pages/services/QuickSharePage.qml" line="+13"/>
         <location line="+13"/>
         <source>Quick Share</source>
         <translation>Quick Share</translation>
@@ -18781,7 +20768,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>QuickShareSetup</name>
     <message>
-        <location filename="../services/QuickShareSetup.qml" line="+55"/>
+        <location filename="../services/QuickShareSetup.qml" line="+45"/>
         <source>Avahi and the transfer port are ready</source>
         <translation>Avahi и порт передачи готовы</translation>
     </message>
@@ -18801,8 +20788,8 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Запускает демон Avahi и открывает порт передачи в брандмауэре</translation>
     </message>
     <message>
-        <location line="+20"/>
-        <location line="+16"/>
+        <location line="+18"/>
+        <location line="+14"/>
         <source>Quick Share&apos;s setup helper is missing; reinstall Caelestia to restore it</source>
         <translation>Помощник настройки Quick Share отсутствует; переустановите Caelestia, чтобы восстановить его</translation>
     </message>
@@ -18812,7 +20799,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Ожидание прав администратора…</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+34"/>
         <source>Quick Share&apos;s system setup helper could not be run</source>
         <translation>Не удалось запустить системный помощник настройки Quick Share</translation>
     </message>
@@ -18838,11 +20825,175 @@ Check that %1 shows this code before accepting: %2</source>
     </message>
 </context>
 <context>
+    <name>QuickToggleRegistry</name>
+    <message>
+        <location filename="../services/QuickToggleRegistry.qml" line="+13"/>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+1"/>
+        <location line="+7"/>
+        <location line="+2"/>
+        <location line="+10"/>
+        <source>Connectivity</source>
+        <translation type="unfinished">Связь</translation>
+    </message>
+    <message>
+        <location line="-19"/>
+        <source>Bluetooth</source>
+        <translation>Bluetooth</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Microphone</source>
+        <translation>Микрофон</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+3"/>
+        <location line="+2"/>
+        <location line="+4"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>System</source>
+        <translation>Система</translation>
+    </message>
+    <message>
+        <location line="-13"/>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+1"/>
+        <location line="+2"/>
+        <location line="+3"/>
+        <location line="+8"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Tools</source>
+        <translation type="unfinished">Инструменты</translation>
+    </message>
+    <message>
+        <location line="-15"/>
+        <source>Shell health</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Game mode</source>
+        <translation>Игровой режим</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Color picker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Do not disturb</source>
+        <translation>Не беспокоить</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wallpaper</source>
+        <translation>Обои</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hotspot</source>
+        <translation>Точка доступа</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restart shell</source>
+        <translation>Перезапустить оболочку</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pause wallpaper</source>
+        <translation>Приостановить обои</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Audio visualizer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Night light</source>
+        <translation>Ночная подсветка</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>EasyEffects</source>
+        <translation>EasyEffects</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keep awake</source>
+        <translation>Не засыпать</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Launcher</source>
+        <translation>Лаунчер</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Overview</source>
+        <translation>Обзор</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Dashboard</source>
+        <translation>Дашборд</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Quick share</source>
+        <translation>Quick Share</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>No VPN provider configured</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Hotspot is not supported on this system</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>EasyEffects is not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RadialOsd</name>
     <message>
         <location filename="../modules/osd/floating/RadialOsd.qml" line="+60"/>
         <source>MUTED</source>
         <translation>БЕЗ ЗВУКА</translation>
+    </message>
+</context>
+<context>
+    <name>RecentFilesSection</name>
+    <message>
+        <location filename="../modules/bar/popouts/appmenu/RecentFilesSection.qml" line="+38"/>
+        <source>Recent files</source>
+        <translation>Недавние файлы</translation>
     </message>
 </context>
 <context>
@@ -18872,6 +21023,16 @@ Check that %1 shows this code before accepting: %2</source>
         <source>Open recordings folder</source>
         <translation>Открыть папку записей</translation>
     </message>
+    <message>
+        <location filename="../services/Recorder.qml" line="+56"/>
+        <source>Recording unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>gpu-screen-recorder is already running</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecordingDeleteModal</name>
@@ -18894,7 +21055,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>RecordingList</name>
     <message>
-        <location filename="../modules/utilities/cards/RecordingList.qml" line="+42"/>
+        <location filename="../modules/utilities/cards/RecordingList.qml" line="+41"/>
         <source>Recordings</source>
         <translation>Записи</translation>
     </message>
@@ -18904,15 +21065,53 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Запись от %1</translation>
     </message>
     <message>
-        <location line="+128"/>
+        <location line="+129"/>
         <source>No recordings found</source>
         <translation>Записи не найдены</translation>
     </message>
 </context>
 <context>
+    <name>RecoveryWindow</name>
+    <message>
+        <location filename="../modules/recovery/RecoveryWindow.qml" line="+28"/>
+        <source>The last plugin you turned on was %1, so it is the first one to look at.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+107"/>
+        <source>Disable %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Review plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Open Updates</source>
+        <translation>Открыть «Обновления»</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Report the crash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Turn plugins back on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Not now</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RegionSelection</name>
     <message>
-        <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+549"/>
+        <location filename="../modules/screenshot/regionSelector/RegionSelection.qml" line="+582"/>
         <source>Full Screen Screenshot</source>
         <translation>Снимок всего экрана</translation>
     </message>
@@ -18935,7 +21134,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>RegionSelector</name>
     <message>
-        <location filename="../modules/screenshot/regionSelector/RegionSelector.qml" line="+85"/>
+        <location filename="../modules/screenshot/regionSelector/RegionSelector.qml" line="+84"/>
         <source>Takes a screenshot of the selected region</source>
         <translation>Делает снимок выбранной области</translation>
     </message>
@@ -18961,30 +21160,29 @@ Check that %1 shows this code before accepting: %2</source>
     </message>
 </context>
 <context>
-    <name>S:</name>
+    <name>ReleaseGroup</name>
     <message>
-        <location filename="../modules/bar/popouts/Battery.qml" line="-188"/>
-        <source></source>
-        <comment>charger or thermal warning: the battery cannot draw full power</comment>
-        <translation/>
+        <location filename="../modules/whatsnew/ReleaseGroup.qml" line="+39"/>
+        <source>Version %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../modules/dashboard/performance/BatteryTank.qml" line="-27"/>
-        <source></source>
-        <comment>%1 = power draw in watts</comment>
-        <translation/>
+        <location line="+16"/>
+        <source>1 change</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
-        <source></source>
-        <comment>%1 = battery health percentage</comment>
-        <translation/>
+        <location line="+0"/>
+        <source>%1 changes</source>
+        <translation>Изменений: %1</translation>
     </message>
+</context>
+<context>
+    <name>ReleaseHero</name>
     <message>
-        <location filename="../modules/dashboard/performance/MemoryCard.qml" line="-1"/>
-        <source></source>
-        <comment>%1 = swap used / total, e.g. &quot;1.2 / 16 GiB&quot;</comment>
-        <translation/>
+        <location filename="../modules/whatsnew/ReleaseHero.qml" line="+184"/>
+        <source>Unread</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -19021,9 +21219,42 @@ Check that %1 shows this code before accepting: %2</source>
     </message>
 </context>
 <context>
+    <name>ScreenshotAction</name>
+    <message>
+        <location filename="../modules/screenshot/ScreenshotAction.qml" line="+26"/>
+        <source>Screenshot</source>
+        <translation>Снимок экрана</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Screenshot Captured</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Saved to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Open</source>
+        <translation>Открытая</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Open Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Text Recognized</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ScreenshotList</name>
     <message>
-        <location filename="../modules/utilities/cards/ScreenshotList.qml" line="+46"/>
+        <location filename="../modules/utilities/cards/ScreenshotList.qml" line="+45"/>
         <source>Screenshots</source>
         <translation>Снимки экрана</translation>
     </message>
@@ -19056,12 +21287,12 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>SearchResults</name>
     <message>
-        <location filename="../modules/nexus/navpane/SearchResults.qml" line="+70"/>
+        <location filename="../modules/nexus/navpane/SearchResults.qml" line="+72"/>
         <source>No setting matches &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+122"/>
         <source>in %1 › %2</source>
         <translation>в %1 › %2</translation>
     </message>
@@ -19213,60 +21444,60 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
         <location line="+17"/>
         <source>Played when a timer or focus phase ends</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+23"/>
         <source>Visualizer bars</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Number of bars in the audio visualizers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Visualizer input</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Audio the visualizers react to</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+56"/>
         <source>System proxy</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>HTTP, HTTPS and SOCKS for every KDE application</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Install plasma-desktop to set the system proxy</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Startup applications</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>What runs when you log in</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Install plasma-desktop to manage what starts at log-in</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-98"/>
+        <location line="-102"/>
         <source>Alarm sound</source>
         <translation>Звук сигнала</translation>
     </message>
@@ -19286,7 +21517,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Транслировать ваш статус в Vesktop</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+29"/>
         <source>GPU</source>
         <translation>ГП</translation>
     </message>
@@ -19404,135 +21635,152 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
         <location filename="../modules/nexus/common/SessionEntryList.qml" line="+94"/>
         <source>dino.gif (Caelestia mode)</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>No media selected</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+28"/>
         <source>No session entries configured</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
-        <location line="+280"/>
-        <source>Session media</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="-280"/>
         <source>Untitled entry</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
-        <location line="+250"/>
-        <source>Media</source>
-        <translation type="unfinished">Медиа</translation>
-    </message>
-    <message>
-        <location line="-247"/>
-        <source>Predefined</source>
-        <translation type="unfinished"/>
+        <location line="+176"/>
+        <source>Media label</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Optional caption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>No file selected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Media</source>
+        <translation>Медиа</translation>
+    </message>
+    <message>
+        <location line="-222"/>
+        <source>Predefined</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <location line="+178"/>
+        <location line="+77"/>
+        <source>Session animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-250"/>
+        <source>Animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Custom</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+104"/>
+        <location line="+99"/>
+        <location line="+66"/>
         <source>Label</source>
-        <translation type="unfinished">Подпись</translation>
+        <translation>Подпись</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-64"/>
         <location line="+1"/>
         <source>Button label</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Icon</source>
-        <translation type="unfinished">Значок</translation>
-    </message>
-    <message>
-        <location line="+17"/>
-        <location line="+1"/>
-        <source>Material icon name</source>
-        <translation type="unfinished">Имя значка Material</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <location line="+10"/>
-        <source>Command</source>
-        <translation type="unfinished">Команда</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>e.g. systemctl suspend</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
+        <source>Icon</source>
+        <translation>Значок</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+1"/>
+        <source>Material icon name</source>
+        <translation>Имя значка Material</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <location line="+2"/>
+        <location line="+13"/>
+        <source>Command</source>
+        <translation>Команда</translation>
+    </message>
+    <message>
+        <location line="-12"/>
+        <source>e.g. systemctl suspend</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Shared with Launcher: %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+56"/>
-        <source>No media file selected</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+20"/>
+        <location line="+85"/>
         <source>Reset default</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Images, SVG, GIF, WebP or video</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+12"/>
         <source>Multimedia files (Images, GIFs, Videos)</source>
-        <translation type="unfinished">Медиафайлы (изображения, GIF, видео)</translation>
+        <translation>Медиафайлы (изображения, GIF, видео)</translation>
     </message>
 </context>
 <context>
     <name>SessionPage</name>
     <message>
-        <location filename="../modules/nexus/pages/SessionPage.qml" line="+15"/>
+        <location filename="../modules/nexus/pages/SessionPage.qml" line="+19"/>
         <source>Log out</source>
-        <translation type="unfinished">Выйти</translation>
+        <translation>Выйти</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Restart</source>
-        <translation type="unfinished">Перезагрузка</translation>
+        <translation>Перезагрузка</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Shut down</source>
-        <translation type="unfinished">Выключение</translation>
+        <translation>Выключение</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Sleep</source>
-        <translation type="unfinished">Сон</translation>
+        <translation>Сон</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Lock</source>
-        <translation type="unfinished">Блокировка</translation>
+        <translation>Блокировка</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Switch user</source>
-        <translation type="unfinished">Сменить пользователя</translation>
+        <translation>Сменить пользователя</translation>
     </message>
     <message>
         <location line="+17"/>
@@ -19540,7 +21788,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Сеанс</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+16"/>
         <source>General</source>
         <translation>Общие</translation>
     </message>
@@ -19555,7 +21803,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Показывать меню сеанса (питания)</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Vim keybinds</source>
         <translation>Клавиши Vim</translation>
     </message>
@@ -19565,47 +21813,52 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Навигация по меню сеанса через hjkl</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Media speed</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Playback speed multiplier for animated session media</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+10"/>
+        <location line="+22"/>
         <source>Menu entries</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Reset defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <source>Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-15"/>
+        <source>Animation speed</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Reset defaults</source>
-        <translation type="unfinished"/>
+        <source>Playback speed multiplier for the session animation</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
-        <source>Drag entries to rearrange the session menu. Predefined actions keep their shared Launcher commands; custom entries and media are fully configurable.</source>
-        <translation type="unfinished"/>
+        <location line="+13"/>
+        <source>Turn on Enabled above to change these.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+98"/>
         <source>Reset session entries?</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>This will restore the default 5 session menu entries and their original order.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Reset</source>
-        <translation type="unfinished">Сбросить</translation>
+        <translation>Сбросить</translation>
     </message>
     <message>
-        <location line="-169"/>
+        <location line="-174"/>
         <source>Hibernate</source>
         <translation>Гибернация</translation>
     </message>
@@ -19613,9 +21866,522 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>SettingResetButton</name>
     <message>
-        <location filename="../components/controls/SettingResetButton.qml" line="+60"/>
+        <location filename="../components/controls/SettingResetButton.qml" line="+51"/>
         <source>Reset to default</source>
         <translation>Сбросить к значению по умолчанию</translation>
+    </message>
+</context>
+<context>
+    <name>ShellHealth</name>
+    <message>
+        <location filename="../services/ShellHealth.qml" line="+80"/>
+        <source>Caelestia rolled back the update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Caelestia restarted without plugins after crashing %1 times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Caelestia needed safe mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>The new build did not start, so the previous one was put back. Nothing you had was deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The new build did not start, so the previous one (%1) was put back. Nothing you had was deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The shell crashed %1 times in a row, so it was started with plugins turned off. Nothing was deleted and your settings are unchanged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The shell failed to start 3 times in a row, so it was started with plugins turned off. Nothing was deleted and your settings are unchanged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>timed out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>exited with status %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>illegal instruction (SIGILL)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>aborted (SIGABRT)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>bus error (SIGBUS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>floating point error (SIGFPE)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>segmentation fault (SIGSEGV)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>killed by signal %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+418"/>
+        <source>Crash report copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Paste it into the issue you open.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Shell log copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The last 200 lines are on your clipboard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+67"/>
+        <source>The health check did not finish (exit %1).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Issues fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 checks were resolved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Issue fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The check passed after the fix.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+70"/>
+        <source>Safe mode is on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Plugins are paused. Open System → Shell health to turn them back on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Caelestia restarted after a crash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>It came back on its own. Details are under System → Shell health.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShellHealthPage</name>
+    <message>
+        <location filename="../modules/nexus/pages/ShellHealthPage.qml" line="+60"/>
+        <source>1 config option could not be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 config options could not be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The shell is using defaults for these options.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Remove invalid option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Remove invalid options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Plugin %1 failed to load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Turn off plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Checking the shell</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The health check failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+58"/>
+        <source>Not checked yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-56"/>
+        <source>1 problem needs attention</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 problems need attention</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 issue needs attention</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 issues need attention</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Shell is healthy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Looking for problems in the shell.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Run the checks to look for problems.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 errors · %2 warnings · %3 passed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <location line="+57"/>
+        <source>%1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-52"/>
+        <source>Last checked %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking now…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Safe mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Plugins are turned off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 plugins on, nothing failed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 plugins on, %2 need attention.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Status</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Build</source>
+        <translation>Сборка</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Last healthy start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Failed starts in a row</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <location line="+295"/>
+        <source>never</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-237"/>
+        <source>Plugin turned off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The plugin was disabled so the shell can start cleanly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Command copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Run it in a terminal if you prefer to fix this by hand.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Shell health</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>This start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+78"/>
+        <location line="+21"/>
+        <source>Needs attention</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Everything looks good</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No issues need attention right now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Fixed in the last check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Checks by area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 checks in total</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Collapse all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Expand all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Recovery and crashes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Mark seen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Recovered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Last crash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Crashed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Crash report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Open folder</source>
+        <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>No recovery needed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The shell has started cleanly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Share diagnostics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Copy crash report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Open an issue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Copy shell log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Turn plugins back on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Clear record</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ShellHealthWidget</name>
+    <message>
+        <location filename="../modules/bar/components/ShellHealthWidget.qml" line="+23"/>
+        <source>Checking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Not checked yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 issue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 issues</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>All good</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Shell health: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Left-click to open Shell health. Right-click to run the checks again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -19648,7 +22414,7 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
         <location line="+25"/>
         <source>Window tiling</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+31"/>
@@ -19752,17 +22518,27 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Открыть историю буфера обмена</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+18"/>
         <source>Open window switcher</source>
         <translation>Открыть переключатель окон</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+11"/>
         <source>Open window switcher (reverse)</source>
         <translation>Открыть переключатель окон (назад)</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+11"/>
+        <source>Switch windows of the current application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Switch applications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Open wallpaper picker</source>
         <translation>Открыть выбор обоев</translation>
     </message>
@@ -19952,7 +22728,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Открыть новое окно элемента дока 9</translation>
     </message>
     <message>
-        <location line="-643"/>
+        <location line="-646"/>
         <source>Focus the window above</source>
         <translation>Фокус на окно выше</translation>
     </message>
@@ -20135,7 +22911,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>ShowDesktop</name>
     <message>
-        <location filename="../modules/bar/components/ShowDesktop.qml" line="+61"/>
+        <location filename="../modules/bar/components/ShowDesktop.qml" line="+60"/>
         <source>Show desktop</source>
         <translation>Показать рабочий стол</translation>
     </message>
@@ -20156,7 +22932,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>SidebarPanel</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/SidebarPanel.qml" line="+16"/>
+        <location filename="../modules/nexus/pages/panels/SidebarPanel.qml" line="+15"/>
         <source>Last used</source>
         <translation>Последние использованные</translation>
     </message>
@@ -20176,12 +22952,12 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Новости</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Sidebar</source>
         <translation>Боковая панель</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>General</source>
         <translation>Общие</translation>
     </message>
@@ -20193,30 +22969,30 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
         <location line="+1"/>
         <source>Show the sidebar at the edge of the screen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Show on hover</source>
-        <translation type="unfinished"/>
+        <translation>Показ при наведении</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Reveal when the pointer reaches the screen edge</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Hover threshold</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Span of the screen edge that opens the sidebar</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+13"/>
         <source>Drag threshold</source>
         <translation>Порог перетаскивания</translation>
     </message>
@@ -20226,7 +23002,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Сколько пикселей протащить, чтобы открылась боковая панель</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+13"/>
         <source>Grab width</source>
         <translation>Ширина захвата</translation>
     </message>
@@ -20239,6 +23015,11 @@ Check that %1 shows this code before accepting: %2</source>
         <location line="+11"/>
         <source>Sidebar Tabs</source>
         <translation>Вкладки боковой панели</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Turn on Enabled above to change these.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
@@ -20254,7 +23035,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>SoundEffectsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/audio/SoundEffectsPage.qml" line="+176"/>
+        <location filename="../modules/nexus/pages/audio/SoundEffectsPage.qml" line="+178"/>
         <source>Enable sound effects</source>
         <translation>Включить звуковые эффекты</translation>
     </message>
@@ -20274,7 +23055,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Щелчок громкости</translation>
     </message>
     <message>
-        <location line="-116"/>
+        <location line="-118"/>
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
@@ -20292,6 +23073,11 @@ Check that %1 shows this code before accepting: %2</source>
         <location line="+37"/>
         <source>Notifications</source>
         <translation>Уведомления</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Turn on Enable sound effects below to change these.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
@@ -20352,85 +23138,85 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>StatsPage</name>
     <message>
-        <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+33"/>
+        <location filename="../modules/bar/popouts/clock/StatsPage.qml" line="+32"/>
         <source>%1h %2m</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1h</source>
-        <translation type="unfinished">%1ч</translation>
+        <translation>%1ч</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1m</source>
-        <translation type="unfinished">%1м</translation>
+        <translation>%1м</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+42"/>
         <source>Focus stats</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+48"/>
         <source>day streak</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>days streak</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+22"/>
         <source>session today · %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>sessions today · %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
         <source>day best streak</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>days best streak</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+11"/>
         <source>Focused</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Sessions</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Cycles</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+29"/>
         <source>Last 7 days</source>
-        <translation type="unfinished">За 7 дней</translation>
+        <translation>За 7 дней</translation>
     </message>
     <message>
         <location line="+81"/>
         <source>Finish a focus session to start your stats</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>StickerWidget</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/StickerWidget.qml" line="+29"/>
+        <location filename="../modules/background/desktopicons/widgets/StickerWidget.qml" line="+27"/>
         <source>Double click to choose an image</source>
         <translation>Дважды щёлкните, чтобы выбрать изображение</translation>
     </message>
@@ -20448,24 +23234,24 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>StopwatchPage</name>
     <message>
-        <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+129"/>
+        <location filename="../modules/bar/popouts/clock/StopwatchPage.qml" line="+126"/>
         <source>Lap %1  %2</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Paused</source>
-        <translation type="unfinished">Пауза</translation>
+        <translation>Пауза</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Ready</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+130"/>
         <source>Lap %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -20494,7 +23280,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>StoragePage</name>
     <message>
-        <location filename="../modules/nexus/pages/StoragePage.qml" line="+14"/>
+        <location filename="../modules/nexus/pages/StoragePage.qml" line="+15"/>
         <source>%1 (removable)</source>
         <translation>%1 (съёмный)</translation>
     </message>
@@ -20514,12 +23300,12 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Накопитель</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+22"/>
         <source>No disks were reported by lsblk.</source>
         <translation>lsblk не сообщил ни об одном диске.</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+48"/>
         <source>Eject</source>
         <translation>Извлечь</translation>
     </message>
@@ -20537,7 +23323,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>SubmenuOrderDialog</name>
     <message>
-        <location filename="../modules/nexus/pages/desktop/SubmenuOrderDialog.qml" line="+87"/>
+        <location filename="../modules/nexus/pages/desktop/SubmenuOrderDialog.qml" line="+86"/>
         <source>Order the submenu</source>
         <translation>Порядок подменю</translation>
     </message>
@@ -20560,26 +23346,26 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>SystemWidget</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/SystemWidget.qml" line="+71"/>
-        <location line="+39"/>
+        <location filename="../modules/background/desktopicons/widgets/SystemWidget.qml" line="+61"/>
+        <location line="+36"/>
         <source>CPU</source>
         <translation>ЦП</translation>
     </message>
     <message>
-        <location line="-33"/>
-        <location line="+43"/>
+        <location line="-30"/>
+        <location line="+40"/>
         <source>GPU</source>
         <translation>ГП</translation>
     </message>
     <message>
-        <location line="-38"/>
-        <location line="+48"/>
+        <location line="-35"/>
+        <location line="+45"/>
         <source>Memory</source>
         <translation>Память</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <location line="+53"/>
+        <location line="-40"/>
+        <location line="+50"/>
         <source>Disk</source>
         <translation>Диск</translation>
     </message>
@@ -20597,19 +23383,87 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Сетка</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+5"/>
+        <source>Icons</source>
+        <translation>Значки</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Most recently focused</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Application name</source>
+        <translation>Название приложения</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Window title</source>
+        <translation>Заголовок окна</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Oldest window first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Screen under the pointer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Focused window screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Named screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Follow the layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location line="+28"/>
+        <source>Always</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-23"/>
+        <location line="+18"/>
+        <source>Selected window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-13"/>
+        <location line="+23"/>
+        <source>Hidden</source>
+        <translation>Скрыто</translation>
+    </message>
+    <message>
+        <location line="-15"/>
+        <source>On hover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>Window Switcher</source>
         <translation>Переключатель окон</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+44"/>
         <source>General</source>
         <translation>Общие</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Window switcher</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -20627,12 +23481,97 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Назад</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <source>Behavior</source>
-        <translation>Поведение</translation>
+        <location line="+169"/>
+        <source>Place minimized windows last</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+7"/>
+        <source>Include fullscreen windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Exclude an application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>Appearance</source>
+        <translation>Внешний вид</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Use a scrolling carousel, a grid of previews, or compact application icons.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Tile size as a percentage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Grid columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Use 0 to choose the column count automatically.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Live window previews</source>
+        <translation>Живые превью окон</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Window titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Include application names in titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Window controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You can also use Ctrl+Shift+W to close, Ctrl+Shift+M to minimize or restore, and Ctrl+Shift+F to toggle fullscreen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Placement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Show on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Screen connector</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Use a connector name such as DP-1. If it is unavailable, the switcher follows the pointer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Center the carousel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-166"/>
         <source>Filter by current desktop</source>
         <translation>Только текущий рабочий стол</translation>
     </message>
@@ -20642,32 +23581,100 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Показывать только окна активного виртуального рабочего стола</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="-34"/>
         <source>Preview window on desktop</source>
         <translation>Показ окна на рабочем столе</translation>
     </message>
     <message>
+        <location line="-86"/>
+        <source>Current application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Applications only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+76"/>
+        <location line="+97"/>
+        <location line="+67"/>
+        <source>Turn on Window switcher above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-237"/>
+        <source>Switch when the shortcut is released</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Turn off to keep the switcher open until you press Enter or click a window.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Start on the next window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Skip the current window when possible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Delay in milliseconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A quick tap can switch windows before the panel opens.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Selection on hover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>H, J, K, and L navigation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Enable window search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Type to search, or press Ctrl+F to open search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Show search when opening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Highlight and show the window itself on the workspace while cycling Alt+Tab</source>
         <translation>При переборе Alt+Tab подсвечивать и показывать само окно на рабочем столе</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <source>Display</source>
-        <translation>Отображение</translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+114"/>
         <source>Layout</source>
         <translation>Макет</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Carousel scrolls the previews in one row. Grid arranges them like the overview, so each window keeps its shape and position</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="-58"/>
         <source>Show minimized windows</source>
         <translation>Показывать свёрнутые окна</translation>
     </message>
@@ -20677,12 +23684,32 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Включать свёрнутые окна в переключатель окон</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="-13"/>
         <source>Show windows from all screens</source>
         <translation>Окна со всех экранов</translation>
     </message>
     <message>
+        <location line="-32"/>
+        <source>Windows</source>
+        <translation>Окна</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Window order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Show one entry per application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Each entry switches to the most recently focused matching window.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
         <source>Include windows from all connected monitors</source>
         <translation>Включать окна со всех подключённых мониторов</translation>
     </message>
@@ -20690,7 +23717,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>TaskbarElements</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+12"/>
+        <location filename="../modules/nexus/pages/panels/taskbar/TaskbarElements.qml" line="+13"/>
         <source>Elements &amp; Modules</source>
         <translation>Элементы и модули</translation>
     </message>
@@ -20787,7 +23814,7 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
         <location line="+1"/>
         <source>Media widget, visualizer, volume</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
@@ -20843,12 +23870,12 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Справа</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+58"/>
         <source>Taskbar</source>
         <translation>Панель задач</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+17"/>
         <source>Behavior</source>
         <translation>Поведение</translation>
     </message>
@@ -20898,7 +23925,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Край экрана, у которого стоит панель</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Show on hover</source>
         <translation>Показ при наведении</translation>
     </message>
@@ -20908,22 +23935,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Показывать панель, когда курсор доходит до края экрана</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>Per-monitor position</source>
-        <translation>Положение по мониторам</translation>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>Overridden for this monitor</source>
-        <translation>Переопределено для этого монитора</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Using global position</source>
-        <translation>Используется общее положение</translation>
-    </message>
-    <message>
-        <location line="+14"/>
+        <location line="+33"/>
         <source>Scaling</source>
         <translation>Масштаб</translation>
     </message>
@@ -20953,34 +23965,49 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Живые превью окон</translation>
     </message>
     <message>
-        <location line="-165"/>
-        <source>Global position</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+53"/>
+        <location line="-106"/>
         <source>Widget background opacity</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Rounded rectangle widgets</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Use rounded rectangles instead of pill shapes for bar widget containers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+26"/>
         <source>Screen edge</source>
-        <translation type="unfinished">Край экрана</translation>
+        <translation>Край экрана</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+14"/>
+        <source>Not used while the bar is persistent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Per-monitor visibility</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Taskbar shown on this monitor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Taskbar hidden on this monitor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>Live thumbnails in hover, overview, and Alt+Tab. Turn this off if screen sharing or the camera in other apps freezes</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
@@ -21060,22 +24087,22 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
         <location line="+1"/>
         <source>Scroll on the half of the bar that adjusts volume</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Scroll on the half of the bar that adjusts brightness</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Swap volume and brightness sides</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Put brightness where volume normally scrolls, and volume on the other half</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-9"/>
@@ -21086,120 +24113,120 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>Time</name>
     <message>
-        <location filename="../services/Time.qml" line="+24"/>
+        <location filename="../services/Time.qml" line="+20"/>
         <source>dddd, MMMM d</source>
-        <extracomment>Qt date pattern with the full weekday and month names, e.g. &quot;Tuesday, December 8&quot;. Reorder the fields for your language; keep the letters (dddd, MMMM, d).</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Qt date pattern with the full weekday and month names, e.g. &quot;Tuesday, December 8&quot;.</extracomment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>ddd, MMM d</source>
-        <extracomment>Qt date pattern with the short weekday and month names, e.g. &quot;Tue, Dec 8&quot;. Reorder the fields for your language; keep the letters (ddd, MMM, d).</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Qt date pattern with the short weekday and month names, e.g. &quot;Tue, Dec 8&quot;.</extracomment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>MMM d</source>
-        <extracomment>Qt date pattern with the short month name and the day, e.g. &quot;Dec 8&quot;. Reorder the fields for your language; keep the letters (MMM, d).</extracomment>
-        <translation type="unfinished"/>
+        <extracomment>Qt date pattern with the short month name and the day, e.g. &quot;Dec 8&quot;.</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>TimerPage</name>
     <message>
-        <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+64"/>
+        <location filename="../modules/bar/popouts/clock/TimerPage.qml" line="+60"/>
         <source>Timer</source>
         <translation type="unfinished">Таймер</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+327"/>
+        <location line="+311"/>
         <source>Focus</source>
-        <translation type="unfinished">Концентрация</translation>
+        <translation>Концентрация</translation>
     </message>
     <message>
-        <location line="-123"/>
+        <location line="-119"/>
         <source>Time&apos;s up</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>%1 · %2</source>
-        <translation type="unfinished">%1 · %2</translation>
+        <translation>%1 · %2</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>%1 · paused</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Up next: %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Focus session</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Paused</source>
-        <translation type="unfinished">Пауза</translation>
+        <translation>Пауза</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Ends at %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Ready</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Scroll minutes or seconds</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+52"/>
         <source>%1h</source>
-        <translation type="unfinished">%1ч</translation>
+        <translation>%1ч</translation>
     </message>
     <message>
         <location line="+0"/>
         <location line="+210"/>
         <source>%1m</source>
-        <translation type="unfinished">%1м</translation>
+        <translation>%1м</translation>
     </message>
     <message>
-        <location line="-149"/>
+        <location line="-150"/>
         <source>Break</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Long</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+51"/>
         <source>Do Not Disturb while focusing</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+20"/>
         <source>Start the next phase automatically</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>ToastEventsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+9"/>
+        <location filename="../modules/nexus/pages/services/ToastEventsPage.qml" line="+10"/>
         <source>System toast events</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
@@ -21335,22 +24362,22 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Внизу справа</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+10"/>
         <source>System toasts</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+20"/>
         <source>Show toasts in fullscreen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+20"/>
         <source>Where the stack grows from. Automatic keeps the current corner</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-23"/>
         <source>Appearance</source>
         <translation>Внешний вид</translation>
     </message>
@@ -21360,7 +24387,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Разрешить тосты поверх полноэкранных приложений</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Visible toasts</source>
         <translation>Видимые тосты</translation>
     </message>
@@ -21375,7 +24402,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Угол</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Transparency</source>
         <translation>Прозрачность</translation>
     </message>
@@ -21385,7 +24412,7 @@ Check that %1 shows this code before accepting: %2</source>
         <translation>Применить прозрачность и размытие</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Base transparency</source>
         <translation>Базовая прозрачность</translation>
     </message>
@@ -21408,7 +24435,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>ToggleRow</name>
     <message>
-        <location filename="../modules/nexus/common/ToggleRow.qml" line="+29"/>
+        <location filename="../modules/nexus/common/ToggleRow.qml" line="+33"/>
         <source>Beta</source>
         <translation>Бета</translation>
     </message>
@@ -21416,107 +24443,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>Toggles</name>
     <message>
-        <location filename="../modules/utilities/cards/Toggles.qml" line="+140"/>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Hotspot</source>
-        <translation>Точка доступа</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Microphone</source>
-        <translation>Микрофон</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Settings</source>
-        <translation>Настройки</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Launcher</source>
-        <translation>Лаунчер</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Overview</source>
-        <translation>Обзор</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Dashboard</source>
-        <translation>Дашборд</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Wallpaper</source>
-        <translation>Обои</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Game mode</source>
-        <translation>Игровой режим</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Pause wallpaper</source>
-        <translation>Приостановить обои</translation>
-    </message>
-    <message>
-        <location line="-6"/>
-        <source>Color picker</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Audio visualizer</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Night light</source>
-        <translation>Ночная подсветка</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>EasyEffects</source>
-        <translation>EasyEffects</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Keep awake</source>
-        <translation>Не засыпать</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Restart shell</source>
-        <translation>Перезапустить оболочку</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Do not disturb</source>
-        <translation>Не беспокоить</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Quick share</source>
-        <translation>Quick Share</translation>
-    </message>
-    <message>
-        <location line="+186"/>
+        <location filename="../modules/utilities/cards/Toggles.qml" line="+205"/>
         <source>Quick Toggles</source>
         <translation>Быстрые настройки</translation>
     </message>
@@ -21524,25 +24451,68 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>ToolCard</name>
     <message>
-        <location filename="../modules/sidebar/ai/ToolCard.qml" line="+169"/>
+        <location filename="../modules/sidebar/ai/ToolCard.qml" line="+166"/>
         <source>+%1 earlier steps</source>
         <translation>+%1 предыдущих шагов</translation>
     </message>
 </context>
 <context>
-    <name>TrayIcons</name>
+    <name>ToolRunner</name>
     <message>
-        <location filename="../modules/bar/popouts/TrayIcons.qml" line="+126"/>
-        <source>Show icons</source>
-        <translation>Показывать значки</translation>
+        <location filename="../modules/sidebar/ai/ToolRunner.qml" line="+131"/>
+        <source>Assistant permission</source>
+        <translation>Разрешение ассистента</translation>
     </message>
     <message>
-        <location line="+91"/>
+        <location line="+2"/>
+        <source>Assistant</source>
+        <translation>Ассистент</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Don&apos;t allow</source>
+        <translation>Не разрешать</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Allow</source>
+        <translation>Разрешить</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>The assistant wants to capture your screen and send it to the model.</source>
+        <translation>Ассистент хочет захватить ваш экран и отправить его модели.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The assistant wants to fetch %1.</source>
+        <translation>Ассистент хочет загрузить %1.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The assistant wants to launch %1.</source>
+        <translation>Ассистент хочет запустить %1.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The assistant wants to use %1.</source>
+        <translation>Ассистент хочет использовать %1.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcons</name>
+    <message>
+        <location filename="../modules/bar/popouts/TrayIcons.qml" line="+119"/>
+        <source>Bar icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+100"/>
         <source>Nothing to place yet</source>
         <translation>Пока нечего размещать</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+46"/>
         <source>Tray settings</source>
         <translation>Настройки лотка</translation>
     </message>
@@ -21563,7 +24533,7 @@ Check that %1 shows this code before accepting: %2</source>
 <context>
     <name>TrayMenu</name>
     <message>
-        <location filename="../modules/bar/popouts/TrayMenu.qml" line="+374"/>
+        <location filename="../modules/bar/popouts/TrayMenu.qml" line="+371"/>
         <source>Back</source>
         <translation>Назад</translation>
     </message>
@@ -21572,13 +24542,13 @@ Check that %1 shows this code before accepting: %2</source>
     <name>TrayRegistry</name>
     <message>
         <location filename="../services/TrayRegistry.qml" line="+17"/>
-        <source>Always visible</source>
-        <translation>Всегда видна</translation>
+        <source>On bar</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Collapse</source>
-        <translation>Свернуть</translation>
+        <source>In box</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
@@ -21587,9 +24557,22 @@ Check that %1 shows this code before accepting: %2</source>
     </message>
 </context>
 <context>
+    <name>TrayStateButton</name>
+    <message>
+        <location filename="../modules/bar/components/TrayStateButton.qml" line="+23"/>
+        <source>Icon placement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Forget</source>
+        <translation>Забыть</translation>
+    </message>
+</context>
+<context>
     <name>TypographyPage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/TypographyPage.qml" line="+18"/>
+        <location filename="../modules/nexus/pages/wallandstyle/TypographyPage.qml" line="+16"/>
         <location line="+6"/>
         <location line="+22"/>
         <source>Follow system</source>
@@ -21598,95 +24581,95 @@ Check that %1 shows this code before accepting: %2</source>
     <message>
         <location line="-6"/>
         <source>Choose system font</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+21"/>
         <source>Typography</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Reset typography</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+23"/>
         <location line="+17"/>
         <source>Font</source>
-        <translation type="unfinished">Шрифт</translation>
+        <translation>Шрифт</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Used by every text style in the shell</source>
-        <translation type="unfinished">Используется для всех текстовых стилей в оболочке</translation>
+        <translation>Используется для всех текстовых стилей в оболочке</translation>
     </message>
     <message>
         <location line="+16"/>
         <source>System font</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Monospace</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+17"/>
         <location line="+18"/>
         <source>Monospace font</source>
-        <translation type="unfinished">Моноширинный шрифт</translation>
+        <translation>Моноширинный шрифт</translation>
     </message>
     <message>
         <location line="-17"/>
         <source>Used by code, terminal previews and fixed width labels</source>
-        <translation type="unfinished">Используется для кода, предпросмотра терминала и меток фиксированной ширины</translation>
+        <translation>Используется для кода, предпросмотра терминала и меток фиксированной ширины</translation>
     </message>
     <message>
         <location line="+24"/>
         <source>Scale</source>
-        <translation type="unfinished">Масштаб</translation>
+        <translation>Масштаб</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Multipliers applied on top of the built-in type sizes.</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Follow system text size</source>
-        <translation type="unfinished">Следовать системному размеру текста</translation>
+        <translation>Следовать системному размеру текста</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Match the text size set in KDE&apos;s settings</source>
-        <translation type="unfinished">Соответствовать размеру текста из настроек KDE</translation>
+        <translation>Соответствовать размеру текста из настроек KDE</translation>
     </message>
     <message>
         <location line="+11"/>
         <source>Font scale</source>
-        <translation type="unfinished">Масштаб шрифта</translation>
+        <translation>Масштаб шрифта</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Multiplies every text size in the shell</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+15"/>
         <source>Spacing scale</source>
-        <translation type="unfinished">Масштаб интервалов</translation>
+        <translation>Масштаб интервалов</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Padding scale</source>
-        <translation type="unfinished">Масштаб отступов</translation>
+        <translation>Масштаб отступов</translation>
     </message>
 </context>
 <context>
     <name>UninstallDialog</name>
     <message>
-        <location filename="../modules/nexus/common/UninstallDialog.qml" line="+18"/>
+        <location filename="../modules/nexus/common/UninstallDialog.qml" line="+16"/>
         <source>Uninstall Caelestia?</source>
         <translation>Удалить Caelestia?</translation>
     </message>
@@ -21694,6 +24677,11 @@ Check that %1 shows this code before accepting: %2</source>
         <location line="+3"/>
         <source>Still looking for the uninstaller. Try again in a moment.</source>
         <translation>Всё ещё ищем средство удаления. Повторите попытку через мгновение.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>No terminal was found to run the uninstaller. Install Konsole or pick a terminal in the shell settings, then try again.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
@@ -21727,7 +24715,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>Units</name>
     <message>
-        <location filename="../services/Units.qml" line="+22"/>
+        <location filename="../services/Units.qml" line="+21"/>
         <source>%1°</source>
         <comment>temperature</comment>
         <translation>%1°</translation>
@@ -21865,7 +24853,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+35"/>
         <source>%1 / %2</source>
         <comment>used / total amount</comment>
         <translation>%1 / %2</translation>
@@ -21917,34 +24905,100 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
 </context>
 <context>
+    <name>UpcomingRow</name>
+    <message>
+        <location filename="../modules/bar/popouts/clock/UpcomingRow.qml" line="+73"/>
+        <source>%1 · Public holiday</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>UpdateChecker</name>
     <message>
-        <location filename="../services/UpdateChecker.qml" line="+528"/>
-        <location line="+23"/>
+        <location filename="../services/UpdateChecker.qml" line="+212"/>
+        <location line="+51"/>
+        <source>Caelestia</source>
+        <translation>Caelestia</translation>
+    </message>
+    <message numerus="yes">
+        <location line="-22"/>
+        <source>%n commit(s) on %1</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n package(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Caelestia and system updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Caelestia %1, %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1, %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Caelestia %1 is out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Install it from the Updates page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Caelestia update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1. Newest: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+3"/>
+        <source>%1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>System updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Install updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+144"/>
         <source>The update check failed</source>
         <translation>Не удалось проверить обновления</translation>
-    </message>
-    <message>
-        <location line="+39"/>
-        <location line="+20"/>
-        <source>Release</source>
-        <translation>Релиз</translation>
-    </message>
-    <message>
-        <location line="-18"/>
-        <source>GitHub release</source>
-        <translation>Релиз GitHub</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>Tag</source>
-        <translation>Тег</translation>
     </message>
 </context>
 <context>
     <name>UpdateConfirmDialog</name>
     <message>
-        <location filename="../modules/nexus/common/UpdateConfirmDialog.qml" line="+16"/>
+        <location filename="../modules/nexus/common/UpdateConfirmDialog.qml" line="+13"/>
         <source>Restore %1?</source>
         <translation>Восстановить %1?</translation>
     </message>
@@ -21965,9 +25019,279 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
 </context>
 <context>
+    <name>UpdateDetails</name>
+    <message>
+        <location filename="../modules/nexus/common/UpdateDetails.qml" line="+48"/>
+        <source>Details</source>
+        <translation>Сведения</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Hide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Show</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UpdateHero</name>
+    <message>
+        <location filename="../modules/nexus/common/UpdateHero.qml" line="+142"/>
+        <source>%1, %2 percent</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UpdateHistory</name>
+    <message>
+        <location filename="../modules/nexus/common/UpdateHistory.qml" line="+40"/>
+        <source>Release history</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>What changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Recent commits on %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 commits since %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 release since yours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 releases since yours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>1 commit on %1 since your build</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 commits on %2 since your build</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No release newer than yours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Your build is the newest on %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>1 change since your build</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 changes since your build</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 new</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 other</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Loading…</source>
+        <translation>Загрузка…</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Show the commit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+7"/>
+        <source>Show all %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <location line="+5"/>
+        <location line="+8"/>
+        <source>Show newest %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>Show the newer commit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Show %1 older</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Hide housekeeping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Show housekeeping (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Today</source>
+        <translation>Сегодня</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Yesterday</source>
+        <translation>Вчера</translation>
+    </message>
+    <message>
+        <location line="+112"/>
+        <source>Copy digest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>No releases recorded yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No commits recorded yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UpdateIdentity</name>
+    <message>
+        <location filename="../modules/nexus/common/UpdateIdentity.qml" line="+42"/>
+        <source>Not on %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 is out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>1 commit behind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 commits behind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Up to date</source>
+        <translation>Обновлений нет</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Build unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Released %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 release behind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 releases behind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Offered on %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Committed %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>%1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>Installed</source>
+        <translation>Установлено</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>You&apos;re on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+81"/>
+        <source>Copy version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Copy hash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>View commit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Compare 1 commit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Compare %1 commits</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>UpdateIndicator</name>
     <message>
-        <location filename="../modules/bar/components/UpdateIndicator.qml" line="+21"/>
+        <location filename="../modules/bar/components/UpdateIndicator.qml" line="+19"/>
         <source>Caelestia updates: %1</source>
         <translation>Обновления Caelestia: %1</translation>
     </message>
@@ -21978,9 +25302,79 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
 </context>
 <context>
+    <name>UpdateNotes</name>
+    <message>
+        <location filename="../modules/nexus/common/UpdateNotes.qml" line="+17"/>
+        <source>Release page</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UpdateProgress</name>
+    <message>
+        <location filename="../modules/nexus/common/UpdateProgress.qml" line="+19"/>
+        <source>Download</source>
+        <translation>Загрузка</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Install</source>
+        <translation>Установить</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+15"/>
+        <source>Restart</source>
+        <translation>Перезагрузка</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateRuns</name>
+    <message>
+        <location filename="../modules/nexus/common/UpdateRuns.qml" line="+28"/>
+        <source>installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>rolled back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>%1 s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>Recent updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Less</source>
+        <translation>Меньше</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>More</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>%1 → %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>UpdateStatus</name>
     <message>
-        <location filename="../services/UpdateStatus.qml" line="+48"/>
+        <location filename="../services/UpdateStatus.qml" line="+50"/>
         <source>less than a minute</source>
         <translation>меньше минуты</translation>
     </message>
@@ -22000,22 +25394,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>%1 дн.</translation>
     </message>
     <message>
-        <location line="+12"/>
-        <source>checking now</source>
-        <translation>проверка выполняется</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>not checked yet</source>
-        <translation>ещё не проверялось</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>checked %1 ago</source>
-        <translation>проверено %1 назад</translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="+17"/>
         <source>next in %1</source>
         <translation>следующая через %1</translation>
     </message>
@@ -22030,7 +25409,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>ни одной успешной проверки</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+60"/>
         <source>Restore %1?</source>
         <translation>Восстановить %1?</translation>
     </message>
@@ -22040,7 +25419,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Переустановить %1?</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Update to %1?</source>
         <translation>Обновить до %1?</translation>
     </message>
@@ -22056,42 +25435,16 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
     <message>
         <location line="+1"/>
-        <location line="+121"/>
         <source>Update to %1</source>
         <translation>Обновить до %1</translation>
     </message>
     <message>
-        <location line="-115"/>
-        <source>Log out and back in when it finishes</source>
-        <translation>По завершении выйдите и войдите снова</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>The shell restarts when it finishes</source>
-        <translation>По завершении оболочка перезапустится</translation>
-    </message>
-    <message>
-        <location line="+5"/>
+        <location line="+4"/>
         <source>also upgrades system packages</source>
         <translation>также обновляет системные пакеты</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>the shell restarts</source>
-        <translation>оболочка перезапускается</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>%1 downloaded</source>
-        <translation>Загружено: %1</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 · %2</source>
-        <translation>%1 · %2</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>From %1</source>
         <translation>Из %1</translation>
     </message>
@@ -22106,112 +25459,43 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>настройки сохранены в резервной копии</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+62"/>
         <source>Couldn&apos;t start the update</source>
         <translation>Не удалось запустить обновление</translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Run %1 in a terminal instead</source>
-        <translation>Запустите %1 в терминале</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <location line="+20"/>
-        <location line="+7"/>
         <source>Copy command</source>
         <translation>Скопировать команду</translation>
     </message>
     <message>
-        <location line="-27"/>
-        <location line="+11"/>
-        <location line="+9"/>
-        <location line="+7"/>
+        <location line="-5"/>
         <source>Run in terminal</source>
         <translation>Запустить в терминале</translation>
     </message>
     <message>
-        <location line="-17"/>
-        <source>Step %1 of %2</source>
-        <translation>Шаг %1 из %2</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Updating in the terminal</source>
-        <translation>Обновление в терминале</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="+20"/>
         <source>Starting the update…</source>
         <translation>Запуск обновления…</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>Running %1</source>
-        <translation>Выполняется %1</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Dismiss</source>
-        <translation>Закрыть</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>The last update did not finish</source>
-        <translation>Последнее обновление не завершилось</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Run the update again to see why</source>
-        <translation>Запустите обновление снова, чтобы узнать причину</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>%1 did not finish</source>
-        <translation>%1 не завершено</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Updated to %1</source>
-        <translation>Обновлено до %1</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Update finished</source>
-        <translation>Обновление завершено</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Log out and back in to load it</source>
-        <translation>Выйдите и войдите снова, чтобы загрузить</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>The %1 channel was updated</source>
-        <translation>Канал %1 обновлён</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location line="+64"/>
         <source>Clear selection</source>
         <translation>Сбросить выделение</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="-27"/>
         <source>Checking for updates…</source>
         <translation>Проверка наличия обновлений…</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <source>Couldn&apos;t check for updates</source>
-        <translation>Не удалось проверить обновления</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="-19"/>
+        <location line="+23"/>
         <source>Try again</source>
         <translation>Повторить</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+32"/>
         <source>Caelestia %1 is available</source>
         <translation>Доступна Caelestia %1</translation>
     </message>
@@ -22226,29 +25510,291 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Новых коммитов в %2: %1</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Restart &amp; Update</source>
-        <translation>Перезапустить и обновить</translation>
-    </message>
-    <message>
-        <location line="+0"/>
+        <location line="+4"/>
         <source>Update now</source>
         <translation>Обновить сейчас</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <location line="+11"/>
+        <location line="-21"/>
+        <location line="+40"/>
+        <location line="+8"/>
         <location line="+3"/>
         <source>Check again</source>
         <translation>Проверить снова</translation>
     </message>
     <message>
-        <location line="-14"/>
+        <location line="-291"/>
+        <source>Checking now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The check failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No check has finished yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Can&apos;t reach GitHub · last good check %1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Checked %1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>The newest commit isn&apos;t readable yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Newest known %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+15"/>
+        <source>Newest %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-11"/>
+        <source>committed %1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>%1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Install %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>the shell restarts or asks you to log out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Done</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Your package manager handles the install</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Settings are backed up · undo available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Details</source>
+        <translation>Сведения</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The update didn&apos;t start. You can run it in a terminal instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Installing Caelestia %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Installing the update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You can keep using the desktop while it runs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Working in the background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Waiting for permission</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Caelestia %1 is installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+18"/>
+        <source>Update installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-17"/>
+        <source>Log out and back in to finish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Log out now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The new version didn&apos;t check out. Caelestia %1 is running again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The new version didn&apos;t check out, so the previous one was restored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Previous version restored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Stopped at verification (%1). Your previous version is still installed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Your previous version is still installed. Try again, or read the details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The update didn&apos;t finish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Caelestia %1 is running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The update is running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Caelestia %1 is downloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The update is downloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ready to install</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Restart &amp; install</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+19"/>
+        <location line="+32"/>
+        <source>Later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Can&apos;t check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Caelestia %1 is out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+9"/>
+        <source>An update is waiting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>Released %1 ago · offered to you %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+8"/>
+        <source>Install now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Caelestia %1 is waiting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Back %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Released %1 ago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Install newest</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>Download first</source>
         <translation>Сначала загрузить</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+4"/>
+        <source>Security update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>You&apos;re on %1, which isn&apos;t on %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This build isn&apos;t on %1, so there&apos;s nothing to compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Development build</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Update checking is off</source>
         <translation>Проверка обновлений выключена</translation>
     </message>
@@ -22269,98 +25815,29 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
 </context>
 <context>
-    <name>UpdateTimeline</name>
-    <message>
-        <location filename="../modules/nexus/common/UpdateTimeline.qml" line="+30"/>
-        <source>New</source>
-        <translation>Новое</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Fixed</source>
-        <translation>Исправлено</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Faster</source>
-        <translation>Быстрее</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Refactor</source>
-        <translation>Рефакторинг</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Style</source>
-        <translation>Стиль</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Docs</source>
-        <translation>Документация</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Tests</source>
-        <translation>Тесты</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Build</source>
-        <translation>Сборка</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>CI</source>
-        <translation>CI</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Chore</source>
-        <translation>Обслуживание</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Reverted</source>
-        <translation>Отменено</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <location line="+49"/>
-        <source>Available</source>
-        <translation>Доступно</translation>
-    </message>
-    <message>
-        <location line="-44"/>
-        <source>Your version</source>
-        <translation>Ваша версия</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Earlier</source>
-        <translation>Раньше</translation>
-    </message>
-    <message>
-        <location line="+45"/>
-        <source>Current</source>
-        <translation>Текущая</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Past</source>
-        <translation>Прошлые</translation>
-    </message>
-    <message>
-        <location line="+273"/>
-        <source>Clear</source>
-        <translation>Очистить</translation>
-    </message>
-</context>
-<context>
     <name>Updates</name>
     <message>
-        <location filename="../modules/bar/popouts/Updates.qml" line="+32"/>
+        <location filename="../modules/bar/popouts/Updates.qml" line="+34"/>
+        <source>%1 → %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1 on %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 → %2 on %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Checking…</source>
         <translation>Проверка…</translation>
     </message>
@@ -22375,9 +25852,14 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Проверить обновления</translation>
     </message>
     <message>
-        <location line="+147"/>
+        <location line="+158"/>
         <source>Open Updates</source>
         <translation>Открыть «Обновления»</translation>
+    </message>
+    <message>
+        <location line="+38"/>
+        <source>Later</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+37"/>
@@ -22388,32 +25870,58 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>UpdatesPage</name>
     <message>
-        <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+160"/>
+        <location filename="../modules/nexus/pages/UpdatesPage.qml" line="+209"/>
         <source>Updates</source>
         <translation>Обновления</translation>
     </message>
     <message>
-        <location line="+166"/>
-        <source>Checking…</source>
-        <translation>Проверка…</translation>
+        <location line="-138"/>
+        <source>None yet</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-23"/>
-        <source>Dismiss</source>
-        <translation>Закрыть</translation>
+        <location line="+13"/>
+        <source>The last install checked out</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+61"/>
-        <source>Release notes</source>
-        <translation>Примечания к выпуску</translation>
+        <location line="+0"/>
+        <source>Failed: %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+15"/>
-        <source>Open on GitHub</source>
-        <translation>Открыть на GitHub</translation>
+        <location line="+0"/>
+        <source>Not checked since an install</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+212"/>
+        <source>Offer immediately</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+133"/>
+        <source>%1 days</source>
+        <translation>%1 дн.</translation>
+    </message>
+    <message>
+        <location line="-107"/>
+        <source>Couldn&apos;t open the folder. It is at %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>What&apos;s new</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Automatic Updates</source>
         <translation>Автоматические обновления</translation>
     </message>
@@ -22438,201 +25946,133 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Сборки для разработки (могут быть нестабильны)</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
+        <source>Wait before offering a release</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A new release is offered once it has settled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>System packages</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Also notify about distribution and Flatpak updates. Turn off if your system already does</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+35"/>
+        <source>Undo point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>Install check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Backup folder</source>
         <translation>Папка резервных копий</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Your settings are saved here before each update</source>
-        <translation>Ваши настройки сохраняются здесь перед каждым обновлением</translation>
-    </message>
-    <message>
-        <location line="+34"/>
-        <source>Commit history</source>
-        <translation>История коммитов</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Version history</source>
-        <translation>История версий</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>More…</source>
-        <translation>Больше…</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Less</source>
-        <translation>Меньше</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Hide internal</source>
-        <translation>Скрыть внутренние</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Internal (%1)</source>
-        <translation>Внутренние (%1)</translation>
-    </message>
-    <message>
-        <location line="+24"/>
-        <source>No history yet.</source>
-        <translation>Истории пока нет.</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Load older commits</source>
-        <translation>Загрузить более старые коммиты</translation>
+        <location line="+14"/>
+        <source>Open</source>
+        <translation>Открытая</translation>
     </message>
     <message>
         <location line="+23"/>
         <source>Troubleshooting</source>
         <translation>Устранение неполадок</translation>
     </message>
+</context>
+<context>
+    <name>UsageCard</name>
     <message>
-        <location line="+40"/>
-        <source>Couldn&apos;t open the folder. It is at ~/.config/caelestia-update/backups</source>
-        <translation type="unfinished"/>
+        <location filename="../modules/sidebar/ai/UsageCard.qml" line="+20"/>
+        <source>%1% left</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-63"/>
-        <source>Loading…</source>
-        <translation>Загрузка…</translation>
+        <location line="+1"/>
+        <source>Resets %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Context</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Checking usage…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No usage reported yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>As of the last reply, %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Today: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>5 hours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 days</source>
+        <translation>%1 дн.</translation>
     </message>
 </context>
 <context>
     <name>User</name>
     <message>
-        <location filename="../modules/dashboard/dash/User.qml" line="+216"/>
-        <source>up %1</source>
-        <translation>работает %1</translation>
+        <location filename="../modules/dashboard/dash/User.qml" line="+221"/>
+        <source>Up %1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>UtilitiesPanel</name>
     <message>
-        <location filename="../modules/nexus/pages/panels/UtilitiesPanel.qml" line="+18"/>
-        <source>Wi-Fi</source>
-        <translation type="unfinished">Wi-Fi</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Hotspot</source>
-        <translation type="unfinished">Точка доступа</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Bluetooth</source>
-        <translation type="unfinished">Bluetooth</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>VPN</source>
-        <translation type="unfinished">VPN</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <location line="+145"/>
+        <location filename="../modules/nexus/pages/panels/UtilitiesPanel.qml" line="+119"/>
         <source>Quick Share</source>
-        <translation type="unfinished">Quick Share</translation>
+        <translation>Quick Share</translation>
     </message>
     <message>
-        <location line="-142"/>
-        <source>Settings</source>
-        <translation type="unfinished">Настройки</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Color Picker</source>
-        <translation type="unfinished">Пипетка</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Launcher</source>
-        <translation type="unfinished">Лаунчер</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Overview</source>
-        <translation type="unfinished">Обзор</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Dashboard</source>
-        <translation type="unfinished">Дашборд</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Wallpaper</source>
-        <translation type="unfinished">Обои</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Microphone</source>
-        <translation type="unfinished">Микрофон</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Do Not Disturb</source>
-        <translation type="unfinished">Не беспокоить</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Game Mode</source>
-        <translation type="unfinished">Игровой режим</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Pause Wallpaper</source>
-        <translation type="unfinished">Пауза обоев</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Audio Visualizer</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Night Light</source>
-        <translation type="unfinished">Ночная подсветка</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>EasyEffects</source>
-        <translation type="unfinished">EasyEffects</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Keep Awake</source>
-        <translation type="unfinished">Не засыпать</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Restart Shell</source>
-        <translation type="unfinished">Перезапустить оболочку</translation>
-    </message>
-    <message>
-        <location line="+35"/>
+        <location line="-100"/>
         <source>Quick toggle panel</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+16"/>
         <source>Trigger</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
@@ -22640,7 +26080,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Включено</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Show on hover</source>
         <translation>Показ при наведении</translation>
     </message>
@@ -22660,7 +26100,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Расстояние от края экрана, на котором открываются быстрые настройки</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Hover trigger width</source>
         <translation>Ширина зоны наведения</translation>
     </message>
@@ -22670,7 +26110,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Какая часть этого края открывает быстрые настройки, в процентах от их ширины</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Drag threshold</source>
         <translation>Порог перетаскивания</translation>
     </message>
@@ -22680,90 +26120,91 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Сколько пикселей протащить, чтобы открылись быстрые настройки</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+13"/>
         <source>Panel content</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+2"/>
+        <location line="+38"/>
+        <source>Turn on Enabled above to change these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-35"/>
         <source>Screen Capture</source>
-        <translation type="unfinished">Захват экрана</translation>
+        <translation>Захват экрана</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show the screen capture card</source>
-        <translation type="unfinished">Показывать карточку захвата экрана</translation>
+        <translation>Показывать карточку захвата экрана</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>GIF Recorder</source>
-        <translation type="unfinished">Запись GIF</translation>
+        <translation>Запись GIF</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show the Record GIF option in the recorder menu</source>
-        <translation type="unfinished">Показывать пункт «Запись GIF» в меню записи</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Show the Quick Share card while it is enabled</source>
-        <translation type="unfinished">Показывать карточку Quick Share, пока она включена</translation>
+        <translation>Показывать пункт «Запись GIF» в меню записи</translation>
     </message>
     <message>
         <location line="+8"/>
+        <source>Show the Quick Share card while it is enabled</source>
+        <translation>Показывать карточку Quick Share, пока она включена</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Quick Toggles</source>
-        <translation type="unfinished">Быстрые настройки</translation>
+        <translation>Быстрые настройки</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Show the Quick Toggles card</source>
-        <translation type="unfinished">Показывать карточку «Быстрые настройки»</translation>
+        <translation>Показывать карточку «Быстрые настройки»</translation>
     </message>
     <message>
         <location line="+8"/>
-        <source>Quick toggle content</source>
-        <translation type="unfinished"/>
+        <source>Quick toggles</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Custom order</source>
-        <translation type="unfinished">Свой порядок</translation>
+        <location line="+2"/>
+        <source>Turn on Quick Toggles above to change these.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Rearrange toggles with drag handles</source>
-        <translation type="unfinished">Менять порядок переключателей с помощью маркеров перетаскивания</translation>
+        <source>Drag a row to change its order. Use the switch to show or hide a toggle in the panel.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+4"/>
+        <source>Reset to defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location line="-27"/>
         <source>Toggles per page</source>
-        <translation type="unfinished">Переключателей на странице</translation>
+        <translation>Переключателей на странице</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Entries shown on each page of the drawer</source>
-        <translation type="unfinished">Элементов на каждой странице панели</translation>
-    </message>
-    <message>
-        <location line="+51"/>
-        <source>Connectivity</source>
-        <translation type="unfinished">Связь</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Tools</source>
-        <translation type="unfinished">Инструменты</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>System</source>
-        <translation type="unfinished">Система</translation>
+        <translation>Элементов на каждой странице панели</translation>
     </message>
 </context>
 <context>
     <name>VPN</name>
     <message>
-        <location filename="../services/VPN.qml" line="+175"/>
+        <location filename="../services/VPN.qml" line="+172"/>
         <source>VPN connection failed</source>
         <translation>Не удалось подключить VPN</translation>
     </message>
@@ -22773,24 +26214,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Не удалось отключить VPN</translation>
     </message>
     <message>
-        <location line="+73"/>
-        <source>Login required</source>
-        <translation>Требуется вход</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Machine authorization required</source>
-        <translation>Требуется авторизация устройства</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Tailscale may not be running</source>
-        <translation>Возможно, Tailscale не запущен</translation>
-    </message>
-    <message>
-        <location line="+31"/>
-        <location line="+73"/>
-        <location line="+46"/>
+        <location line="+76"/>
         <source>Authentication required</source>
         <translation>Требуется аутентификация</translation>
     </message>
@@ -22831,13 +26255,13 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Ошибка VPN</translation>
     </message>
     <message>
-        <location line="+197"/>
-        <location line="+68"/>
+        <location line="+135"/>
+        <location line="+61"/>
         <source>Could not start %1. Is it installed?</source>
         <translation>Не удалось запустить %1. Он установлен?</translation>
     </message>
     <message>
-        <location line="-54"/>
+        <location line="-48"/>
         <source>Could not connect to %1</source>
         <translation>Не удалось подключиться к %1</translation>
     </message>
@@ -22870,7 +26294,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Размер</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+23"/>
         <source>Arrange automatically</source>
         <translation>Упорядочивать автоматически</translation>
     </message>
@@ -22887,12 +26311,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     <message>
         <location line="+16"/>
         <source>Show previews</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+16"/>
         <source>Hide icons</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+12"/>
@@ -22928,7 +26352,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>VolumeWidget</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/VolumeWidget.qml" line="+25"/>
+        <location filename="../modules/background/desktopicons/widgets/VolumeWidget.qml" line="+23"/>
         <source>Muted</source>
         <translation>Без звука</translation>
     </message>
@@ -22944,17 +26368,49 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
 </context>
 <context>
+    <name>VpnProviders</name>
+    <message>
+        <location filename="../services/vpn/VpnProviders.qml" line="+104"/>
+        <source>Login required</source>
+        <translation>Требуется вход</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Machine authorization required</source>
+        <translation>Требуется авторизация устройства</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Tailscale may not be running</source>
+        <translation>Возможно, Tailscale не запущен</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <location line="+52"/>
+        <source>Authentication required</source>
+        <translation>Требуется аутентификация</translation>
+    </message>
+</context>
+<context>
     <name>WallhavenPage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/WallhavenPage.qml" line="+7"/>
+        <location filename="../modules/nexus/pages/wallandstyle/WallhavenPage.qml" line="+6"/>
         <source>Wallhaven</source>
         <translation>Wallhaven</translation>
     </message>
 </context>
 <context>
+    <name>WallhavenSearcher</name>
+    <message>
+        <location filename="../services/WallhavenSearcher.qml" line="+281"/>
+        <source>Another download is already in progress</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>WallhavenTab</name>
     <message>
-        <location filename="../modules/dashboard/WallhavenTab.qml" line="+136"/>
+        <location filename="../modules/dashboard/WallhavenTab.qml" line="+132"/>
         <source>Wallhaven</source>
         <translation>Wallhaven</translation>
     </message>
@@ -22984,7 +26440,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Загрузить ещё</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+140"/>
         <source>Downloading...</source>
         <translation>Загрузка...</translation>
     </message>
@@ -23019,7 +26475,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>Wallpaper</name>
     <message>
-        <location filename="../modules/background/Wallpaper.qml" line="+180"/>
+        <location filename="../modules/background/Wallpaper.qml" line="+172"/>
         <source>Wallpaper missing?</source>
         <translation>Нет обоев?</translation>
     </message>
@@ -23042,7 +26498,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WallpaperCategory</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/WallpaperCategory.qml" line="+45"/>
+        <location filename="../modules/nexus/pages/wallandstyle/WallpaperCategory.qml" line="+44"/>
         <location line="+38"/>
         <source>Videos</source>
         <translation>Видео</translation>
@@ -23069,7 +26525,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WallpaperSelect</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/WallpaperSelect.qml" line="+187"/>
+        <location filename="../modules/nexus/pages/wallandstyle/WallpaperSelect.qml" line="+181"/>
         <source>Browse</source>
         <translation>Обзор</translation>
     </message>
@@ -23101,19 +26557,19 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Изображения</translation>
     </message>
     <message>
-        <location line="-142"/>
+        <location line="-139"/>
         <source>Wallpapers</source>
         <translation>Обои</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+55"/>
         <source>Current wallpaper</source>
         <translation>Текущие обои</translation>
     </message>
     <message>
         <location line="+23"/>
         <source>Image</source>
-        <translation type="unfinished">Изображение</translation>
+        <translation>Изображение</translation>
     </message>
     <message>
         <location line="+42"/>
@@ -23136,12 +26592,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WallpaperSettingsPage</name>
     <message>
-        <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+123"/>
+        <location filename="../modules/nexus/pages/wallandstyle/WallpaperSettingsPage.qml" line="+111"/>
         <source>Wallpaper Settings</source>
         <translation>Настройки обоев</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-75"/>
         <source>Crop</source>
         <translation>Обрезать</translation>
     </message>
@@ -23171,17 +26627,17 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Растянуть</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>Wallpaper for %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Media files</source>
-        <translation type="unfinished">Медиафайлы</translation>
+        <translation>Медиафайлы</translation>
     </message>
     <message>
-        <location line="+78"/>
+        <location line="+66"/>
         <source>Sure?</source>
         <translation>Точно?</translation>
     </message>
@@ -23191,7 +26647,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Сбросить настройки</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+66"/>
         <source>Wallpaper engine</source>
         <translation>Движок обоев</translation>
     </message>
@@ -23201,7 +26657,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Выберите движок для отрисовки обоев рабочего стола</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Managed by skwd-wall</source>
         <translation>Управляется skwd-wall</translation>
     </message>
@@ -23232,12 +26688,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
     <message>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+107"/>
         <source>Shaders &amp; Effects</source>
         <translation>Шейдеры и эффекты</translation>
     </message>
     <message>
-        <location line="-109"/>
+        <location line="-106"/>
         <source>Post-processing, blur, and visual filters</source>
         <translation>Постобработка, размытие и визуальные фильтры</translation>
     </message>
@@ -23267,7 +26723,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Используется встроенный отрисовщик обоев, поскольку skwd-wall не установлен. Виджеты Plasma, например визуализатор, не видны.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+6"/>
         <source>Wallpaper scaling</source>
         <translation>Масштаб обоев</translation>
     </message>
@@ -23279,52 +26735,52 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     <message>
         <location line="+10"/>
         <source>Span across screens</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Draw one picture over the whole desktop instead of the same crop on every screen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>Per-screen wallpapers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Enable per-screen wallpapers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Give any monitor its own picture and scaling; the others keep the shared wallpaper</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+23"/>
         <source>Using the shared wallpaper</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Scaling</source>
-        <translation type="unfinished">Масштаб</translation>
+        <translation>Масштаб</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>How this monitor&apos;s picture fits its screen</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+11"/>
         <source>Reset per-screen wallpapers</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Use the shared wallpaper on every monitor again</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+10"/>
@@ -23407,7 +26863,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>%1 мин</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Random order</source>
         <translation>Случайный порядок</translation>
     </message>
@@ -23437,7 +26893,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Запустить сменщик обоев Caelestia</translation>
     </message>
     <message>
-        <location line="-121"/>
+        <location line="-123"/>
         <source>Recolor strength</source>
         <translation>Сила перекрашивания</translation>
     </message>
@@ -23445,7 +26901,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>Weather</name>
     <message>
-        <location filename="../services/Weather.qml" line="+127"/>
+        <location filename="../services/Weather.qml" line="+126"/>
         <source>Couldn&apos;t parse location results. Check your connection and try again.</source>
         <translation>Не удалось разобрать результаты поиска места. Проверьте подключение и повторите попытку.</translation>
     </message>
@@ -23455,7 +26911,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Не удалось загрузить список мест. Проверьте подключение и повторите попытку.</translation>
     </message>
     <message>
-        <location filename="../modules/bar/popouts/Weather.qml" line="+59"/>
+        <location filename="../modules/bar/popouts/Weather.qml" line="+57"/>
         <source>H:%1 L:%2</source>
         <translation>В:%1 Н:%2</translation>
     </message>
@@ -23502,7 +26958,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WeatherCards</name>
     <message>
-        <location filename="../components/widgets/WeatherCards.qml" line="+253"/>
+        <location filename="../components/widgets/WeatherCards.qml" line="+245"/>
         <source>Now</source>
         <comment>hourly forecast, current hour</comment>
         <translation>Сейчас</translation>
@@ -23511,7 +26967,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WeatherTab</name>
     <message>
-        <location filename="../modules/dashboard/WeatherTab.qml" line="+165"/>
+        <location filename="../modules/dashboard/WeatherTab.qml" line="+151"/>
         <source>Loading...</source>
         <translation>Загрузка...</translation>
     </message>
@@ -23537,164 +26993,164 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Ощущается как</translation>
     </message>
     <message>
-        <location line="-218"/>
+        <location line="-214"/>
         <source>%1 km/h</source>
         <translation>%1 км/ч</translation>
     </message>
     <message>
         <location line="-1"/>
         <source>%1 mph</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Dry</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Comfortable</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Humid</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Very humid</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Same as the air</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>%1° colder</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1° warmer</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+6"/>
         <source>Calm</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Light air</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Light breeze</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Gentle breeze</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Moderate breeze</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Fresh breeze</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Strong breeze</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Near gale</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Gale</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Strong gale</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Storm</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Violent storm</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Hurricane force</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+22"/>
         <source>%1 now</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>easing around %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>staying wet for hours</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>snow from %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>rain from %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>staying dry</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <source>high of %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>down to %1 overnight</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+132"/>
         <source>Rain chance</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Next %1 hours</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+36"/>
@@ -23702,7 +27158,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Почасовой прогноз</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+68"/>
         <source>7-day forecast</source>
         <translation>Прогноз на 7 дней</translation>
     </message>
@@ -23719,13 +27175,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location line="+283"/>
-        <source>Now</source>
-        <comment>hourly forecast, current hour</comment>
-        <translation>Сейчас</translation>
-    </message>
-    <message>
-        <location line="-430"/>
+        <location line="-145"/>
         <source>Wind</source>
         <translation>Ветер</translation>
     </message>
@@ -23733,7 +27183,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WeatherWidget</name>
     <message>
-        <location filename="../modules/background/desktopicons/widgets/WeatherWidget.qml" line="+30"/>
+        <location filename="../modules/background/desktopicons/widgets/WeatherWidget.qml" line="+26"/>
         <source>Loading weather…</source>
         <translation>Загрузка погоды…</translation>
     </message>
@@ -23762,54 +27212,145 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
 </context>
 <context>
-    <name>WhatsNewWindow</name>
+    <name>WhatsNewFooter</name>
     <message>
-        <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+156"/>
-        <location line="+143"/>
-        <source>What&apos;s New in Caelestia</source>
-        <translation>Что нового в Caelestia</translation>
-    </message>
-    <message>
-        <location line="-89"/>
-        <source>What&apos;s New</source>
-        <translation>Что нового</translation>
-    </message>
-    <message>
-        <location line="+156"/>
-        <source>Skip</source>
-        <translation>Пропустить</translation>
-    </message>
-    <message>
-        <location line="+70"/>
-        <location line="+8"/>
+        <location filename="../modules/whatsnew/WhatsNewFooter.qml" line="+39"/>
+        <location line="+10"/>
         <source>Show after updates</source>
         <translation>Показывать после обновлений</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <source>Release notes</source>
-        <translation type="unfinished">Примечания к выпуску</translation>
+        <location line="+12"/>
+        <source>Mark all as read</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Got it</source>
         <translation>Понятно</translation>
     </message>
+</context>
+<context>
+    <name>WhatsNewGate</name>
     <message>
-        <location line="+71"/>
+        <location filename="../modules/whatsnew/WhatsNewGate.qml" line="+67"/>
+        <source>What&apos;s New</source>
+        <translation>Что нового</translation>
+    </message>
+</context>
+<context>
+    <name>WhatsNewHeader</name>
+    <message>
+        <location filename="../modules/whatsnew/WhatsNewHeader.qml" line="+17"/>
+        <source>1 unread update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 unread updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>1 new update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 new updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>What&apos;s New</source>
+        <translation>Что нового</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>All updates read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>9+ new</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>All caught up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Release notes</source>
+        <translation>Примечания к выпуску</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+</context>
+<context>
+    <name>WhatsNewModel</name>
+    <message>
+        <location filename="../modules/whatsnew/WhatsNewModel.qml" line="+35"/>
+        <source>Version %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>1 change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
         <source>%1 changes</source>
         <translation>Изменений: %1</translation>
     </message>
     <message>
-        <location line="+173"/>
-        <source>Open in Settings</source>
-        <translation>Открыть в настройках</translation>
+        <location line="+43"/>
+        <source>New</source>
+        <translation>Новое</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Improved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Fixed</source>
+        <translation>Исправлено</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>All</source>
+        <translation>Все</translation>
+    </message>
+</context>
+<context>
+    <name>WhatsNewWindow</name>
+    <message>
+        <location filename="../modules/whatsnew/WhatsNewWindow.qml" line="+223"/>
+        <source>What&apos;s New in Caelestia</source>
+        <translation>Что нового в Caelestia</translation>
+    </message>
+    <message>
+        <location line="+251"/>
+        <source>No updates in this view</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>WidgetCatalog</name>
     <message>
-        <location filename="../modules/background/desktopicons/WidgetCatalog.qml" line="+14"/>
+        <location filename="../modules/background/desktopicons/WidgetCatalog.qml" line="+16"/>
         <source>Clock &amp; Weather</source>
         <translation>Часы и погода</translation>
     </message>
@@ -24015,7 +27556,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Просмотр папки</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Large Folder</source>
         <translation>Большая папка</translation>
     </message>
@@ -24043,12 +27584,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WidgetGallery</name>
     <message>
-        <location filename="../modules/background/desktopicons/WidgetGallery.qml" line="+45"/>
+        <location filename="../modules/background/desktopicons/WidgetGallery.qml" line="+44"/>
         <source>Add Widget</source>
         <translation>Добавить виджет</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+83"/>
         <source>Drag a widget&apos;s border or corner to resize it; its gear in edit mode opens its settings</source>
         <translation>Перетаскивайте край или угол виджета, чтобы изменить размер; шестерёнка в режиме редактирования открывает его настройки</translation>
     </message>
@@ -24056,12 +27597,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WidgetSettings</name>
     <message>
-        <location filename="../modules/background/desktopicons/WidgetSettings.qml" line="+27"/>
+        <location filename="../modules/background/desktopicons/WidgetSettings.qml" line="+22"/>
         <source>Widget</source>
         <translation>Виджет</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+97"/>
         <source>Edit the widget&apos;s settings</source>
         <translation>Изменить настройки виджета</translation>
     </message>
@@ -24074,12 +27615,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WidgetSettingsForm</name>
     <message>
-        <location filename="../modules/background/desktopicons/WidgetSettingsForm.qml" line="+273"/>
+        <location filename="../modules/background/desktopicons/WidgetSettingsForm.qml" line="+268"/>
         <source>Choose…</source>
         <translation>Выбрать…</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Choose a folder</source>
         <translation>Выберите папку</translation>
     </message>
@@ -24100,11 +27641,262 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
     </message>
 </context>
 <context>
+    <name>WindowCornersPage</name>
+    <message>
+        <location filename="../modules/nexus/pages/wallandstyle/WindowCornersPage.qml" line="+19"/>
+        <source>Window Corners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Managed by Caelestia using KWin&apos;s Rounded Corners effect. Changes apply immediately and stay synced across theme and shell reloads.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>General</source>
+        <translation>Общие</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Rounded window corners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+101"/>
+        <source>The rounded corners effect is not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-101"/>
+        <source>The rounded corners effect could not be loaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Round the corners of application windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Native window shadows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keep the window decoration&apos;s own drop shadows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Window states</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Round maximized windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Apply corner rounding when a window is maximized</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Outline maximized windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Draw the border outline around maximized windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Round tiled windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Apply corner rounding to tiled windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Outline tiled windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Draw the border outline around tiled windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Round fullscreen windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Apply corner rounding in fullscreen mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Outline fullscreen windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Draw the border outline in fullscreen mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Active outline thickness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pixels (0 hides the outline on the focused window)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Inactive outline thickness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pixels (0 hides the outline on unfocused windows)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Active outline opacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+9"/>
+        <source>0 to 255</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Inactive outline opacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Advanced</source>
+        <translation>Дополнительно</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>ShapeCorners effect dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>For options not managed here, such as window exclusions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The Rounded Corners settings module is not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WindowGrid</name>
+    <message>
+        <location filename="../modules/overview/WindowGrid.qml" line="+407"/>
+        <source>Previous workspace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Next workspace</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WindowSwitcherActions</name>
+    <message>
+        <location filename="../modules/launcher/items/WindowSwitcherActions.qml" line="+31"/>
+        <source>Restore window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Minimize window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Exit fullscreen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Enter fullscreen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Close window</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Windows</name>
+    <message>
+        <location filename="../modules/launcher/services/Windows.qml" line="+147"/>
+        <source>Untitled window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location line="+2"/>
+        <source>%1 (%n windows)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+</context>
+<context>
+    <name>WindowsSection</name>
+    <message>
+        <location filename="../modules/bar/popouts/appmenu/WindowsSection.qml" line="+34"/>
+        <source>Windows (%1)</source>
+        <translation>Окна (%1)</translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>W%1</source>
+        <translation>Р%1</translation>
+    </message>
+</context>
+<context>
     <name>WirelessPassword</name>
     <message>
         <location filename="../modules/bar/popouts/WirelessPassword.qml" line="+52"/>
         <location line="+21"/>
-        <location line="+449"/>
+        <location line="+452"/>
         <location line="+28"/>
         <location line="+10"/>
         <location line="+48"/>
@@ -24113,12 +27905,12 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Подключиться</translation>
     </message>
     <message>
-        <location line="-439"/>
+        <location line="-442"/>
         <source>Enter password</source>
         <translation>Введите пароль</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+16"/>
         <source>Network: %1</source>
         <translation>Сеть: %1</translation>
     </message>
@@ -24152,7 +27944,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WorkspaceTrackerGuard</name>
     <message>
-        <location filename="../services/WorkspaceTrackerGuard.qml" line="+24"/>
+        <location filename="../services/WorkspaceTrackerGuard.qml" line="+21"/>
         <source>Desktop tracking is off</source>
         <translation>Отслеживание рабочего стола выключено</translation>
     </message>
@@ -24162,7 +27954,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>KWin отклонил трекер рабочих столов (%1). Запустите caelestia update.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+12"/>
         <source>no reason given</source>
         <translation>причина не указана</translation>
     </message>
@@ -24170,91 +27962,91 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
 <context>
     <name>WorldPage</name>
     <message>
-        <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+51"/>
+        <location filename="../modules/bar/popouts/clock/WorldPage.qml" line="+48"/>
         <source>Same time</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Today</source>
-        <translation type="unfinished">Сегодня</translation>
+        <translation>Сегодня</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Tomorrow</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Yesterday</source>
-        <translation type="unfinished">Вчера</translation>
+        <translation>Вчера</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Midnight sun</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Polar night</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
         <location line="+3"/>
         <source>Sunrise %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-1"/>
         <source>Sunset %1</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+58"/>
         <source>World</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>%1 of %2</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+95"/>
         <source>Search for a city</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+79"/>
         <source>No matching cities</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+22"/>
         <source>You</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+240"/>
         <source>See the time anywhere</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Add up to %1 cities, with their sunrise and sunset</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Add a city</source>
-        <translation type="unfinished"/>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Wrapper</name>
     <message>
-        <location filename="../modules/dashboard/Wrapper.qml" line="+22"/>
+        <location filename="../modules/dashboard/Wrapper.qml" line="+20"/>
         <source>Select a profile picture</source>
         <translation>Выбор аватара профиля</translation>
     </message>
@@ -24264,7 +28056,7 @@ The bar disappears while it runs: Plasma&apos;s own desktop and panel come back 
         <translation>Файлы изображений</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+40"/>
         <source>Profile picture changed</source>
         <translation>Фото профиля изменено</translation>
     </message>
