@@ -52,6 +52,12 @@ Item {
         pending?.abort();
     }
 
+    // A number past the last character stays as written; decoding it would throw.
+    function decodeEntity(entity: string, number: string): string {
+        const code = Number(/^x/i.test(number) ? "0" + number : number);
+        return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+    }
+
     function fetchNews(): void {
         if (root.request)
             return;
@@ -90,7 +96,7 @@ Item {
             var dateMatch = dateRegex.exec(itemContent);
 
             if (titleMatch && linkMatch && dateMatch) {
-                var title = titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
+                var title = titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#(x[\da-f]+|\d+);/gi, root.decodeEntity);
                 var dateStr = dateMatch[1];
 
                 var dateObj = new Date(dateStr);
