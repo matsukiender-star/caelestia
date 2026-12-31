@@ -21,6 +21,7 @@ Sukiestial parte de Caelestia KDE 3.0.1. Se ve y se usa igual; lo que cambia est
 - **Agentes de IA** (opencode, agy y Codex) como proveedores del asistente.
 - **Cajones de Vesktop y Spotify** en la barra, si tienes el script de KWin `suki-cajones`.
 - **Capturas de región:** clic izquierdo para editar, derecho para solo copiar.
+- **Toda la interfaz en español de México.**
 - **Correcciones:** las llaves de API se pueden poner aunque la API de Claude esté apagada, abrir la shell ya no pisa el modo de relleno del fondo y los plurales de las notificaciones se traducen bien.
 
 Los nombres internos (`caelestia`, sus carpetas y su servicio) se quedan iguales para poder traer las mejoras del proyecto original.
