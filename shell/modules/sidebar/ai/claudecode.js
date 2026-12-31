@@ -265,6 +265,13 @@ function isAuthError(text) {
     return needles.some(n => t.indexOf(n) !== -1);
 }
 
+// How another CLI's failures are worded; without one it is Claude Code.
+function cliAuthHint(cli) {
+    if (!cli)
+        return authHint;
+    return "It appears that " + cli.name + " is not logged in.\n\nOpen a terminal, run `" + cli.bin + "`, log in, then try again here.";
+}
+
 var authHint = "It appears that Claude is not logged into your account.\n\nOpen a terminal, run the command `claude`, and log in with your subscription, then try again here.";
 
 //   text { text }        the reply text so far
@@ -277,8 +284,10 @@ var authHint = "It appears that Claude is not logged into your account.\n\nOpen 
 //   usage { text }       the usage line changed after the reply finished
 //   finished { reply }   the reply is complete, see finish()
 
-function createState() {
+function createState(cli) {
     return {
+        cli: cli || null,
+        context: null,
         acc: "",
         thought: "",
         sessionId: "",
@@ -342,6 +351,8 @@ function handleLine(st, line) {
     if (evt.session_id)
         st.sessionId = evt.session_id;
 
+    noteContext(st, evt);
+
     if (evt.type === "system")
         handleTaskEvent(st, evt, out);
     else if (evt.parent_tool_use_id)
@@ -355,6 +366,20 @@ function handleLine(st, line) {
     else if (evt.type === "result")
         handleResult(st, evt, out);
     return out;
+}
+
+// How full the context is: what the last request read and wrote, and the window
+// once the result names it. Subagents have a context of their own.
+function noteContext(st, evt) {
+    var u = evt.type === "assistant" && !evt.parent_tool_use_id && evt.message && evt.message.usage;
+    if (u)
+        st.context = {
+            used: (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.output_tokens || 0),
+            max: 0
+        };
+    if (evt.type === "result" && st.context)
+        for (var model in evt.modelUsage || {})
+            st.context.max = Math.max(st.context.max, evt.modelUsage[model].contextWindow || 0);
 }
 
 function handleStreamEvent(st, ev, out) {
@@ -466,7 +491,7 @@ function handleResult(st, evt, out) {
     if (!errored && st.tools.some(t => t.async && !t.done))
         return;
     if (errored && (isAuthError(resText) || isAuthError(st.errAcc)))
-        st.acc = authHint;
+        st.acc = cliAuthHint(st.cli);
     else if (st.acc.trim() === "" && resText !== "")
         st.acc = resText;
     else if (errored && resText !== "" && st.acc.indexOf(resText) === -1)
@@ -552,7 +577,7 @@ function finish(st) {
         for (var k = 0; k < steps.length; k++)
             steps[k].done = true;
     }
-    return { text: st.acc.trim(), tools: st.tools, usage: st.usage, sessionId: st.sessionId };
+    return { text: st.acc.trim(), tools: st.tools, usage: st.usage, sessionId: st.sessionId, context: st.context };
 }
 
 // The process exited. Returns the reply if it was not finished yet: with
@@ -561,15 +586,17 @@ function handleExit(st, code, stopped) {
     if (st.done)
         return null;
     if (st.acc.trim() === "" && !stopped) {
+        var name = st.cli ? st.cli.name : "Claude Code";
+        var bin = st.cli ? st.cli.bin : "claude";
         if (isAuthError(st.errAcc)) {
-            st.acc = authHint;
+            st.acc = cliAuthHint(st.cli);
         } else if (code !== 0) {
             var err = st.errAcc.trim();
             var lines = err.split("\n");
             if (lines.length > 20)
                 err = lines.slice(lines.length - 20).join("\n");
-            st.acc = "⚠️ Claude Code exited with code " + code + "."
-                + (err !== "" ? "\n\n```\n" + err + "\n```" : "\n\nIs the `claude` CLI installed and logged in? Try running `claude` in a terminal.");
+            st.acc = "⚠️ " + name + " exited with code " + code + "."
+                + (err !== "" ? "\n\n```\n" + err + "\n```" : "\n\nIs the `" + bin + "` CLI installed and logged in? Try running `" + bin + "` in a terminal.");
         }
     }
     return finish(st);

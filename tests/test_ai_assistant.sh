@@ -8,8 +8,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SIDEBAR="$REPO_ROOT/shell/modules/sidebar"
 
 # The assistant's logic that does not need Qt lives in .pragma library files
-# (shell/modules/sidebar/ai/*.js). run_ai_js loads them as ClaudeCode, Sessions
-# and Attachments, runs the given script with node's assert, and prints "ok"
+# (shell/modules/sidebar/ai/*.js). run_ai_js loads them as ClaudeCode, Sessions,
+# Attachments and CliAgents, runs the given script with node's assert, and prints "ok"
 # when every assertion held.
 JS_PRELUDE='
 const fs = require("fs");
@@ -22,6 +22,8 @@ function load(file) {
 const ClaudeCode = load("claudecode.js");
 const Sessions = load("chatsessions.js");
 const Attachments = load("attachments.js");
+const CliAgents = load("cliagents.js");
+const Usage = load("usage.js");
 // Feeds stream-json events to a fresh reply and collects the updates.
 function stream(events) {
     const st = ClaudeCode.createState();
@@ -29,6 +31,11 @@ function stream(events) {
     for (const e of events)
         updates.push(...ClaudeCode.handleLine(st, JSON.stringify(e)));
     return { st, updates, of: type => updates.filter(u => u.type === type) };
+}
+// The same for the events of another command-line agent.
+function agentStream(provider, events) {
+    const st = CliAgents.createState();
+    return stream(events.flatMap(e => CliAgents.translate(provider, st, JSON.stringify(e))));
 }
 const delta = text => ({ type: "stream_event", event: { type: "content_block_delta", delta: { type: "text_delta", text } } });
 const messageStart = { type: "stream_event", event: { type: "message_start" } };
@@ -138,6 +145,182 @@ assert.strictEqual(ClaudeCode.handleExit(st, 1, false), null, "a finished reply 
 
 const stopped = ClaudeCode.createState();
 assert.strictEqual(ClaudeCode.handleExit(stopped, 143, true).text, "", "a stopped reply gets no error text");
+'
+}
+
+test_other_cli_agents_reply_through_the_same_handler() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "opencode and Antigravity events should become text, tool cards, usage and a session" '
+const oc = agentStream("opencode-cli", [
+    { type: "text", sessionID: "ses_1", part: { type: "text", text: "Let me look." } },
+    { type: "tool_use", sessionID: "ses_1", part: { id: "p1", tool: "read", state: { status: "completed", input: { filePath: "/a/b" }, output: "hello" } } },
+    { type: "step_finish", sessionID: "ses_1", part: { reason: "tool-calls", cost: 0, tokens: { input: 10, output: 2, cache: { read: 5 } } } },
+    { type: "text", sessionID: "ses_1", part: { type: "text", text: "Found it." } },
+    { type: "step_finish", sessionID: "ses_1", part: { reason: "stop", cost: 0, tokens: { input: 1, output: 3, cache: { read: 0 } } } }
+]).of("finished");
+assert.strictEqual(oc.length, 1, "a step that ends in tool calls does not finish the reply");
+assert.strictEqual(oc[0].reply.text, "Let me look.\n\nFound it.");
+assert.strictEqual(oc[0].reply.sessionId, "ses_1");
+assert.strictEqual(oc[0].reply.usage, "2 turns · 16 in / 5 out");
+assert.deepStrictEqual(oc[0].reply.tools.map(t => [t.name, t.summary, t.result, t.isError]), [["read", "/a/b", "hello", false]]);
+
+const step = s => ({ event: "step_update", step_update: s });
+const tool = { step_index: 2, step_type: "tool", tool_name: "run_command" };
+const params = { CommandLine: "touch x" };
+const agy = agentStream("antigravity-cli", [
+    { event: "init", conversation_id: "c1", init: {} },
+    step({ step_index: 1, step_type: "agent_response", state: "ACTIVE", text_delta: "Tr" }),
+    step({ step_index: 1, step_type: "agent_response", state: "DONE", text_delta: "ying.\n" }),
+    step(Object.assign({ state: "ACTIVE", tool_info: { parameters: params } }, tool)),
+    step(Object.assign({ state: "ERROR", tool_info: { parameters: params, error: { message: "Permission denied" } } }, tool)),
+    step({ step_index: 3, step_type: "agent_response", state: "ACTIVE", text_delta: "Blocked." }),
+    { event: "result", result: { status: "SUCCESS", response: "Trying.\nBlocked.", duration_seconds: 2, num_turns: 1, usage: { input_tokens: 9, cache_read_tokens: 3, output_tokens: 4 } } }
+]).of("finished")[0].reply;
+assert.strictEqual(agy.text, "Trying.\n\nBlocked.");
+assert.strictEqual(agy.sessionId, "c1");
+assert.ok(agy.usage.endsWith("1 turn · 12 in / 4 out"));
+assert.deepStrictEqual(agy.tools.map(t => [t.summary, t.result, t.isError]), [["touch x", "Permission denied", true]]);
+
+const failed = agentStream("opencode-cli", [{ type: "error", sessionID: "s", error: { message: "Model unavailable: a/b" } }]);
+assert.strictEqual(failed.of("finished")[0].reply.text, "Model unavailable: a/b");
+const missing = ClaudeCode.createState(CliAgents.agents["antigravity-cli"]);
+assert.ok(ClaudeCode.handleExit(missing, 127, false).text.includes("`agy` CLI installed"));
+'
+}
+
+test_usage_is_read_from_what_each_cli_reports() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "limits, resets and the context should come out alike for every provider" '
+const now = Date.parse("2026-12-30T12:00:00Z");
+const claude = Usage.parse("claude-code", JSON.stringify({ result: "Current session: 6% used · 40m of 5h · resets Dec 30, 4:40pm (America/Mexico_City)\nCurrent week (all models): 13% used · resets Jan 4, 5am (UTC)" }), now);
+assert.deepStrictEqual(claude.limits, [
+    { window: "5h", detail: "", used: 0.06, resets: "Dec 30, 4:40pm" },
+    { window: "week", detail: "", used: 0.13, resets: "Jan 4, 5am" }]);
+const agy = Usage.parse("antigravity-cli", JSON.stringify({ response: "Gemini Models\tFive Hour Limit Remaining\t75%\t2026-12-30T22:00:00Z\n" }), now);
+assert.deepStrictEqual(agy.limits, [{ window: "5h", detail: "Gemini", used: 0.25, resets: Date.parse("2026-12-30T22:00:00Z") }]);
+
+const line = resets => JSON.stringify({ timestamp: "2026-12-17T00:00:00Z", payload: {
+    info: { last_token_usage: { total_tokens: 50 }, model_context_window: 200 },
+    rate_limits: { primary: { used_percent: 77, window_minutes: 43200, resets_at: resets / 1000 }, secondary: null } } });
+const codex = Usage.parse("codex-cli", line(now + 1000) + "\n./a.jsonl:" + line(now), now);
+assert.deepStrictEqual(codex.limits, [{ window: 30, detail: "", used: 0.77, resets: now + 1000 }]);
+assert.deepStrictEqual(codex.context, { used: 50, max: 200 });
+assert.strictEqual(Usage.parse("codex-cli", line(now - 1000), now).limits[0].used, 0, "a window that reset is empty");
+assert.deepStrictEqual(Usage.parse("claude-code", "garbage", now).limits, []);
+assert.strictEqual(Usage.headline([], { used: 50, max: 200 }), 0.25);
+
+const ctx = stream([
+    { type: "assistant", message: { content: [], usage: { input_tokens: 1, cache_read_input_tokens: 20, output_tokens: 4 } } },
+    { type: "assistant", parent_tool_use_id: "a", message: { content: [], usage: { input_tokens: 900 } } },
+    { type: "result", result: "x", modelUsage: { m: { contextWindow: 100 } } }
+]).of("finished")[0].reply.context;
+assert.deepStrictEqual(ctx, { used: 25, max: 100 });
+'
+}
+
+test_other_cli_agents_cannot_write_or_run_commands() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "every run should carry the rules that keep the agent read-only" '
+const oc = CliAgents.replyCommand("opencode-cli", "- hi", "ses_1");
+const rules = JSON.parse(oc.find(a => a.startsWith("OPENCODE_CONFIG_CONTENT=")).replace(/^[^=]*=/, "")).permission;
+assert.strictEqual(rules["*"], "deny");
+assert.ok(!["bash", "shell", "edit", "write", "task"].some(t => t in rules));
+assert.ok(oc.includes("--standalone"), "a running opencode service would ignore the rules");
+assert.deepStrictEqual(oc.slice(-4), ["--session", "ses_1", "--", "- hi"]);
+
+const agy = CliAgents.replyCommand("antigravity-cli", "- hi", "c1");
+const deny = JSON.parse(agy[agy.indexOf("--settings") + 1]).permissions.deny;
+assert.ok(deny.includes("command(*)") && deny.includes("write_file(*)"));
+assert.deepStrictEqual(agy.slice(-3), ["--conversation", "c1", "--print=- hi"]);
+
+assert.ok(CliAgents.replyCommand("opencode-cli", "hi", "", "a/b").join(" ").includes(" --model a/b -- hi"));
+assert.ok(!CliAgents.replyCommand("antigravity-cli", "hi", "", "default").includes("--model"));
+assert.deepStrictEqual(CliAgents.parseModels("Fetching available models...\ndefault\tNeon (High)\nneon-low\tNeon (Low)\na/b\n"),
+    [{ id: "default", label: "default (Neon (High))" }, { id: "neon-low", label: "Neon (Low)" }, { id: "a/b", label: "a/b" }]);
+'
+}
+
+test_antigravity_totals_are_those_of_one_reply() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "a resumed conversation reports the totals of all its turns" '
+const st = CliAgents.createState();
+const feed = e => CliAgents.translate("antigravity-cli", st, JSON.stringify(e));
+feed({ event: "step_update", step_update: { step_type: "agent_response", state: "DONE", step_index: 6,
+    usage: { input_tokens: 20, cache_read_tokens: 5, output_tokens: 3 } } });
+const [r] = feed({ event: "result", result: { status: "SUCCESS", response: "ok", duration_seconds: 2365, num_turns: 3,
+    usage: { input_tokens: 900, cache_read_tokens: 90, output_tokens: 80 } } });
+assert.deepStrictEqual(r.usage, { input_tokens: 20, cache_read_input_tokens: 5, output_tokens: 3 });
+assert.ok(r.duration_ms < 60000 && r.num_turns === 1);
+'
+}
+
+test_each_mode_lifts_only_its_own_rules() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "an agent should only get what the mode of the chat allows" '
+const cmd = (p, mode) => CliAgents.replyCommand(p, "hi", "", "default", { mode });
+const run = (p, mode) => cmd(p, mode).join(" ");
+const rules = mode => JSON.parse(cmd("opencode-cli", mode).find(a => a.startsWith("OPENCODE_CONFIG_CONTENT=")).replace(/^[^=]*=/, "")).permission;
+const deny = mode => JSON.parse(cmd("antigravity-cli", mode)[cmd("antigravity-cli", mode).indexOf("--settings") + 1]).permissions.deny;
+
+for (const mode of ["default", "plan", "nonsense", undefined]) {
+    assert.ok(rules(mode)["*"] === "deny" && !("edit" in rules(mode)) && !("shell" in rules(mode)));
+    assert.ok(deny(mode).includes("write_file(*)") && deny(mode).includes("command(*)"));
+    assert.ok(run("codex-cli", mode).includes("--sandbox read-only"));
+    for (const p of ["opencode-cli", "antigravity-cli", "codex-cli"])
+        assert.strictEqual(run(p, mode).includes("Plan mode:"), mode === "plan");
+}
+
+assert.ok(rules("acceptEdits").edit === "allow" && !("shell" in rules("acceptEdits")));
+assert.ok(!deny("acceptEdits").includes("write_file(*)") && deny("acceptEdits").includes("command(*)"));
+assert.ok(deny("default").includes("write_file(*)"), "one reply must not change the next");
+
+assert.ok(run("opencode-cli", "auto").includes("--auto") && !run("opencode-cli", "auto").includes("OPENCODE_CONFIG_CONTENT="));
+assert.ok(run("antigravity-cli", "auto").includes("--mode auto") && !run("antigravity-cli", "auto").includes("deny"));
+assert.ok(run("codex-cli", "auto").includes("--sandbox workspace-write"));
+
+for (const p of ["opencode-cli", "antigravity-cli", "codex-cli"])
+    assert.ok(CliAgents.agents[p].modes.includes(CliAgents.agents[p].autoMode));
+assert.ok(run("antigravity-cli", "bypassPermissions").includes("--dangerously-skip-permissions"));
+assert.ok(!run("opencode-cli", "bypassPermissions").includes("--auto"), "a mode the agent lacks only reads");
+'
+}
+
+test_the_orchestrator_pair_is_sent_with_the_rules() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "each role should offer its own models and keep the read-only rules" '
+const models = CliAgents.parseModels("default\tOrchestrator (Neon)\ndefault:planner\tNeon (Low)\ndefault:executor\tHelium (Low)\n" +
+    "g-neon-low\tNeon (Low)\ng-helium-low\tHelium (Low)\ng-pro-orchestrator-neon\tOrchestrator (Neon)\nclaude-opus\tOpus\nclaude-sonnet\tSonnet\n");
+const ids = role => CliAgents.roleModels(models, role).map(m => m.id);
+assert.deepStrictEqual(ids("planner"), ["g-neon-low", "claude-opus"]);
+assert.deepStrictEqual(ids("executor"), ["g-neon-low", "g-helium-low", "claude-sonnet"]);
+assert.strictEqual(CliAgents.savedRoleModel(models, "planner"), "g-neon-low");
+assert.strictEqual(CliAgents.savedRoleModel(models, "executor"), "g-helium-low");
+assert.strictEqual(CliAgents.savedRoleModel([], "planner"), "");
+
+const pair = { planner: "claude-opus", executor: "g-helium-low" };
+const cmd = CliAgents.replyCommand("antigravity-cli", "hi", "", "g-pro-orchestrator-neon", { orchestrator: pair });
+const settings = JSON.parse(cmd[cmd.indexOf("--settings") + 1]);
+assert.deepStrictEqual(settings.orchestrator, pair);
+assert.ok(settings.permissions.deny.includes("write_file(*)"));
+assert.ok(!("orchestrator" in CliAgents.antigravitySettings), "one reply must not change the next");
+'
+}
+
+test_codex_tokens_are_those_of_one_reply() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "Codex reports the totals of the conversation, not of the reply" '
+const turn = (id, input, output) => {
+    const st = CliAgents.createState();
+    const feed = e => CliAgents.translate("codex-cli", st, JSON.stringify(e));
+    feed({ type: "thread.started", thread_id: id });
+    return feed({ type: "turn.completed", usage: { input_tokens: input, output_tokens: output } })[0].usage;
+};
+assert.deepStrictEqual(turn("a", 100, 5), { input_tokens: 100, output_tokens: 5 });
+CliAgents.replyCommand("codex-cli", "hi", "a", "default");
+assert.deepStrictEqual(turn("a", 250, 9), { input_tokens: 150, output_tokens: 4 });
+CliAgents.replyCommand("codex-cli", "hi", "old", "default");
+assert.strictEqual(turn("old", 900, 90), undefined, "the totals before a restart are not known");
+assert.deepStrictEqual(turn("old", 1000, 95), { input_tokens: 100, output_tokens: 5 });
 '
 }
 

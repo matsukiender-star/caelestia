@@ -2,14 +2,18 @@ import QtQuick
 import Quickshell.Io
 import qs.utils
 import "claudecode.js" as ClaudeCode
+import "cliagents.js" as CliAgents
 
 Process {
     id: root
 
     property string chatId
     property string msgId
+    // A provider from cliagents.js, or empty for Claude Code.
+    property string agent
     property bool stopped: false
-    readonly property var stream: ClaudeCode.createState()
+    readonly property var stream: ClaudeCode.createState(CliAgents.agents[agent])
+    readonly property var agentState: CliAgents.createState()
     property real startedAt: 0
     property int outputTokens: 0
     property bool toolRunning: false
@@ -48,7 +52,11 @@ Process {
     }
 
     stdout: SplitParser {
-        onRead: line => root.dispatch(ClaudeCode.handleLine(root.stream, line))
+        onRead: line => {
+            const lines = root.agent === "" ? [line] : CliAgents.translate(root.agent, root.agentState, line).map(e => JSON.stringify(e));
+            for (let i = 0; i < lines.length; i++)
+                root.dispatch(ClaudeCode.handleLine(root.stream, lines[i]));
+        }
     }
     stderr: SplitParser {
         onRead: line => {
@@ -56,7 +64,7 @@ Process {
             if (t === "")
                 return;
             root.stream.errAcc += t + "\n";
-            Logger.log("[ClaudeCode] " + t);
+            Logger.log("[" + (root.agent || "ClaudeCode") + "] " + t);
         }
     }
 

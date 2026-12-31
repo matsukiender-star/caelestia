@@ -183,6 +183,27 @@ QtObject {
             subPage: "ai"
         },
         {
+            label: qsTr("opencode CLI"),
+            description: qsTr("Uses the opencode CLI and its login; read-only unless the chat's mode says otherwise"),
+            section: qsTr("AI Assistant"),
+            pageIdx: 4,
+            subPage: "ai"
+        },
+        {
+            label: qsTr("Antigravity CLI"),
+            description: qsTr("Uses the agy CLI and its login; read-only unless the chat's mode says otherwise"),
+            section: qsTr("AI Assistant"),
+            pageIdx: 4,
+            subPage: "ai"
+        },
+        {
+            label: qsTr("Codex CLI"),
+            description: qsTr("Uses the codex CLI, its login and its model; read-only unless the chat's mode says otherwise"),
+            section: qsTr("AI Assistant"),
+            pageIdx: 4,
+            subPage: "ai"
+        },
+        {
             label: qsTr("Log in to selected account"),
             section: qsTr("AI Assistant"),
             pageIdx: 4,

@@ -19,6 +19,7 @@ import qs.utils
 import "ai"
 import "ai/attachments.js" as AttachmentPaths
 import "ai/claudecode.js" as ClaudeCode
+import "ai/cliagents.js" as CliAgents
 
 Item {
     id: root
@@ -48,11 +49,13 @@ Item {
             fetchOpenaiCompatModels(provider);
         else if (isClaude)
             fetchClaudeModels();
+        fetchCliModels();
     }
 
     onVisibleChanged: {
         if (visible) {
             refreshAllModels();
+            usageRing.refresh();
             if (savedContentY >= 0) {
                 Qt.callLater(function() { listView.contentY = savedContentY; });
             }
@@ -67,6 +70,7 @@ Item {
         fetchOllamaModels();
         fetchClaudeCodeModels();
         fetchClaudeModels();
+        fetchCliModels();
         const compat = root.openaiCompatProviders;
         for (var i = 0; i < compat.length; i++) {
             if (providerList.indexOf(compat[i]) !== -1)
@@ -183,6 +187,67 @@ Item {
 
     readonly property bool isClaudeCode: provider === "claude-code"
 
+    // Another command-line agent; its runs share Claude Code's machinery.
+    readonly property bool isCliAgent: CliAgents.isAgent(provider)
+
+    readonly property bool usesCli: isClaudeCode || isCliAgent
+
+    // What each CLI offers, by provider: [{ id, label }].
+    property var cliModels: ({})
+
+    // The models picked here, by provider, or "provider:role" for the two of
+    // Antigravity's Orchestrator.
+    readonly property var cliChoices: {
+        try {
+            return JSON.parse(GlobalConfig.ai.cliAgentModelsJson) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    readonly property string cliModel: cliChoices[provider] || "default"
+
+    readonly property bool usesOrchestrator: provider === "antigravity-cli" && /orchestrator/i.test(modelLabel(cliModel))
+
+    function setCliChoice(key, id) {
+        GlobalConfig.ai.cliAgentModelsJson = JSON.stringify(Object.assign({}, cliChoices, { [key]: id }));
+    }
+
+    function orchestratorModel(role) {
+        return cliChoices[provider + ":" + role] || CliAgents.savedRoleModel(cliModels[provider] || [], role);
+    }
+
+    // Both roles or none: the CLI resets the one that is missing.
+    function orchestratorPair() {
+        const planner = orchestratorModel("planner");
+        const executor = orchestratorModel("executor");
+        return usesOrchestrator && planner && executor ? { planner, executor } : undefined;
+    }
+
+    // Asked once per provider: starting these CLIs is slow, and two opencode
+    // servers starting together can block the one that answers the chat.
+    function fetchCliModels() {
+        if (!CliAgents.isAgent(provider) || cliModels[provider])
+            return;
+        cliModels = Object.assign({}, cliModels, { [provider]: CliAgents.parseModels("") });
+        cliModelsProcess.createObject(root, {
+            "agent": provider,
+            "command": CliAgents.modelsCommand(provider)
+        }).running = true;
+    }
+
+    function applyCliModels(agent, text) {
+        const models = CliAgents.parseModels(text);
+        // Without a list, the next opening of the panel asks again.
+        cliModels = Object.assign({}, cliModels, { [agent]: models.length > 1 ? models : undefined });
+    }
+
+    function modelLabel(id) {
+        if (!isCliAgent)
+            return id;
+        return (cliModels[provider] || []).find(m => m.id === id)?.label ?? id;
+    }
+
     property var claudeCodeRuns: ({})
 
     readonly property var currentClaudeCodeProc: claudeCodeRuns[currentChatId] ?? null
@@ -201,7 +266,26 @@ Item {
         return GlobalConfig.ai.claudeCodeSkipPermissions ? "bypassPermissions" : "default";
     }
 
+    // The other CLIs' modes in this chat, by provider.
+    readonly property var cliModes: chatStore.currentProp("cliModes") || ({})
+
+    readonly property var permissionModes: isCliAgent ? CliAgents.agents[provider].modes : claudeCodePermissionModes
+
+    readonly property string permissionMode: isCliAgent ? cliModes[provider] || "default" : ClaudeCode.effectivePermissionMode(claudeCodePermissionMode, GlobalConfig.ai.claudeCodeSkipPermissions)
+
+    // What the Auto button turns on.
+    readonly property string autoMode: isCliAgent ? CliAgents.agents[provider].autoMode : "auto"
+
+    function setPermissionMode(mode) {
+        if (isCliAgent)
+            chatStore.setChatProps(currentChatId, { "cliModes": Object.assign({}, cliModes, { [provider]: mode }) });
+        else
+            setClaudeCodePermissionMode(mode);
+    }
+
     function permissionModeLabel(mode) {
+        if (mode === "default" && isCliAgent)
+            return qsTr("Read-only");
         switch (mode) {
         case "bypassPermissions": return qsTr("Bypass");
         case "acceptEdits": return qsTr("Accept edits");
@@ -218,7 +302,7 @@ Item {
             return;
         // The old session lives under the previous directory's project, so --resume
         // would fail; the next send seeds a fresh session with the transcript instead.
-        chatStore.setChatProps(currentChatId, { "claudeCodeCwd": dir, "claudeCodeSessionId": "" });
+        chatStore.setChatProps(currentChatId, { "claudeCodeCwd": dir, "claudeCodeSessionId": "", "cliSession": null, "contextUsage": null });
     }
 
     function setClaudeCodePermissionMode(mode) {
@@ -290,14 +374,14 @@ Item {
     Timer {
         interval: 1000
         repeat: true
-        running: root.isClaudeCode && root.isTyping && root.claudeCodeStartedAt > 0
+        running: root.usesCli && root.isTyping && root.claudeCodeStartedAt > 0
         onTriggered: root.claudeCodeElapsed = Math.floor((Date.now() - root.claudeCodeStartedAt) / 1000)
     }
 
     Timer {
         interval: 4000
         repeat: true
-        running: root.isClaudeCode && root.isTyping && !root.claudeCodeToolRunning
+        running: root.usesCli && root.isTyping && !root.claudeCodeToolRunning
         onTriggered: root.currentActionText = root.randomThinkingVerb()
     }
 
@@ -590,6 +674,8 @@ Item {
     function activeModel() {
         if (isClaudeCode)
             return GlobalConfig.ai.defaultClaudeCodeModel || "default";
+        if (isCliAgent)
+            return cliModel;
         if (isClaude)
             return GlobalConfig.ai.defaultClaudeModel || root.claudeModelsList[0] || "";
         if (isOpenaiCompat)
@@ -632,6 +718,12 @@ Item {
             l.push("opencode-go");
         if (GlobalConfig.ai.enableCheaperInference)
             l.push("cheaperinference");
+        if (GlobalConfig.ai.enableOpencodeCli)
+            l.push("opencode-cli");
+        if (GlobalConfig.ai.enableAntigravityCli)
+            l.push("antigravity-cli");
+        if (GlobalConfig.ai.enableCodexCli)
+            l.push("codex-cli");
         if (l.length === 0)
             l.push("ollama");
         return l;
@@ -654,6 +746,8 @@ Item {
             return "opencode Go";
         if (p === "cheaperinference")
             return "Cheaper Inference";
+        if (CliAgents.isAgent(p))
+            return CliAgents.agents[p].name;
         return "Ollama";
     }
 
@@ -933,6 +1027,29 @@ Item {
                 claudeCodeRuns[chatIds[i]].stop();
     }
 
+    function sendCliAgent(promptText) {
+        claudeCodeElapsed = 0;
+        currentActionText = randomThinkingVerb();
+        const reply = startReply();
+        const chat = chatStore.session(reply.chatId);
+
+        // Another provider's session cannot be resumed; seed a fresh one with the transcript.
+        const saved = chat.cliSession;
+        const sid = saved && saved.provider === provider ? saved.id : "";
+        const prompt = sid === "" ? ClaudeCode.transcript(chat.messages) || promptText : promptText;
+
+        launchCli({
+            "chatId": reply.chatId,
+            "msgId": reply.msgId,
+            "agent": provider,
+            "workingDirectory": claudeCodeCwd(),
+            "command": CliAgents.replyCommand(provider, prompt, sid, cliModel, {
+                "mode": permissionMode,
+                "orchestrator": orchestratorPair()
+            })
+        });
+    }
+
     function setClaudeCodeRun(chatId, proc) {
         var runs = Object.assign({}, claudeCodeRuns);
         if (proc)
@@ -978,11 +1095,14 @@ Item {
         var configDir = activeClaudeConfigDir();
         if (configDir !== "")
             props.environment = { "CLAUDE_CONFIG_DIR": configDir };
+        launchCli(props);
+    }
 
+    function launchCli(props) {
         var proc = claudeCodeSessionComponent.createObject(root, props);
         if (!proc) {
-            chatStore.update(reply.chatId, reply.msgId, {
-                "text": "⚠️ Failed to launch Claude Code: " + claudeCodeSessionComponent.errorString(),
+            chatStore.update(props.chatId, props.msgId, {
+                "text": "⚠️ Failed to launch " + providerLabel(props.agent || "claude-code") + ": " + claudeCodeSessionComponent.errorString(),
                 "isFinished": true
             });
             isTyping = false;
@@ -991,7 +1111,7 @@ Item {
             return;
         }
         proc.startedAt = Date.now();
-        setClaudeCodeRun(reply.chatId, proc);
+        setClaudeCodeRun(props.chatId, proc);
         proc.running = true;
     }
 
@@ -1048,7 +1168,13 @@ Item {
         var text = reply.text;
         if (text === "" && reply.tools.length === 0)
             text = proc.stopped ? qsTr("(stopped)") : "(no output)";
-        setClaudeCodeSession(proc.chatId, reply.sessionId);
+        if (proc.agent === "")
+            setClaudeCodeSession(proc.chatId, reply.sessionId);
+        else if (reply.sessionId)
+            chatStore.setChatProps(proc.chatId, { "cliSession": { "provider": proc.agent, "id": reply.sessionId } });
+        if (reply.context)
+            chatStore.setChatProps(proc.chatId, { "contextUsage": Object.assign({ "provider": proc.agent || "claude-code" }, reply.context) });
+        usageRing.refresh();
         chatStore.update(proc.chatId, proc.msgId, {
             "text": text,
             "toolsJson": reply.tools.length > 0 ? JSON.stringify(reply.tools) : "",
@@ -1314,7 +1440,8 @@ Item {
         leaveChat();
         chatStore.newChat({
             "claudeCodeCwd": claudeCodeChatCwd,
-            "claudeCodePermissionMode": claudeCodePermissionMode
+            "claudeCodePermissionMode": claudeCodePermissionMode,
+            "cliModes": cliModes
         });
         enterChat();
         attachments.take();
@@ -1400,6 +1527,12 @@ Item {
 
         if (root.isClaudeCode) {
             root.generateClaudeCodeTitleAsync(chatId, firstMessage);
+            return;
+        }
+
+        // Asking these for a title would cost a whole agent run.
+        if (root.isCliAgent) {
+            root.applyGeneratedTitle(chatId, firstMessage);
             return;
         }
 
@@ -1563,6 +1696,11 @@ Item {
 
         if (root.isClaudeCode) {
             root.sendClaudeCode(ClaudeCode.withAttachmentList(promptText, attachmentPaths), attachmentPaths);
+            return;
+        }
+
+        if (root.isCliAgent) {
+            root.sendCliAgent(promptText);
             return;
         }
 
@@ -2101,12 +2239,22 @@ Item {
                  verticalPadding: 4
                  Layout.preferredWidth: implicitWidth
 
-                 active: menuItems.find(m => m.modelData === root.activeModel()) ?? menuItems[0] ?? null
+                 // Picking an item assigns active, so its onClicked restores the binding. Bound
+                 // from here: a binding made in the item would die with it.
+                 readonly property MenuItem chosen: menuItems.find(m => m.modelData === root.activeModel()) ?? menuItems[0] ?? null
+
+                 function followChosen(): void {
+                     active = Qt.binding(() => chosen);
+                 }
+
+                 active: chosen
                  menu.onItemSelected: item => {
                      if (root.isClaudeCode) {
                          GlobalConfig.ai.defaultClaudeCodeModel = item.modelData;
                          GlobalConfig.ai.claudeCodeEffort = "default";
-                     } else if (root.isClaude)
+                     } else if (root.isCliAgent)
+                         root.setCliChoice(root.provider, item.modelData);
+                     else if (root.isClaude)
                          GlobalConfig.ai.defaultClaudeModel = item.modelData;
                      else if (root.isOpenaiCompat)
                          GlobalConfig.ai[root.defaultModelField(root.provider)] = item.modelData;
@@ -2126,6 +2274,8 @@ Item {
                      model: {
                          if (root.isClaudeCode)
                              return root.claudeCodeModelsList;
+                         if (root.isCliAgent)
+                             return Array.from(new Set((root.cliModels[root.provider] || CliAgents.parseModels("")).map(m => m.id).filter(id => !id.startsWith("default:")).concat(root.cliModel)));
                          if (root.isClaude)
                              return root.claudeModelsList;
                          if (root.isOpenaiCompat)
@@ -2136,7 +2286,43 @@ Item {
                      delegate: MenuItem {
                          required property string modelData
 
-                         text: modelData
+                         text: root.modelLabel(modelData)
+                         onClicked: modelSelector.followChosen()
+                     }
+                 }
+             }
+
+             Repeater {
+                 model: root.usesOrchestrator ? ["planner", "executor"] : []
+
+                 SplitButton {
+                     id: roleSelector
+
+                     required property string modelData
+
+                     type: SplitButton.Tonal
+                     verticalPadding: 4
+
+                     active: menuItems.find(m => m.modelData === root.orchestratorModel(modelData)) ?? null
+                     menu.onItemSelected: item => root.setCliChoice(root.provider + ":" + modelData, item.modelData)
+
+                     menuItems: roleVariants.instances
+
+                     fallbackIcon: modelData === "planner" ? "architecture" : "construction"
+                     fallbackText: modelData === "planner" ? qsTr("Planner") : qsTr("Executor")
+                     stateLayer.disabled: true
+
+                     Variants {
+                         id: roleVariants
+
+                         model: CliAgents.roleModels(root.cliModels[root.provider] || [], roleSelector.modelData).map(m => m.id)
+
+                         delegate: MenuItem {
+                             required property string modelData
+
+                             icon: roleSelector.fallbackIcon
+                             text: root.modelLabel(modelData)
+                         }
                      }
                  }
              }
@@ -2208,10 +2394,16 @@ Item {
 
                  type: SplitButton.Tonal
                  verticalPadding: 4
-                 visible: root.isClaudeCode
+                 visible: root.usesCli
 
-                 active: menuItems.find(m => m.modelData === ClaudeCode.effectivePermissionMode(root.claudeCodePermissionMode, GlobalConfig.ai.claudeCodeSkipPermissions)) ?? menuItems[0] ?? null
-                 menu.onItemSelected: item => root.setClaudeCodePermissionMode(item.modelData)
+                 readonly property MenuItem chosen: menuItems.find(m => m.modelData === root.permissionMode) ?? menuItems[0] ?? null
+
+                 function followChosen(): void {
+                     active = Qt.binding(() => chosen);
+                 }
+
+                 active: chosen
+                 menu.onItemSelected: item => root.setPermissionMode(item.modelData)
 
                  menuItems: permissionVariants.instances
 
@@ -2222,20 +2414,33 @@ Item {
                  Variants {
                      id: permissionVariants
 
-                     model: root.claudeCodePermissionModes
+                     model: root.permissionModes
 
                      delegate: MenuItem {
                          required property string modelData
 
                          text: root.permissionModeLabel(modelData)
+                         onClicked: permissionSelector.followChosen()
                      }
                  }
+             }
+
+             IconTextButton {
+                 visible: root.usesCli
+                 implicitHeight: providerSelector.height
+                 type: IconTextButton.Tonal
+                 isToggle: true
+                 checked: root.permissionMode === root.autoMode
+                 icon: "bolt"
+                 text: qsTr("Auto")
+                 accessibleName: qsTr("Auto mode: edit files and run commands without asking")
+                 onClicked: root.setPermissionMode(root.permissionMode === root.autoMode ? "default" : root.autoMode)
              }
 
              StyledRect {
                  id: cwdButton
 
-                 visible: root.isClaudeCode
+                 visible: root.usesCli
                  implicitWidth: Math.min(cwdRow.implicitWidth + Tokens.padding.medium * 2, 220)
                  implicitHeight: permissionSelector.height
                  radius: Tokens.rounding.full
@@ -2274,7 +2479,7 @@ Item {
                      id: cwdDialog
 
                      selectFolder: true
-                     title: qsTr("Claude Code working directory")
+                     title: qsTr("Working directory")
                      onAccepted: path => root.setClaudeCodeCwd(path)
                  }
              }
@@ -2300,6 +2505,30 @@ Item {
                  }
              }
 
+
+             UsageRing {
+                 id: usageRing
+
+                 readonly property var saved: chatStore.currentProp("contextUsage")
+                 readonly property var session: chatStore.currentProp("cliSession")
+
+                 visible: root.usesCli
+                 implicitHeight: providerSelector.height
+                 provider: root.provider
+                 options: ({
+                     "bin": root.claudeCodeBinPath(),
+                     "launcher": CliAgents.launcher,
+                     "sessionId": session?.provider === root.provider ? session.id : ""
+                 })
+                 environment: root.isClaudeCode && root.activeClaudeConfigDir() !== "" ? ({ "CLAUDE_CONFIG_DIR": root.activeClaudeConfigDir() }) : ({})
+                 chatContext: saved?.provider === root.provider ? saved : null
+             }
+
+             UsageCard {
+                 ring: usageRing
+                 visible: usageRing.visible && usageRing.open
+                 width: selectorRow.width
+             }
          }
 
          Item {
@@ -2379,7 +2608,7 @@ Item {
                          Item {
                              id: statusFooter
 
-                             readonly property bool shown: isThinking || (root.isClaudeCode && root.isTyping)
+                             readonly property bool shown: isThinking || (root.usesCli && root.isTyping)
                              readonly property real maxBubbleWidth: listView.width * 0.85
                              readonly property real naturalWidth: footerCol.implicitWidth + Tokens.padding.medium * 2 + 8
                              property real stableWidth: 0
@@ -2420,7 +2649,7 @@ Item {
                                          spacing: Tokens.spacing.small
 
                                          LoadingIndicator {
-                                             visible: !root.isClaudeCode
+                                             visible: !root.usesCli
                                              width: 20
                                              height: 20
                                              color: Colours.palette.m3primary
@@ -2432,7 +2661,7 @@ Item {
                                              readonly property var frames: ["·", "✢", "✳", "✶", "✻", "✽", "✻", "✶", "✳", "✢"]
                                              property int frame: 0
 
-                                             visible: root.isClaudeCode
+                                             visible: root.usesCli
                                              width: 20
                                              height: 20
                                              horizontalAlignment: Text.AlignHCenter
@@ -2543,7 +2772,7 @@ Item {
                                          }
                                      }
                                      StyledText {
-                                         visible: root.isClaudeCode && root.isTyping
+                                         visible: root.usesCli && root.isTyping
                                          width: Math.min(implicitWidth, statusFooter.maxBubbleWidth - Tokens.padding.medium * 2 - 8)
                                          leftPadding: 20 + Tokens.spacing.small
                                          text: root.formatElapsed(root.claudeCodeElapsed)
@@ -3073,6 +3302,21 @@ Item {
                  }
              }
          }
+    }
+
+    Component {
+        id: cliModelsProcess
+
+        Process {
+            id: modelsProc
+
+            property string agent
+
+            stdout: StdioCollector {
+                onStreamFinished: root.applyCliModels(modelsProc.agent, text)
+            }
+            onExited: modelsProc.destroy()
+        }
     }
 
     Component {

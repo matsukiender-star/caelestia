@@ -631,6 +631,30 @@ exit $status`]
                 checked: GlobalConfig.ai.enableCheaperInference
                 onToggled: GlobalConfig.ai.enableCheaperInference = checked
             }
+
+            ToggleRow {
+                text: qsTr("opencode CLI")
+                subtext: qsTr("Uses the opencode CLI and its login; read-only unless the chat's mode says otherwise")
+                reset: ({ node: GlobalConfig.ai, setting: "enableOpencodeCli" })
+                checked: GlobalConfig.ai.enableOpencodeCli
+                onToggled: GlobalConfig.ai.enableOpencodeCli = checked
+            }
+
+            ToggleRow {
+                text: qsTr("Antigravity CLI")
+                subtext: qsTr("Uses the agy CLI and its login; read-only unless the chat's mode says otherwise")
+                reset: ({ node: GlobalConfig.ai, setting: "enableAntigravityCli" })
+                checked: GlobalConfig.ai.enableAntigravityCli
+                onToggled: GlobalConfig.ai.enableAntigravityCli = checked
+            }
+
+            ToggleRow {
+                text: qsTr("Codex CLI")
+                subtext: qsTr("Uses the codex CLI, its login and its model; read-only unless the chat's mode says otherwise")
+                reset: ({ node: GlobalConfig.ai, setting: "enableCodexCli" })
+                checked: GlobalConfig.ai.enableCodexCli
+                onToggled: GlobalConfig.ai.enableCodexCli = checked
+            }
         }
 
         SettingsSection {
