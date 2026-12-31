@@ -59,6 +59,7 @@ qml_module(caelestia-services
         weather.hpp
         lyriccandidate.cpp
         lyrics.cpp
+        lyricsproviders.cpp
         lyricslrc.cpp
         lyricsromanization.cpp
         sessionmanager.cpp
@@ -118,6 +119,11 @@ qml_module(caelestia-services
         screenedges.cpp
         screenedges.hpp
         NmQt.cpp
+        NmQtProfiles.cpp
+        NmQtVpn.cpp
+        NmQtWired.cpp
+        nmqtlookup.cpp
+        nmqtlookup.hpp
         NmQt.hpp
         HotspotController.cpp
         HotspotController.hpp
