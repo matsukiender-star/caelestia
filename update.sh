@@ -385,7 +385,7 @@ SAFE_MODE=0
 if [[ -e "$SAFE_MODE_FLAG" ]]; then
     SAFE_MODE=1
 fi
-CRASHREPORT_URL="https://github.com/caelestia-kde/caelestia/issues/new?template=crash.yml"
+CRASHREPORT_URL="https://github.com/matsukiender-star/caelestia/issues/new?template=crash.yml"
 
 if [[ -x "$RESTART_SCRIPT" ]] && bash "$RESTART_SCRIPT" 2>/dev/null; then
     :

@@ -66,7 +66,7 @@ export QS_DROP_EXPENSIVE_FONTS=1
 # Quickshell's crash handler stays on: its report dialog and crash folder are what the
 # recovery flow reads, and the URL points the dialog at our crash template rather than
 # Quickshell's own tracker.
-export QS_CRASHREPORT_URL="https://github.com/caelestia-kde/caelestia/issues/new?template=crash.yml"
+export QS_CRASHREPORT_URL="https://github.com/matsukiender-star/caelestia/issues/new?template=crash.yml"
 export QSG_RENDER_LOOP=threaded
 # Quickshell allocates with jemalloc, which gives every few threads an arena of their own.
 # The shell has close to a hundred, nearly all idle, and each arena sits on what it freed:

@@ -66,7 +66,7 @@ Singleton {
     readonly property int crashLoopCount: 2
     readonly property int crashLoopWindowSeconds: 900
 
-    readonly property string issueUrl: "https://github.com/caelestia-kde/caelestia/issues/new?template=crash.yml"
+    readonly property string issueUrl: "https://github.com/matsukiender-star/caelestia/issues/new?template=crash.yml"
     readonly property var lastCrashFolder: root.crashFolders.length > 0 ? root.crashFolders[0] : null
 
     readonly property bool safeMode: PluginLoader.safeMode
