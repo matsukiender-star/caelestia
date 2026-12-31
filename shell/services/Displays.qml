@@ -87,7 +87,7 @@ Singleton {
         return !!output && root.primary?.name === output.name;
     }
 
-    function positionFor(output: var): point {
+    function positionFor(output: var): var {
         const pos = output?.pos;
         if (!pos || pos.x === undefined || pos.y === undefined)
             return null;
