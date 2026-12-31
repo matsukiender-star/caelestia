@@ -160,7 +160,7 @@ test_verify_release_artifacts_rejects_corrupt_artifact() {
     tmp="$(new_tmpdir)"
     make_artifact_bundle "$tmp/dist"
     printf 'tampered\n' > "$tmp/dist/caelestia-kde-x86_64-qt6.10.tar.gz"
-    out="$(bash "$VERIFY" "$tmp/dist" 2>&1)"; status=$?
+    out="$(LC_ALL=C bash "$VERIFY" "$tmp/dist" 2>&1)"; status=$?
     assert_status 1 "$status" "a corrupt artifact should fail verification"
     assert_contains "$out" "FAILED" "sha256sum should report the mismatch"
 }

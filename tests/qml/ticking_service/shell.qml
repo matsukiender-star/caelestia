@@ -20,7 +20,7 @@ ShellRoot {
         running: Memory.total > 1
         onTriggered: {
             if (state.reloads === 2) {
-                console.log("Resource polling survived two reloads");
+                console.info("Resource polling survived two reloads");
                 Qt.quit();
                 return;
             }
