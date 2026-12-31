@@ -48,6 +48,8 @@ public:
 
     QString deviceName() const { return m_deviceName; }
 
+    QString pinCode() const { return m_crypto.pinCode(); }
+
 signals:
     void stateChanged(State newState);
     void transferRequested(const QString& fileName, qint64 fileSize);

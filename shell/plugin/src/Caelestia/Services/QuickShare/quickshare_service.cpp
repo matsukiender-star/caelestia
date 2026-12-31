@@ -296,13 +296,18 @@ void QuickShareService::onNewConnection() {
 
     connect(connection, &QuickShareConnection::transferRequested, this,
         [this, connection](const QString& fileName, qint64 fileSize) {
+            // The prompt answers one request, from the question to the end of its file.
+            // Another peer must not change what "Accept" means, nor the code beside it.
+            if (m_pendingIncomingRequest) {
+                qWarning() << u"QuickShareService: declining a request; another one is pending"_s;
+                connection->rejectTransfer();
+                connection->cancel();
+                return;
+            }
             m_pendingIncomingRequest = connection;
+            emit incomingTransferPinReady(connection->pinCode());
             emit incomingTransferRequested(deviceLabel(connection), fileName, fileSize);
         });
-
-    connect(connection, &QuickShareConnection::pinCodeReady, this, [this](const QString& pinCode) {
-        emit incomingTransferPinReady(pinCode);
-    });
 
     connect(connection, &QuickShareConnection::transferFinished, this, [this, connection](bool success) {
         if (m_pendingIncomingRequest == connection) {
@@ -310,9 +315,9 @@ void QuickShareService::onNewConnection() {
             if (success)
                 appendHistoryEntry(u"received"_s, connection->incomingFileName(), connection->incomingFilePath(),
                     deviceLabel(connection));
+            emit incomingTransferFinished(success);
         }
 
-        emit incomingTransferFinished(success);
         retire(connection);
     });
 
