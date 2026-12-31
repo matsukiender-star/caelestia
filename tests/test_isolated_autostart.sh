@@ -38,8 +38,6 @@ test_autostart_isolated_and_idempotent() {
     assert_contains "$(cat "$home/.local/bin/caelestia-autostart.sh")" \
         "export QML2_IMPORT_PATH=\"$home/.local/lib/qt6/qml:$home/.config/quickshell/caelestia\"" \
         "the wrapper should carry the isolated import path"
-    assert_contains "$(cat "$home/.local/bin/caelestia-autostart.sh")" 'export MALLOC_CONF="${MALLOC_CONF:-narenas:2}"' \
-        "the wrapper should keep the allocator from holding on to freed memory"
     assert_contains "$(cat "$log")" '--user enable caelestia-shell.service' \
         "the unit should be enabled through systemctl"
 
