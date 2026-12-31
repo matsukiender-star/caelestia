@@ -399,41 +399,46 @@ QString KWinWorkspaceState::resolveDesktopUuid(const QString& id) const {
 void KWinWorkspaceState::switchTo(const QString& id, const QString& output) {
     const QString targetUuid = resolveDesktopUuid(id);
 
-    if (!targetUuid.isEmpty()) {
-        if (!output.isEmpty()) {
-            if (m_perOutputSwitchAvailable == -1) {
-                QDBusMessage probe = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
-                    QStringLiteral("/Caelestia/Workspaces"), QStringLiteral("org.freedesktop.DBus.Introspectable"),
-                    QStringLiteral("Introspect"));
-                const QDBusMessage reply = QDBusConnection::sessionBus().call(probe, QDBus::Block, 1000);
-                m_perOutputSwitchAvailable =
-                    (reply.type() == QDBusMessage::ReplyMessage &&
-                        reply.arguments().value(0).toString().contains(QStringLiteral("SetDesktop")))
-                        ? 1
-                        : 0;
-                if (!m_perOutputSwitchAvailable) {
-                    qWarning() << "KWinWorkspaceState: workspace-tracker effect has no SetDesktop; "
-                                  "falling back to switching the active output's desktop";
-                }
-            }
-
-            if (m_perOutputSwitchAvailable == 1) {
-                QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
-                    QStringLiteral("/Caelestia/Workspaces"), QStringLiteral("org.caelestia.Workspaces"),
-                    QStringLiteral("SetDesktop"));
-                msg << output << indexForId(targetUuid);
-                QDBusConnection::sessionBus().call(msg, QDBus::NoBlock);
-                return;
-            }
-        }
-
-        QDBusMessage msg =
-            QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/VirtualDesktopManager"),
-                QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Set"));
-        msg << QStringLiteral("org.kde.KWin.VirtualDesktopManager") << QStringLiteral("current")
-            << QVariant::fromValue(QDBusVariant(targetUuid));
-        QDBusConnection::sessionBus().call(msg, QDBus::NoBlock);
+    if (targetUuid.isEmpty())
+        return;
+    if (output.isEmpty()) {
+        switchEverywhere(targetUuid);
+        return;
     }
+
+    QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
+        QStringLiteral("/Caelestia/Workspaces"), QStringLiteral("org.caelestia.Workspaces"),
+        QStringLiteral("SetDesktop"));
+    msg << output << indexForId(targetUuid);
+    auto* const watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(msg), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, targetUuid](QDBusPendingCallWatcher* call) {
+        call->deleteLater();
+        if (!call->isError())
+            return;
+        // The effect comes and goes with KWin, so this is asked on every switch. A timeout
+        // does not say the switch did not happen, so only a missing effect falls back.
+        switch (call->error().type()) {
+        case QDBusError::UnknownObject:
+        case QDBusError::UnknownInterface:
+        case QDBusError::UnknownMethod:
+            qWarning() << "KWinWorkspaceState: the workspace-tracker effect is not loaded; "
+                          "switching the active output's desktop";
+            switchEverywhere(targetUuid);
+            break;
+        default:
+            qWarning() << "KWinWorkspaceState: SetDesktop failed:" << call->error().message();
+        }
+    });
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+}
+
+void KWinWorkspaceState::switchEverywhere(const QString& uuid) {
+    QDBusMessage msg =
+        QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/VirtualDesktopManager"),
+            QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Set"));
+    msg << QStringLiteral("org.kde.KWin.VirtualDesktopManager") << QStringLiteral("current")
+        << QVariant::fromValue(QDBusVariant(uuid));
+    QDBusConnection::sessionBus().call(msg, QDBus::NoBlock);
 }
 
 void KWinWorkspaceState::setDesktop(int desktopId) {

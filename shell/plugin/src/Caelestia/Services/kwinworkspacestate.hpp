@@ -87,6 +87,7 @@ private slots:
 
 private:
     void fetchInitialState();
+    void switchEverywhere(const QString& uuid);
     void updateActiveId();
     void setupTrackerServer();
     void updateShowingDesktop(bool showing);
@@ -98,7 +99,6 @@ private:
     QString m_currentUuid;
     int m_activeId = 0;
     QVariantMap m_activeByOutput;
-    int m_perOutputSwitchAvailable = -1;
     uint m_rows = 1;
     double m_swipeOffset = 0.0;
     QVariantMap m_swipeOffsetByOutput;
