@@ -4,10 +4,8 @@ import "../../background"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Bluetooth
 import Caelestia.Components
 import Caelestia.Config
-import Caelestia.Services.QuickShare
 import qs.components
 import qs.components.controls
 import qs.services

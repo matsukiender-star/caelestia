@@ -3,11 +3,7 @@ pragma ComponentBehavior: Bound
 import "./appmenu"
 import "appmenu/openApps.js" as OpenApps
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Widgets
-import Caelestia
 import Caelestia.Config
 import Caelestia.Port
 import qs.components

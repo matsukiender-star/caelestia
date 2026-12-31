@@ -1,7 +1,6 @@
 pragma Singleton
 
 import QtQuick
-import Caelestia.Services
 import Caelestia.Port
 
 QtObject {

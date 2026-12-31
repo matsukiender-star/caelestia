@@ -4,7 +4,6 @@ import QtQuick
 import QtCore
 import Quickshell
 import Quickshell.Io
-import Caelestia
 import Caelestia.Config
 import Caelestia.Models
 import Caelestia.Port

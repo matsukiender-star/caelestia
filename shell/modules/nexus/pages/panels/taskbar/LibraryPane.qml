@@ -112,12 +112,23 @@ ColumnLayout {
     spacing: Tokens.spacing.medium
 
     Connections {
-        target: root.libraryModel
+        function onCountChanged(): void {
+            root.modelRev++;
+        }
 
-        onCountChanged: root.modelRev++
-        onRowsInserted: root.modelRev++
-        onRowsRemoved: root.modelRev++
-        onModelReset: root.modelRev++
+        function onRowsInserted(): void {
+            root.modelRev++;
+        }
+
+        function onRowsRemoved(): void {
+            root.modelRev++;
+        }
+
+        function onModelReset(): void {
+            root.modelRev++;
+        }
+
+        target: root.libraryModel
     }
 
     RowLayout {

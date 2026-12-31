@@ -2,10 +2,8 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtCore
 import Quickshell
 import Quickshell.Io
-import Caelestia
 import Caelestia.Config
 import qs.services
 import "../modules/nexus/common/updateModel.js" as UpdateModel

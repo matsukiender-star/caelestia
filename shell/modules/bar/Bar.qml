@@ -8,10 +8,8 @@ import "../../services/barscroll.js" as BarScroll
 import QtQuick
 import QtQuick.Window
 import Quickshell
-import Quickshell.Services.UPower
 import Caelestia.Config
 import Caelestia.Port
-import Caelestia.Services
 import qs.components
 import qs.services
 import qs.utils

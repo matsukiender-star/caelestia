@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import "components/workspaces" as WsComponents
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Caelestia.Config
 import Caelestia.Port
 import qs.components

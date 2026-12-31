@@ -1,11 +1,9 @@
 pragma Singleton
 
 import QtQuick
-import QtCore
 import Quickshell
 import Quickshell.Io
 import Caelestia
-import Caelestia.Services
 import "../modules/nexus/common/PluginManifest.js" as Manifest
 
 Item {

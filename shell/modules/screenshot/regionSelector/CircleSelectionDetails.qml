@@ -1,7 +1,6 @@
 import ".."
 import QtQuick
 import QtQuick.Shapes
-import Quickshell
 
 Item {
     id: root

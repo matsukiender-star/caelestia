@@ -6,7 +6,6 @@ import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
-import Caelestia.Models
 import qs.components
 import qs.components.containers
 import qs.components.controls

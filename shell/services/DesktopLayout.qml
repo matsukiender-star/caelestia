@@ -3,7 +3,6 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Caelestia.Config
 import "../modules/background/desktopicons/LayoutEngine.js" as Engine
 import qs.utils
 

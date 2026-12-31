@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Caelestia.Components
 import Caelestia.Config
 
 Item {

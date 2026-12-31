@@ -5,7 +5,6 @@ import Quickshell
 import Caelestia
 import Caelestia.Config
 import Caelestia.Port
-import Caelestia.Services
 import qs.services
 import "switcherModel.js" as SwitcherModel
 

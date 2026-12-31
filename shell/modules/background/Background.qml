@@ -4,7 +4,6 @@ import "../drawers/blur" as Blur
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Caelestia.Blobs
 import Caelestia.Config
 import Caelestia.Port
 import qs.components

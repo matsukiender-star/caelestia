@@ -4,11 +4,9 @@ import QtQuick
 import QtQuick.Controls
 import Qt.labs.synchronizer
 import Quickshell
-import Quickshell.Io
 import Quickshell.Wayland
 import Caelestia.Config
 import Caelestia.Port
-import Caelestia.Services
 import qs.components
 import qs.components.misc
 import qs.services

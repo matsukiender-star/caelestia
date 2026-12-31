@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
-import Caelestia
 import Caelestia.Config
 import Caelestia.Services
 import qs.components
@@ -293,8 +292,8 @@ Item {
             required property int index
             property real effectScale: ListView.isCurrentItem ? 1 : 0
 
-            anchors.left: lyrics.contentItem.left
-            anchors.right: lyrics.contentItem.right
+            anchors.left: parent?.left
+            anchors.right: parent?.right
 
             text: modelData || ". . ."
             color: ListView.isCurrentItem ? Colours.palette.m3primary : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline

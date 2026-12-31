@@ -3,7 +3,6 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
-import Caelestia
 import Caelestia.Config
 import qs.components
 import qs.components.containers

@@ -3,9 +3,6 @@ pragma ComponentBehavior: Bound
 import org.kde.pipewire as Pipewire
 import QtQuick
 import QtQuick.Effects
-import Quickshell
-import Quickshell.Widgets
-import Caelestia
 import Caelestia.Config
 import Caelestia.Images
 import Caelestia.Services

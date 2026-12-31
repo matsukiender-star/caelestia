@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick.Layouts
-import Caelestia
 import Caelestia.Config
 import qs.components.controls
 import qs.modules.nexus

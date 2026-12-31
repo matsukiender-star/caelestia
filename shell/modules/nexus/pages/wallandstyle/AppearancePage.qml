@@ -4,8 +4,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import Caelestia
-import Caelestia.Components
 import Caelestia.Config
 import Caelestia.Port
 import qs.components

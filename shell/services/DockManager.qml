@@ -2,7 +2,6 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Caelestia
 import Caelestia.Config
 import Caelestia.Port
 import qs.services

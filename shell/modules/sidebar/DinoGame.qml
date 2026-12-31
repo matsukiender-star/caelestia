@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Io
 import Caelestia.Config
 import Caelestia.Services
 import qs.components

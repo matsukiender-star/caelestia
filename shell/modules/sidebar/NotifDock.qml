@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Caelestia.Config
 import qs.components
 import qs.components.containers
@@ -69,7 +68,7 @@ Item {
             anchors.leftMargin: Tokens.spacing.extraSmall
             anchors.rightMargin: Tokens.spacing.small
 
-            text: root.notifCount > 0 ? qsTr("notification%1").arg(root.notifCount === 1 ? "" : "s") : qsTr("Notifications")
+            text: root.notifCount === 0 ? qsTr("Notifications") : root.notifCount === 1 ? qsTr("notification") : qsTr("notifications")
             color: Colours.palette.m3outline
             font: Tokens.font.label.large
             elide: Text.ElideRight

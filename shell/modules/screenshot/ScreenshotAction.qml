@@ -2,8 +2,6 @@ pragma ComponentBehavior: Bound
 pragma Singleton
 
 import QtQuick
-import QtQuick.Controls
-import Qt.labs.synchronizer
 import Quickshell
 import Caelestia.Config
 import qs.services

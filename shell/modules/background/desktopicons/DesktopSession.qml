@@ -6,7 +6,6 @@ import "DesktopGroups.js" as Groups
 import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
-import Quickshell.Io
 import Caelestia
 import Caelestia.Port
 import Caelestia.Config

@@ -1,8 +1,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
-import Caelestia
 import Caelestia.Config
 import qs.components
 import qs.components.controls

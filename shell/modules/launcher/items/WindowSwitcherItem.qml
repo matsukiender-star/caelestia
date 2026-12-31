@@ -1,11 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
-import Quickshell.Widgets
-import Caelestia
 import Caelestia.Config
-import Caelestia.Models
 import qs.components
 import qs.components.controls
 import qs.components.images

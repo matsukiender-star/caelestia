@@ -3,9 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Caelestia.Components
 import Caelestia.Config
-import Caelestia.Services
 import Caelestia.Port
 import qs.components
 import qs.components.controls

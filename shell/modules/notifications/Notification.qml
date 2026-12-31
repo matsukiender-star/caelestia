@@ -5,7 +5,6 @@ import QtQuick.Shapes
 import Quickshell
 import Quickshell.Services.Notifications
 import Caelestia
-import Caelestia.Components
 import Caelestia.Config
 import qs.components
 import qs.components.controls

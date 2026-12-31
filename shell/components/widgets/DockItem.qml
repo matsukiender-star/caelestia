@@ -2,8 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Widgets
-import Caelestia
 import Caelestia.Config
 import Caelestia.Services
 import qs.components

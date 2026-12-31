@@ -4,7 +4,6 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import Caelestia.Port
-import Caelestia.Services
 import qs.components.misc
 import qs.services
 import qs.utils

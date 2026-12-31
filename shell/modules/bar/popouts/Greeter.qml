@@ -1,10 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Effects
-import Quickshell
-import Quickshell.Wayland
 import M3Shapes
 import Caelestia.Config
 import qs.components
