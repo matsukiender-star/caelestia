@@ -281,6 +281,10 @@ void QuickShareCrypto::initServer() {
 }
 
 QByteArray QuickShareCrypto::processClientInit(const QByteArray& data) {
+    // Only the accepting end takes one, and only once: every further CLIENT_INIT would be
+    // answered with fresh randomness, a new try at the four-digit code.
+    if (!m_isServer || !m_clientInitMsgData.isEmpty())
+        return QByteArray();
     m_clientInitMsgData = data;
     securegcm::Ukey2Message msg;
     if (!msg.ParseFromArray(data.constData(), data.size()))
@@ -300,11 +304,17 @@ QByteArray QuickShareCrypto::processClientInit(const QByteArray& data) {
             m_clientCommitments.append(
                 QByteArray(commitment.commitment().data(), static_cast<qsizetype>(commitment.commitment().size())));
     }
+    // One promise per cipher. With several, the peer could pick its key after seeing ours,
+    // until both ends of a relayed connection show the same code.
+    if (m_clientCommitments.size() != 1)
+        return QByteArray();
 
     return generateServerInit();
 }
 
 QByteArray QuickShareCrypto::processServerInit(const QByteArray& data) {
+    if (m_isServer || !m_serverInitMsgData.isEmpty())
+        return QByteArray();
     m_serverInitMsgData = data;
     securegcm::Ukey2Message msg;
     if (!msg.ParseFromArray(data.constData(), data.size()))
@@ -325,6 +335,8 @@ QByteArray QuickShareCrypto::processServerInit(const QByteArray& data) {
 }
 
 bool QuickShareCrypto::processClientFinished(const QByteArray& data) {
+    if (!m_isServer)
+        return false;
     securegcm::Ukey2Message msg;
     if (!msg.ParseFromArray(data.constData(), data.size()))
         return false;
