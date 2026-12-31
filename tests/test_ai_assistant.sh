@@ -734,6 +734,37 @@ assert.ok(free.includes("--allow-dangerously-skip-permissions"));
 '
 }
 
+test_each_agent_gets_its_commands_its_own_way() {
+    have_node || return 0
+    check_ai_js "commands should be read and sent as each CLI understands them" '
+const names = (p, t) => CliAgents.parseCommands(p, t).map(c => c.name);
+assert.deepStrictEqual(names("opencode-cli", JSON.stringify({ data: [{ name: "init" }, { name: "goal" }] }) + "\n" + JSON.stringify({ data: [{ name: "Report", description: "d" }] })), ["init", "Report"]);
+assert.deepStrictEqual(names("antigravity-cli", JSON.stringify({ command: { data: { commands: [{ name: "usage" }, { name: "model" }] } } }) + "\n" + JSON.stringify({ command: { data: { skills: [{ name: "automation" }] } } })), ["usage", "automation"]);
+const told = JSON.stringify([{ content: [{ text: "- `r0` = `/x`\n### Available skills\n- pdf:pdf: Read PDFs (file: r0/pdf)\n- imagegen: (file: r0/i)\n- Note: nothing" }] }]);
+assert.deepStrictEqual(CliAgents.parseCommands("codex-cli", told), [{ name: "pdf:pdf", description: "Read PDFs" }, { name: "imagegen", description: "" }]);
+for (const p of ["opencode-cli", "antigravity-cli", "codex-cli"])
+    assert.deepStrictEqual(names(p, "not json"), [], p);
+assert.strictEqual(CliAgents.commandPrompt("codex-cli", { name: "pdf:pdf" }, "a.pdf"), "$pdf:pdf a.pdf");
+assert.strictEqual(CliAgents.commandPrompt("antigravity-cli", { name: "usage" }, ""), "/usage");
+assert.match(CliAgents.commandPrompt("opencode-cli", { name: "review", description: "review changes" }, "main"), /\/review .*review changes[^]*Arguments: main/);
+const off = "--disable-slash-commands";
+assert.ok(CliAgents.replyCommand("antigravity-cli", "/etc is full", "", "", { mode: "default" }).includes(off));
+const slash = CliAgents.replyCommand("antigravity-cli", "/usage", "", "", { mode: "plan", slash: true });
+assert.ok(!slash.includes(off));
+assert.ok(slash[slash.length - 1].startsWith("--print=/usage"), "the command has to come first");
+'
+}
+
+test_what_the_panel_says_is_not_sent_to_the_model() {
+    have_node || return 0
+    check_ai_js "a note should be kept but left out of the conversation" '
+const note = Sessions.newMessage({ text: "Remote Control is on.", isNote: true });
+const said = Sessions.newMessage({ text: "hola", isUser: true });
+assert.strictEqual(ClaudeCode.transcript([note, said]), "", "the first message goes as it was typed");
+assert.strictEqual(Sessions.parseStored(Sessions.serialize([{ id: "c", messages: [note] }]))[0].messages[0].isNote, true);
+'
+}
+
 test_unreadable_chats_are_told_from_none() {
     have_node || return 0
     check_ai_js "a damaged file should be noticed before it is written over" '

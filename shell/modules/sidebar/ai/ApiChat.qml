@@ -53,7 +53,7 @@ QtObject {
         const provider = root.chat.provider;
         const key = root.keys.keyFor(provider);
         if (Providers.needsKey(provider) && key === "") {
-            root.chat.say("⚠️ No " + Providers.get(provider).name + " API key configured. Set the " + Providers.get(provider).env + " environment variable, or add a key in the AI settings.");
+            root.chat.note("⚠️ No " + Providers.get(provider).name + " API key configured. Set the " + Providers.get(provider).env + " environment variable, or add a key in the AI settings.");
             root.chat.settle();
             return;
         }

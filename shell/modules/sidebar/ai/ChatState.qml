@@ -69,8 +69,8 @@ QtObject {
         return root.reply;
     }
 
-    function say(text: string): void {
-        root.store.append(root.chatId, { text });
+    function note(text: string): void {
+        root.store.append(root.chatId, { text, isNote: true });
         root.scrollToEnd();
     }
 

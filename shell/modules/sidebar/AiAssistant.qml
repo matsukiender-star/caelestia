@@ -1,23 +1,25 @@
 import QtQuick
 import Caelestia.Config
 import qs.components
-import "ai"
+import qs.modules.sidebar.ai
 
 // The AI tab of the sidebar: the chat with its controls, and the history.
 Item {
     id: root
 
-    readonly property bool busy: assistant.busy
+    readonly property Assistant assistant: SharedAssistant.assistant
 
     onVisibleChanged: {
         if (visible)
-            assistant.models.refresh();
+            root.assistant.models.refresh();
     }
 
-    Assistant {
-        id: assistant
+    Connections {
+        function onChatShown(): void {
+            modes.history = false;
+        }
 
-        onChatShown: modes.history = false
+        target: root.assistant
     }
 
     Item {
@@ -38,7 +40,7 @@ Item {
             anchors.right: parent.right
             anchors.topMargin: Tokens.spacing.small
             z: 10
-            assistant: assistant
+            assistant: root.assistant
         }
 
         Item {
@@ -67,7 +69,7 @@ Item {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.bottomMargin: Tokens.spacing.medium
-                    assistant: assistant
+                    assistant: root.assistant
                 }
 
                 PromptSuggestions {
@@ -75,9 +77,9 @@ Item {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.bottomMargin: Tokens.spacing.small
-                    suggester: assistant.suggester
+                    suggester: root.assistant.suggester
                     onPicked: text => {
-                        assistant.suggester.clear();
+                        root.assistant.suggester.clear();
                         input.write(text);
                     }
                 }
@@ -92,17 +94,17 @@ Item {
 
                     AttachmentStrip {
                         width: parent.width
-                        visible: assistant.chat.isClaudeCode && assistant.attachments.pending.length > 0
-                        attachments: assistant.attachments
+                        visible: root.assistant.chat.isClaudeCode && root.assistant.attachments.pending.length > 0
+                        attachments: root.assistant.attachments
                     }
 
                     CommandMenu {
                         id: commandMenu
 
                         width: parent.width
-                        commands: assistant.commands
+                        commands: root.assistant.commands
                         typed: input.text
-                        enabledHere: assistant.chat.isClaudeCode
+                        enabledHere: root.assistant.chat.usesCli
                         onPicked: command => input.run(command)
                     }
 
@@ -111,25 +113,25 @@ Item {
 
                         width: parent.width
                         menu: commandMenu
-                        assistant: assistant
+                        assistant: root.assistant
                     }
                 }
             }
 
             HistoryPane {
                 anchors.fill: parent
-                store: assistant.chat.store
+                store: root.assistant.chat.store
                 active: modes.history
-                busy: assistant.chat.typing
-                onChatOpened: chatId => assistant.openChat(chatId)
-                onNewChatRequested: assistant.newChat()
+                busy: root.assistant.chat.typing
+                onChatOpened: chatId => root.assistant.openChat(chatId)
+                onNewChatRequested: root.assistant.newChat()
                 onRemoving: chatIds => {
-                    assistant.api.cancelRetry();
-                    assistant.cli.stop(chatIds);
-                    assistant.cli.hangUp(chatIds);
+                    root.assistant.api.cancelRetry();
+                    root.assistant.cli.stop(chatIds);
+                    root.assistant.cli.hangUp(chatIds);
                 }
                 onSwitchChat: chatId => {
-                    assistant.openChat(chatId);
+                    root.assistant.openChat(chatId);
                     modes.history = true;
                 }
             }

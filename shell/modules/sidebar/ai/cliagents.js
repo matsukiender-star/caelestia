@@ -28,23 +28,77 @@ var agents = {
         bin: "opencode",
         modes: ["auto", "acceptEdits", "plan", "default"],
         autoMode: "auto",
-        models: "opencode models"
+        models: "opencode models",
+        commands: "opencode api --standalone GET /api/command; echo; opencode api --standalone GET /api/skill"
     },
     "antigravity-cli": {
         name: "Antigravity CLI",
         bin: "agy",
         modes: ["bypassPermissions", "auto", "acceptEdits", "plan", "default"],
         autoMode: "bypassPermissions",
-        models: "sed -n -e 's/^ *\"model\": *\"\\(.*\\)\".*/default\\t\\1/p' -e 's/^ *\"\\(planner\\|executor\\)\": *\"\\(.*\\)\".*/default:\\1\\t\\2/p' \"$HOME/.gemini/antigravity-cli/settings.json\"; agy models"
+        models: "sed -n -e 's/^ *\"model\": *\"\\(.*\\)\".*/default\\t\\1/p' -e 's/^ *\"\\(planner\\|executor\\)\": *\"\\(.*\\)\".*/default:\\1\\t\\2/p' \"$HOME/.gemini/antigravity-cli/settings.json\"; agy models",
+        commands: "agy --output-format json --print=/help; echo; agy --output-format json --print=/skills"
     },
     "codex-cli": {
         name: "Codex CLI",
         bin: "codex",
         modes: ["bypassPermissions", "auto", "plan", "default"],
         autoMode: "auto",
-        models: "sed -n 's/^model *= *\"\\(.*\\)\"/default\\t\\1/p' \"$HOME/.codex/config.toml\"; cat \"$HOME/.codex/models_cache.json\""
+        models: "sed -n 's/^model *= *\"\\(.*\\)\"/default\\t\\1/p' \"$HOME/.codex/config.toml\"; cat \"$HOME/.codex/models_cache.json\"",
+        commands: "codex debug prompt-input ."
     }
 };
+
+// Asks an agent for its commands and skills. None of them reaches the model.
+function commandsCommand(provider) {
+    return launcher.concat("sh", "-c", agents[provider].commands);
+}
+
+// Commands that need the agent's own screen, or that the panel's menus replace.
+var hiddenCommands = {
+    "opencode-cli": ["goal"],
+    "antigravity-cli": ["help", "model", "effort", "config", "agents", "hooks", "permissions", "plugin"],
+    "codex-cli": []
+};
+
+function parseCommands(provider, text) {
+    var found = [];
+    if (provider === "codex-cli") {
+        // The skills as the model is told about them: "- name: what for (file: path)".
+        var re = /(?:^|\\n)- ([\w.:-]+): ((?:(?!\\n).)*?)\(file: /g;
+        for (var m = re.exec(text); m; m = re.exec(text))
+            found.push({ name: m[1], description: m[2].trim() });
+    } else {
+        text.split("\n").forEach(line => {
+            var d;
+            try {
+                d = JSON.parse(line);
+            } catch (e) {
+                return;
+            }
+            d = (d.command && d.command.data) || d;
+            found = found.concat(d.commands || d.skills || d.data || (Array.isArray(d) ? d : []));
+        });
+    }
+    var seen = {};
+    return found.filter(c => {
+        var ok = c && c.name && !seen[c.name] && hiddenCommands[provider].indexOf(c.name) === -1;
+        if (ok)
+            seen[c.name] = true;
+        return ok;
+    }).map(c => ({ name: c.name, description: c.description || "" }));
+}
+
+// What to send for a command. Only Antigravity runs them outside its own screen;
+// Codex calls a skill by "$name", and opencode is told in words.
+function commandPrompt(provider, command, arg) {
+    if (provider === "codex-cli")
+        return ("$" + command.name + " " + arg).trim();
+    if (provider === "antigravity-cli")
+        return ("/" + command.name + " " + arg).trim();
+    return "Carry out opencode's /" + command.name + " command or skill" + (command.description ? " (" + command.description + ")" : "")
+        + ". If it is defined in a file, follow that file." + (arg ? "\n\nArguments: " + arg : "");
+}
 
 function isAgent(provider) {
     return agents.hasOwnProperty(provider);
@@ -111,7 +165,8 @@ function savedRoleModel(models, role) {
 // file the read-only rules block, opencode's just refuses, Codex has none here.
 var planPrompt = "Plan mode: change nothing. Study the request below and answer with a step-by-step plan for approval.\n\n";
 
-// The command for one reply. opts: { mode, orchestrator: { planner, executor } }.
+// The command for one reply. opts: { mode, orchestrator: { planner, executor }, slash }.
+// slash says that the prompt is a command to run, which has to come first in it.
 // mode is one of the agent's modes, named as Claude Code's; "default" only reads.
 // In "auto" Antigravity reviews the risky commands, Codex is confined to the
 // working directory, and opencode allows all that its configuration does not deny.
@@ -119,7 +174,7 @@ function replyCommand(provider, prompt, sessionId, model, opts) {
     var mode = opts && agents[provider].modes.indexOf(opts.mode) !== -1 ? opts.mode : "default";
     var free = mode === "auto" || mode === "bypassPermissions";
     if (mode === "plan")
-        prompt = planPrompt + prompt;
+        prompt = opts.slash ? prompt + "\n\n" + planPrompt.trim() : planPrompt + prompt;
     var cmd = launcher.slice();
     var modelArgs = model && model !== "default" ? ["--model", model] : [];
     if (provider === "antigravity-cli") {
@@ -129,7 +184,10 @@ function replyCommand(provider, prompt, sessionId, model, opts) {
         var settings = free ? {} : { permissions: { deny: deny } };
         if (opts && opts.orchestrator)
             settings.orchestrator = opts.orchestrator;
-        cmd.push("agy", "--disable-slash-commands", "--settings", JSON.stringify(settings),
+        cmd.push("agy");
+        if (!opts || !opts.slash)
+            cmd.push("--disable-slash-commands");
+        cmd.push("--settings", JSON.stringify(settings),
             "--output-format", "stream-json");
         if (mode === "bypassPermissions")
             cmd.push("--dangerously-skip-permissions");

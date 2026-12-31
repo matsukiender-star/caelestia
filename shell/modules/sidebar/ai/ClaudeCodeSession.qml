@@ -14,6 +14,8 @@ Process {
     property bool stopped: false
     // The ClaudeLive that reads for this reply; without one it runs its own process.
     property var live: null
+    // The folder and account its session belongs to.
+    property string place
     readonly property var stream: ClaudeCode.createState(CliAgents.agents[agent])
     readonly property var agentState: CliAgents.createState()
     property real startedAt: 0

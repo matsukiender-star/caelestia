@@ -16,6 +16,8 @@ var messageDefaults = {
     "toolsJson": "",
     "usageText": "",
     "attachments": "",
+    // Said by the panel, not by the model.
+    "isNote": false,
     "isNew": false,
     "thoughtExpanded": false,
     "expandedTools": ""
@@ -173,7 +175,8 @@ function parseStored(json) {
                 "thoughtText": m.thoughtText || "",
                 "toolsJson": m.toolsJson || "",
                 "usageText": m.usageText || "",
-                "attachments": m.attachments || ""
+                "attachments": m.attachments || "",
+                "isNote": m.isNote === true
             }));
         }
         var session = {};

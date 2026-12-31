@@ -72,7 +72,9 @@ StyledRect {
 
     Connections {
         function onPasteText(): void {
-            input.paste();
+            // Another screen shows the same chat.
+            if (input.activeFocus)
+                input.paste();
         }
 
         target: root.attachments

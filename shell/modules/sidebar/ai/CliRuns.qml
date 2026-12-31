@@ -23,7 +23,6 @@ Scope {
     // The chats on Remote Control, each with a Claude Code of its own that stays open.
     property var lives: ({})
     readonly property var currentLive: lives[chat.chatId] ?? null
-    readonly property bool active: Object.keys(root.runs).length > 0 || Object.keys(root.lives).length > 0
 
     property int elapsed: 0
 
@@ -51,8 +50,23 @@ Scope {
         };
     }
 
+    function modeOf(chatId: string): string {
+        return ClaudeCode.effectivePermissionMode(root.chat.store.session(chatId)?.claudeCodePermissionMode, root.bypassAllowed);
+    }
+
+    // The open sessions follow at once: they can be written to from elsewhere.
+    function syncModes(): void {
+        for (const id in root.lives)
+            root.lives[id].setMode(root.modeOf(id));
+    }
+
+    function placeOf(chatId: string): string {
+        return (root.chat.store.session(chatId)?.claudeCodeCwd || root.home) + "\n" + root.accounts.active;
+    }
+
     function setMode(mode: string): void {
         root.chat.store.setChatProps(root.chat.chatId, root.agent ? { cliModes: Object.assign({}, root.agentModes, { [root.chat.provider]: mode }) } : { claudeCodePermissionMode: mode });
+        root.syncModes();
     }
 
     function setWorkingDirectory(path: string): void {
@@ -76,7 +90,8 @@ Scope {
         Launch.exec([GlobalConfig.ai.loginTerminal || "konsole", "-e", "sh", "-lc", 'cd "$1" && shift && exec "$@"', "sh", root.workingDirectory].concat(env, root.accounts.bin, session ? ["--resume", session] : []));
     }
 
-    function send(prompt: string, attachments: var): void {
+    // slash: the prompt is one of the agent's commands.
+    function send(prompt: string, attachments: var, slash: bool): void {
         root.elapsed = 0;
         root.chat.action = root.chat.randomVerb();
         const reply = root.chat.startReply();
@@ -91,7 +106,9 @@ Scope {
         const live = root.chat.isClaudeCode ? root.currentLive : null;
         if (live) {
             root.follow(live, reply);
-            live.say(text, GlobalConfig.ai.defaultClaudeCodeModel || "default", GlobalConfig.ai.claudeCodeEffort || "default", root.mode);
+            // Added to what the session may read, never taken away while it is open.
+            live.dirs = Array.from(new Set(live.dirs.concat(attachments.map(a => a.replace(/\/[^\/]*$/, "") || "/"))));
+            live.say(text, live.dirs, GlobalConfig.ai.defaultClaudeCodeModel || "default", GlobalConfig.ai.claudeCodeEffort || "default", root.mode);
             return;
         }
 
@@ -101,7 +118,8 @@ Scope {
             allowedTools: ["Bash", "WebFetch", "WebSearch", "Read"]
         })) : CliAgents.replyCommand(provider, text, session, root.models.current, {
             mode: root.mode,
-            orchestrator: root.models.orchestrator
+            orchestrator: root.models.orchestrator,
+            slash: slash && text === prompt
         });
 
         const run = sessionComponent.createObject(root, {
@@ -111,6 +129,7 @@ Scope {
             workingDirectory: root.workingDirectory,
             environment: root.chat.isClaudeCode ? root.accounts.environment : {},
             startedAt: Date.now(),
+            place: root.placeOf(reply.chatId),
             command
         });
         if (!run) {
@@ -149,6 +168,7 @@ Scope {
         const live = liveComponent.createObject(root, {
             chatId,
             title: root.chat.store.session(chatId).title,
+            noteId: root.note(chatId, qsTr("Turning on Remote Control…")),
             workingDirectory: root.workingDirectory,
             environment: root.accounts.environment,
             command: ClaudeCode.liveCommand(root.claudeOptions(root.claudeSession(chatId)))
@@ -164,10 +184,11 @@ Scope {
         }
     }
 
-    function note(chatId: string, text: string): void {
-        root.chat.store.append(chatId, { text });
+    function note(chatId: string, text: string): string {
+        const id = root.chat.store.append(chatId, { text, isNote: true });
         if (chatId === root.chat.chatId)
             root.chat.scrollToEnd();
+        return id;
     }
 
     // Has a reply written from what a session on Remote Control says next.
@@ -177,6 +198,7 @@ Scope {
             msgId: reply.msgId,
             agent: "",
             live,
+            place: root.placeOf(reply.chatId),
             startedAt: Date.now()
         }));
     }
@@ -229,11 +251,15 @@ Scope {
         const store = root.chat.store;
         const provider = run.agent || "claude-code";
         const props = {};
+        // The chat moved to another folder or account meanwhile; the session did not.
+        const moved = run.place !== root.placeOf(run.chatId);
+        if (moved)
+            reply.sessionId = "";
         if (reply.sessionId && run.agent)
             props.cliSession = { provider, id: reply.sessionId };
         else if (reply.sessionId)
             Object.assign(props, { claudeCodeSessionId: reply.sessionId, claudeCodeSessionAccount: root.accounts.active });
-        if (reply.context)
+        if (reply.context && !moved)
             props.contextUsage = Object.assign({ provider }, reply.context);
         store.setChatProps(run.chatId, props);
         const refused = run.agent ? "" : Live.refusedCommand(reply.text);
@@ -273,6 +299,8 @@ Scope {
         target: root.accounts
     }
 
+    onBypassAllowedChanged: root.syncModes()
+
     Component {
         id: liveComponent
 
@@ -281,10 +309,11 @@ Scope {
 
             turn: root.runs[chatId]?.live === live ? root.runs[chatId] : null
 
-            onOpened: url => root.note(chatId, qsTr("Remote Control is on. Go on with this chat in the Claude app, under Code, or here: %1").arg(url))
+            onOpened: url => root.chat.store.update(chatId, noteId, { text: qsTr("Remote Control is on. Go on with this chat in the Claude app, under Code, or here: %1").arg(url), isFinished: true })
             onFailed: reason => {
                 root.hangUp([chatId]);
-                root.note(chatId, "⚠️ " + qsTr("Remote Control could not start: %1").arg(reason));
+                running = false;
+                root.note(chatId, "⚠️ " + qsTr("Remote Control stopped: %1").arg(reason));
             }
             onRemoteMessage: text => {
                 root.chat.store.append(chatId, { isUser: true, text });

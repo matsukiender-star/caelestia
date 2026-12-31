@@ -4,13 +4,12 @@ import Caelestia.Config
 import qs.services
 import "claudecode.js" as ClaudeCode
 import "claudelive.js" as Live
+import "cliagents.js" as CliAgents
 
 // The assistant without its looks: the parts that answer a chat, and what
 // sending, stopping and switching chats means for them.
 Scope {
     id: root
-
-    readonly property bool busy: root.chat.typing || root.chat.working || root.cli.active
 
     readonly property ChatState chat: ChatState {}
     readonly property ApiKeys keys: ApiKeys {}
@@ -41,6 +40,7 @@ Scope {
     }
     readonly property Attachments attachments: Attachments {}
     readonly property SlashCommands commands: SlashCommands {
+        chat: root.chat
         accounts: root.accounts
         cli: root.cli
     }
@@ -52,7 +52,7 @@ Scope {
         const paths = root.chat.isClaudeCode ? root.attachments.pending.map(a => a.path) : [];
         if (text.trim() === "" && paths.length === 0)
             return;
-        if (root.chat.isClaudeCode && paths.length === 0 && root.runCommand(text))
+        if (root.chat.usesCli && paths.length === 0 && root.runCommand(text))
             return;
         root.attachments.take();
         root.suggester.clear();
@@ -65,7 +65,13 @@ Scope {
             return;
         }
         root.chat.begin("Thinking...");
-        root.cli.send(root.chat.isClaudeCode ? ClaudeCode.withAttachmentList(text, paths) : text, paths);
+        if (root.chat.isClaudeCode) {
+            root.cli.send(ClaudeCode.withAttachmentList(text, paths), paths, false);
+            return;
+        }
+        const typed = Live.split(text);
+        const command = typed && root.commands.offered.find(c => c.name.toLowerCase() === typed.name);
+        root.cli.send(command ? CliAgents.commandPrompt(root.chat.provider, command, typed.arg) : text, paths, !!command);
     }
 
     // The commands that act on the panel rather than on the session.
@@ -93,7 +99,7 @@ Scope {
         const id = Live.pick(options, arg);
         if (id !== "")
             chosen(id);
-        root.chat.say(id !== "" ? qsTr("Now using %1.").arg("`" + id + "`") : qsTr("Choose one of: %1").arg(options.map(o => "`" + o + "`").join(", ")));
+        root.chat.note(id !== "" ? qsTr("Now using %1.").arg("`" + id + "`") : qsTr("Choose one of: %1").arg(options.map(o => "`" + o + "`").join(", ")));
     }
 
     // Ends whatever the open chat is waiting for.

@@ -161,7 +161,7 @@ function transcript(messages) {
     var lines = [];
     for (var i = 0; i < messages.length; i++) {
         var m = messages[i];
-        if (!m.isUser && !m.isFinished)
+        if (m.isNote || (!m.isUser && !m.isFinished))
             continue;
         var t = (m.text || "").trim();
         if (m.isUser && (m.attachments || "") !== "")

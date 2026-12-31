@@ -2065,7 +2065,7 @@
 <context>
     <name>Assistant</name>
     <message>
-        <location filename="../modules/sidebar/ai/Assistant.qml" line="+96"/>
+        <location filename="../modules/sidebar/ai/Assistant.qml" line="+102"/>
         <source>Now using %1.</source>
         <translation>Ahora usas %1.</translation>
     </message>
@@ -4786,7 +4786,7 @@
 <context>
     <name>ChatInput</name>
     <message>
-        <location filename="../modules/sidebar/ai/ChatInput.qml" line="+84"/>
+        <location filename="../modules/sidebar/ai/ChatInput.qml" line="+86"/>
         <source>Attach a file</source>
         <translation>Adjuntar un archivo</translation>
     </message>
@@ -5054,12 +5054,17 @@
 <context>
     <name>CliRuns</name>
     <message>
-        <location filename="../modules/sidebar/ai/CliRuns.qml" line="+144"/>
+        <location filename="../modules/sidebar/ai/CliRuns.qml" line="+163"/>
         <source>Remote Control is off.</source>
         <translation>Remote Control apagado.</translation>
     </message>
     <message>
-        <location line="+97"/>
+        <location line="+8"/>
+        <source>Turning on Remote Control…</source>
+        <translation>Encendiendo Remote Control…</translation>
+    </message>
+    <message>
+        <location line="+96"/>
         <source>(stopped)</source>
         <translation>(detenido)</translation>
     </message>
@@ -5069,14 +5074,14 @@
         <translation>%1 solo funciona en una terminal. El botón de terminal de arriba abre este chat ahí.</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+45"/>
         <source>Remote Control is on. Go on with this chat in the Claude app, under Code, or here: %1</source>
         <translation>Remote Control encendido. Sigue este chat en la app de Claude, en la sección Code, o aquí: %1</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Remote Control could not start: %1</source>
-        <translation>No se pudo encender Remote Control: %1</translation>
+        <location line="+4"/>
+        <source>Remote Control stopped: %1</source>
+        <translation>Remote Control se detuvo: %1</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -23076,12 +23081,12 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
 <context>
     <name>SlashCommands</name>
     <message>
-        <location filename="../modules/sidebar/ai/SlashCommands.qml" line="+14"/>
+        <location filename="../modules/sidebar/ai/SlashCommands.qml" line="+17"/>
         <source>Go on with this chat from your phone or the browser</source>
         <translation>Sigue este chat desde el celular o el navegador</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>&lt;model&gt;</source>
         <translation>&lt;modelo&gt;</translation>
     </message>
@@ -23091,7 +23096,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
         <translation>Cambia el modelo</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-2"/>
         <source>&lt;level&gt;</source>
         <translation>&lt;nivel&gt;</translation>
     </message>
@@ -23101,7 +23106,7 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
         <translation>Cambia cuánto piensa el modelo</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Start a new chat</source>
         <translation>Empieza un chat nuevo</translation>
     </message>

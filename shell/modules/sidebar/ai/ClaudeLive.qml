@@ -16,7 +16,12 @@ Process {
     property bool closing: false
     // An interrupted reply still ends with a result, which nobody waits for.
     property bool skipping: false
+    // Whether the model is at it, as opposed to waiting for a background task.
+    property bool answering: false
+    // The message that says how Remote Control is doing.
+    property string noteId
 
+    property var dirs: []
     property var sent: ({})
     property var waiting: ({})
     property int serial: 0
@@ -35,17 +40,36 @@ Process {
     }
 
     // Brings the session in step with the selectors, then sends.
-    function say(text: string, model: string, effort: string, mode: string): void {
+    function say(text: string, dirs: var, model: string, effort: string, mode: string): void {
+        const turn = root.turn;
         root.ask({ subtype: "set_model", model });
-        root.ask({ subtype: "apply_flag_settings", settings: { effortLevel: effort === "default" ? null : effort } });
-        root.ask({ subtype: "set_permission_mode", mode });
-        const uuid = Live.newUuid();
-        root.sent[uuid] = true;
-        root.write(Live.userMessage(text, uuid));
+        root.ask({ subtype: "apply_flag_settings", settings: { effortLevel: effort === "default" ? null : effort, permissions: { additionalDirectories: dirs } } });
+        root.setMode(mode, () => {
+            if (root.turn !== turn)
+                return;
+            const uuid = Live.newUuid();
+            root.sent[uuid] = true;
+            root.answering = true;
+            root.write(Live.userMessage(text, uuid));
+        });
+    }
+
+    // A session that kept freer permissions than the ones shown must not go on.
+    function setMode(mode: string, done: var): void {
+        root.ask({ subtype: "set_permission_mode", mode }, answer => {
+            if (answer.error)
+                root.failed(answer.error);
+            else if (done)
+                done();
+        });
     }
 
     function interrupt(): void {
-        root.skipping = true;
+        if (root.closing) {
+            root.running = false;
+            return;
+        }
+        root.skipping = root.answering;
         root.ask({ subtype: "interrupt" });
     }
 
@@ -70,14 +94,18 @@ Process {
                 Logger.log("[ClaudeCode] " + answer.error);
             return;
         }
+        const text = Live.remoteText(evt, root.sent);
+        if (text !== "")
+            root.remoteMessage(text);
+        if (evt.type === "result")
+            root.answering = false;
+        else if (Live.isAnswer(evt))
+            root.answering = true;
         if (root.skipping) {
             root.skipping = evt.type !== "result";
             return;
         }
-        const text = Live.remoteText(evt, root.sent);
-        if (text !== "")
-            root.remoteMessage(text);
-        else if (!root.turn && Live.isAnswer(evt))
+        if (!root.turn && Live.isAnswer(evt))
             root.answerStarted();
         root.turn?.read(line);
     }
