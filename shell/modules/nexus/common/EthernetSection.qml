@@ -162,13 +162,13 @@ ColumnLayout {
                     onVisibleChanged: {
                         if (visible) {
                             ethIpAddr.value = ethRow.details?.ipAddress ?? "";
-                            ethDns.value = ethRow.details?.dns[0] ?? "";
+                            ethDns.value = ethRow.details?.dns?.[0] ?? "";
                         }
                     }
                     Component.onCompleted: {
                         if (visible) {
                             ethIpAddr.value = ethRow.details?.ipAddress ?? "";
-                            ethDns.value = ethRow.details?.dns[0] ?? "";
+                            ethDns.value = ethRow.details?.dns?.[0] ?? "";
                         }
                     }
 

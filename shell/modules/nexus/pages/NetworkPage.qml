@@ -99,7 +99,7 @@ PageBase {
                 clip: true
 
                 icon: "expand_content"
-                label: qsTr("Show all networks").arg(Nmcli.networks.length)
+                label: qsTr("Show all networks")
                 onClicked: root.nState.openSubPage("allNetworks")
 
                 Behavior on Layout.preferredHeight {
