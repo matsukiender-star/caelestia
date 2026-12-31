@@ -145,6 +145,10 @@ void KwinWorkspacesBackend::attach() {
         &WorkspacesBackend::swipeOffsetByOutputChanged);
     connect(state, &caelestia::services::KWinWorkspaceState::showingDesktopChanged, this,
         &WorkspacesBackend::showingDesktopChanged);
+    // KWin loads its effects after it takes its name on the bus.
+    connect(state, &caelestia::services::KWinWorkspaceState::kwinReturned, this, [this] {
+        QTimer::singleShot(5000, this, &KwinWorkspacesBackend::refreshTracker);
+    });
     connect(state, &QObject::destroyed, this, [this] {
         m_attached = false;
     });

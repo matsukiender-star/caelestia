@@ -74,11 +74,14 @@ void KwinMonitorsBackend::watchScreen(QScreen* screen) {
 void KwinMonitorsBackend::refreshCursorOutputName() {
     if (!m_bridge)
         return;
-    const QString name = m_bridge->cursorOutputName();
-    if (hasScreen(name))
-        m_cursorOutputName = name;
-    else if (!hasScreen(m_cursorOutputName))
+    if (!hasScreen(m_cursorOutputName))
         m_cursorOutputName.clear();
+    caelestia::services::KWinActiveWindowBridge::requestCursorOutputName(this, [this](const QString& name) {
+        if (name == m_cursorOutputName || !hasScreen(name))
+            return;
+        m_cursorOutputName = name;
+        notifyActiveOutputNameChanged();
+    });
 }
 
 QString KwinMonitorsBackend::focusedOutputName() {

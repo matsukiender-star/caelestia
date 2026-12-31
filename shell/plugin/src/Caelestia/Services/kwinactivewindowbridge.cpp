@@ -2,6 +2,8 @@
 
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QGuiApplication>
 #include <QScreen>
 #include <QTimer>
@@ -175,10 +177,31 @@ QString KWinActiveWindowBridge::pendingFocusAddress() const {
     return m_pendingFocusAddress;
 }
 
-QString KWinActiveWindowBridge::cursorOutputName() const {
-    const auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"),
+namespace {
+
+QDBusMessage activeOutputNameCall() {
+    return QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"),
         QStringLiteral("org.kde.KWin"), QStringLiteral("activeOutputName"));
-    return QDBusConnection::sessionBus().call(message).arguments().value(0).toString();
+}
+
+} // namespace
+
+// Whoever asks is about to open something on that output, so the answer has to be current;
+// a compositor too busy to give it must not hold the interface for longer than this.
+QString KWinActiveWindowBridge::cursorOutputName() const {
+    const QDBusMessage reply = QDBusConnection::sessionBus().call(activeOutputNameCall(), QDBus::Block, 250);
+    return reply.type() == QDBusMessage::ReplyMessage ? reply.arguments().value(0).toString() : QString();
+}
+
+void KWinActiveWindowBridge::requestCursorOutputName(QObject* context, std::function<void(const QString&)> done) {
+    auto* const watcher =
+        new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(activeOutputNameCall()), context);
+    connect(watcher, &QDBusPendingCallWatcher::finished, context, [done = std::move(done)](QDBusPendingCallWatcher* call) {
+        call->deleteLater();
+        const QDBusPendingReply<QString> reply = *call;
+        done(reply.isValid() ? reply.value() : QString());
+    });
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to the context object.
 }
 
 void KWinActiveWindowBridge::onWindowAdded(const QString& uuid) {

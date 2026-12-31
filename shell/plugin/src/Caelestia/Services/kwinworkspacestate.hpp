@@ -8,6 +8,7 @@
 #include <QStringList>
 #include <QVariantList>
 #include <QVariantMap>
+#include <functional>
 
 class QLocalServer;
 class QLocalSocket;
@@ -74,6 +75,8 @@ signals:
     void swipeOffsetByOutputChanged();
     void showingDesktopChanged();
     void currentActivityChanged();
+    // KWin registered on the bus after this object was created.
+    void kwinReturned();
 
 private slots:
     void onDesktopCreated(const QString& id, const caelestia::services::KWinDesktopData& desktopData);
@@ -89,6 +92,8 @@ private slots:
 
 private:
     void fetchInitialState();
+    void fetchProperties(
+        const QString& path, const QString& interface, std::function<void(const QVariantMap&)> apply);
     void forgetOutput(const QString& output);
     void clearOutputState();
     void switchEverywhere(const QString& uuid);

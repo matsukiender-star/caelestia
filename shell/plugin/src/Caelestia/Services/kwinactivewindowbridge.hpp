@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <QVariantList>
 #include <QVariantMap>
+#include <functional>
 
 namespace caelestia::services {
 
@@ -44,6 +45,7 @@ public:
     Q_INVOKABLE QVariantList windowsForWorkspace(const QVariant& workspace, bool includeOnAllWorkspaces = true) const;
 
     Q_INVOKABLE QString cursorOutputName() const;
+    static void requestCursorOutputName(QObject* context, std::function<void(const QString&)> done);
     Q_INVOKABLE void focusWindow(const QString& address);
     Q_INVOKABLE void closeWindow(const QString& address);
     Q_INVOKABLE void minimizeWindow(const QString& address);

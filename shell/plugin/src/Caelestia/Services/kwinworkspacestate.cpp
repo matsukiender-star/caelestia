@@ -6,13 +6,14 @@
 #include <QDBusMetaType>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
-#include <QDBusReply>
+#include <QDBusServiceWatcher>
 #include <QDebug>
 #include <QGuiApplication>
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QScreen>
 #include <QStandardPaths>
+#include <QTimer>
 #include <algorithm>
 
 namespace caelestia::services {
@@ -124,12 +125,23 @@ KWinWorkspaceState::KWinWorkspaceState(QObject* parent)
         QStringLiteral("org.kde.ActivityManager.Activities"), QStringLiteral("CurrentActivityChanged"), this,
         SLOT(onCurrentActivityChanged(QString)));
 
+    // A compositor that went away takes its per-output state with it, and one that comes
+    // back starts with its own: nothing it said before can be trusted.
+    auto* const kwinWatcher = new QDBusServiceWatcher(QStringLiteral("org.kde.KWin"), bus,
+        QDBusServiceWatcher::WatchForRegistration | QDBusServiceWatcher::WatchForUnregistration, this);
+    connect(kwinWatcher, &QDBusServiceWatcher::serviceUnregistered, this, &KWinWorkspaceState::clearOutputState);
+    connect(kwinWatcher, &QDBusServiceWatcher::serviceRegistered, this, [this] {
+        fetchInitialState();
+        emit kwinReturned();
+    });
+
     if (qGuiApp) {
         connect(qGuiApp, &QGuiApplication::screenRemoved, this, [this](const QScreen* screen) {
             forgetOutput(screen->name());
         });
     }
 
+    updateActiveId();
     fetchInitialState();
     setupTrackerServer();
 }
@@ -267,52 +279,50 @@ void KWinWorkspaceState::setupTrackerServer() {
     }
 }
 
+void KWinWorkspaceState::fetchProperties(
+    const QString& path, const QString& interface, std::function<void(const QVariantMap&)> apply) {
+    QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), path,
+        QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("GetAll"));
+    msg << interface;
+    auto* const watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(msg), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this,
+        [this, path, interface, apply = std::move(apply)](QDBusPendingCallWatcher* call) {
+            call->deleteLater();
+            const QDBusPendingReply<QVariantMap> reply = *call;
+            if (reply.isValid()) {
+                apply(reply.value());
+                return;
+            }
+            // Without KWin the service watcher takes over. A KWin that is there but not ready
+            // is asked again; until it answers, the last good state stays.
+            if (reply.error().type() != QDBusError::ServiceUnknown) {
+                QTimer::singleShot(2000, this, [this, path, interface, apply] {
+                    fetchProperties(path, interface, apply);
+                });
+            }
+        });
+    // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
+}
+
 void KWinWorkspaceState::fetchInitialState() {
-    QDBusMessage msg =
-        QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/VirtualDesktopManager"),
-            QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
-    msg << QStringLiteral("org.kde.KWin.VirtualDesktopManager") << QStringLiteral("desktops");
-    QDBusReply<QDBusVariant> reply = QDBusConnection::sessionBus().call(msg);
-
-    if (reply.isValid()) {
-        QVariant var = reply.value().variant();
-        if (var.canConvert<QDBusArgument>()) {
-            QDBusArgument arg = var.value<QDBusArgument>();
-            arg >> m_desktops;
-        }
-    }
-
-    QDBusMessage currentMsg =
-        QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/VirtualDesktopManager"),
-            QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
-    currentMsg << QStringLiteral("org.kde.KWin.VirtualDesktopManager") << QStringLiteral("current");
-    QDBusReply<QDBusVariant> currentReply = QDBusConnection::sessionBus().call(currentMsg);
-
-    if (currentReply.isValid()) {
-        m_currentUuid = currentReply.value().variant().toString();
-    }
-
-    QDBusMessage rowsMsg =
-        QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/VirtualDesktopManager"),
-            QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
-    rowsMsg << QStringLiteral("org.kde.KWin.VirtualDesktopManager") << QStringLiteral("rows");
-    QDBusReply<QDBusVariant> rowsReply = QDBusConnection::sessionBus().call(rowsMsg);
-
-    if (rowsReply.isValid()) {
-        const uint rows = rowsReply.value().variant().toUInt();
-        if (rows > 0 && rows != m_rows) {
-            m_rows = rows;
-            emit rowsChanged();
-        }
-    }
-
-    QDBusMessage showingMsg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"),
-        QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
-    showingMsg << QStringLiteral("org.kde.KWin") << QStringLiteral("showingDesktop");
-    QDBusReply<QDBusVariant> showingReply = QDBusConnection::sessionBus().call(showingMsg);
-    if (showingReply.isValid()) {
-        updateShowingDesktop(showingReply.value().variant().toBool());
-    }
+    fetchProperties(QStringLiteral("/VirtualDesktopManager"), QStringLiteral("org.kde.KWin.VirtualDesktopManager"),
+        [this](const QVariantMap& properties) {
+            const QVariant desktops = properties.value(QStringLiteral("desktops"));
+            if (desktops.canConvert<QDBusArgument>()) {
+                QList<KWinDesktopData> list;
+                desktops.value<QDBusArgument>() >> list;
+                if (!list.isEmpty())
+                    m_desktops = std::move(list);
+            }
+            m_currentUuid = properties.value(QStringLiteral("current")).toString();
+            onRowsChanged(properties.value(QStringLiteral("rows")).toUInt());
+            updateActiveId();
+        });
+    fetchProperties(
+        QStringLiteral("/KWin"), QStringLiteral("org.kde.KWin"), [this](const QVariantMap& properties) {
+            if (properties.contains(QStringLiteral("showingDesktop")))
+                updateShowingDesktop(properties.value(QStringLiteral("showingDesktop")).toBool());
+        });
 
     // Asynchronous, because the bus may have to start the activity manager first.
     const auto activityMsg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.ActivityManager"),
@@ -327,7 +337,6 @@ void KWinWorkspaceState::fetchInitialState() {
     });
 
     // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks): the watcher is parented to this object.
-    updateActiveId();
 }
 
 void KWinWorkspaceState::onShowingDesktopChanged(bool showing) {
