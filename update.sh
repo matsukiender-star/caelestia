@@ -404,6 +404,7 @@ elif command -v systemd-run >/dev/null 2>&1; then
         --setenv=QS_DROP_EXPENSIVE_FONTS=1 \
         --setenv=QS_CRASHREPORT_URL="$CRASHREPORT_URL" \
         --setenv=QSG_RENDER_LOOP=threaded \
+        --setenv=MALLOC_CONF="${MALLOC_CONF:-narenas:2}" \
         --setenv=QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000 \
         --setenv=DISABLE_MANGOHUD=1 \
         "${SAFE_MODE_SETENV[@]}" \
@@ -421,6 +422,7 @@ else
     export QS_DROP_EXPENSIVE_FONTS=1
     export QS_CRASHREPORT_URL="$CRASHREPORT_URL"
     export QSG_RENDER_LOOP=threaded
+    export MALLOC_CONF="${MALLOC_CONF:-narenas:2}"
     export QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000
     export DISABLE_MANGOHUD=1
     if [[ "$SAFE_MODE" == 1 ]]; then

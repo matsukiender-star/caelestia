@@ -68,6 +68,10 @@ export QS_DROP_EXPENSIVE_FONTS=1
 # Quickshell's own tracker.
 export QS_CRASHREPORT_URL="https://github.com/caelestia-kde/caelestia/issues/new?template=crash.yml"
 export QSG_RENDER_LOOP=threaded
+# Quickshell allocates with jemalloc, which gives every few threads an arena of their own.
+# The shell has close to a hundred, nearly all idle, and each arena sits on what it freed:
+# two of them hold the same shell in 435 MB instead of 613 MB.
+export MALLOC_CONF="\${MALLOC_CONF:-narenas:2}"
 export QSG_ATLAS_WIDTH="\${QSG_ATLAS_WIDTH:-1024}"
 export QSG_ATLAS_HEIGHT="\${QSG_ATLAS_HEIGHT:-1024}"
 export QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000
