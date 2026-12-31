@@ -3,6 +3,9 @@ qml_module(caelestia-components
     SOURCES
         animatedrepeater.cpp
         lazylistview.cpp
+        lazylistviewattached.cpp
+        lazylistviewdelegates.cpp
+        lazylistviewmodel.cpp
         wavyline.cpp
         buttonrow.cpp
         circularindicatormanager.cpp
