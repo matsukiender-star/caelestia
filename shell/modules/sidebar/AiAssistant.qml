@@ -266,10 +266,26 @@ Item {
         return GlobalConfig.ai.claudeCodeSkipPermissions ? "bypassPermissions" : "default";
     }
 
-    // Auto is the one mode every CLI has; without it the others only read.
-    readonly property bool cliAuto: claudeCodePermissionMode === "auto"
+    // The other CLIs' modes in this chat, by provider.
+    readonly property var cliModes: chatStore.currentProp("cliModes") || ({})
+
+    readonly property var permissionModes: isCliAgent ? CliAgents.agents[provider].modes : claudeCodePermissionModes
+
+    readonly property string permissionMode: isCliAgent ? cliModes[provider] || "default" : ClaudeCode.effectivePermissionMode(claudeCodePermissionMode, GlobalConfig.ai.claudeCodeSkipPermissions)
+
+    // What the Auto button turns on.
+    readonly property string autoMode: isCliAgent ? CliAgents.agents[provider].autoMode : "auto"
+
+    function setPermissionMode(mode) {
+        if (isCliAgent)
+            chatStore.setChatProps(currentChatId, { "cliModes": Object.assign({}, cliModes, { [provider]: mode }) });
+        else
+            setClaudeCodePermissionMode(mode);
+    }
 
     function permissionModeLabel(mode) {
+        if (mode === "default" && isCliAgent)
+            return qsTr("Read-only");
         switch (mode) {
         case "bypassPermissions": return qsTr("Bypass");
         case "acceptEdits": return qsTr("Accept edits");
@@ -1028,7 +1044,7 @@ Item {
             "agent": provider,
             "workingDirectory": claudeCodeCwd(),
             "command": CliAgents.replyCommand(provider, prompt, sid, cliModel, {
-                "auto": cliAuto,
+                "mode": permissionMode,
                 "orchestrator": orchestratorPair()
             })
         });
@@ -1424,7 +1440,8 @@ Item {
         leaveChat();
         chatStore.newChat({
             "claudeCodeCwd": claudeCodeChatCwd,
-            "claudeCodePermissionMode": claudeCodePermissionMode
+            "claudeCodePermissionMode": claudeCodePermissionMode,
+            "cliModes": cliModes
         });
         enterChat();
         attachments.take();
@@ -2377,16 +2394,16 @@ Item {
 
                  type: SplitButton.Tonal
                  verticalPadding: 4
-                 visible: root.isClaudeCode
+                 visible: root.usesCli
 
-                 readonly property MenuItem chosen: menuItems.find(m => m.modelData === ClaudeCode.effectivePermissionMode(root.claudeCodePermissionMode, GlobalConfig.ai.claudeCodeSkipPermissions)) ?? menuItems[0] ?? null
+                 readonly property MenuItem chosen: menuItems.find(m => m.modelData === root.permissionMode) ?? menuItems[0] ?? null
 
                  function followChosen(): void {
                      active = Qt.binding(() => chosen);
                  }
 
                  active: chosen
-                 menu.onItemSelected: item => root.setClaudeCodePermissionMode(item.modelData)
+                 menu.onItemSelected: item => root.setPermissionMode(item.modelData)
 
                  menuItems: permissionVariants.instances
 
@@ -2397,7 +2414,7 @@ Item {
                  Variants {
                      id: permissionVariants
 
-                     model: root.claudeCodePermissionModes
+                     model: root.permissionModes
 
                      delegate: MenuItem {
                          required property string modelData
@@ -2413,11 +2430,11 @@ Item {
                  implicitHeight: providerSelector.height
                  type: IconTextButton.Tonal
                  isToggle: true
-                 checked: root.cliAuto
+                 checked: root.permissionMode === root.autoMode
                  icon: "bolt"
                  text: qsTr("Auto")
                  accessibleName: qsTr("Auto mode: edit files and run commands without asking")
-                 onClicked: root.setClaudeCodePermissionMode(root.cliAuto ? "default" : "auto")
+                 onClicked: root.setPermissionMode(root.permissionMode === root.autoMode ? "default" : root.autoMode)
              }
 
              StyledRect {

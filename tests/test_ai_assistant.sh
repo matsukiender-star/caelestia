@@ -254,23 +254,34 @@ assert.ok(r.duration_ms < 60000 && r.num_turns === 1);
 '
 }
 
-test_auto_mode_lifts_the_read_only_rules() {
+test_each_mode_lifts_only_its_own_rules() {
     have_node || { skip_test "node is not installed"; return 0; }
-    check_ai_js "Auto should replace the read-only rules of every agent, and nothing else should" '
-const run = (p, opts) => CliAgents.replyCommand(p, "hi", "", "default", opts).join(" ");
-const off = { auto: false };
-const rules = opts => JSON.parse(CliAgents.replyCommand("opencode-cli", "hi", "", "default", opts)
-    .find(a => a.startsWith("OPENCODE_CONFIG_CONTENT=")).replace(/^[^=]*=/, "")).permission;
-assert.ok(!("edit" in rules(off)) && !("shell" in rules(off)));
-assert.ok(run("antigravity-cli", off).includes("write_file(*)") && !run("antigravity-cli", off).includes("--mode"));
-assert.ok(run("codex-cli", off).includes("--sandbox read-only"));
+    check_ai_js "an agent should only get what the mode of the chat allows" '
+const cmd = (p, mode) => CliAgents.replyCommand(p, "hi", "", "default", { mode });
+const run = (p, mode) => cmd(p, mode).join(" ");
+const rules = mode => JSON.parse(cmd("opencode-cli", mode).find(a => a.startsWith("OPENCODE_CONFIG_CONTENT=")).replace(/^[^=]*=/, "")).permission;
+const deny = mode => JSON.parse(cmd("antigravity-cli", mode)[cmd("antigravity-cli", mode).indexOf("--settings") + 1]).permissions.deny;
 
-const on = { auto: true };
-assert.ok(rules(on).edit === "allow" && rules(on).shell === "allow");
-assert.strictEqual(rules(on)["*"], "deny", "MCP servers stay out of reach");
-assert.ok(!("edit" in rules(off)), "one reply must not change the next");
-assert.ok(run("antigravity-cli", on).includes("--mode auto") && !run("antigravity-cli", on).includes("deny"));
-assert.ok(run("codex-cli", on).includes("--sandbox workspace-write"));
+for (const mode of ["default", "plan", "nonsense", undefined]) {
+    assert.ok(rules(mode)["*"] === "deny" && !("edit" in rules(mode)) && !("shell" in rules(mode)));
+    assert.ok(deny(mode).includes("write_file(*)") && deny(mode).includes("command(*)"));
+    assert.ok(run("codex-cli", mode).includes("--sandbox read-only"));
+    for (const p of ["opencode-cli", "antigravity-cli", "codex-cli"])
+        assert.strictEqual(run(p, mode).includes("Plan mode:"), mode === "plan");
+}
+
+assert.ok(rules("acceptEdits").edit === "allow" && !("shell" in rules("acceptEdits")));
+assert.ok(!deny("acceptEdits").includes("write_file(*)") && deny("acceptEdits").includes("command(*)"));
+assert.ok(deny("default").includes("write_file(*)"), "one reply must not change the next");
+
+assert.ok(run("opencode-cli", "auto").includes("--auto") && !run("opencode-cli", "auto").includes("OPENCODE_CONFIG_CONTENT="));
+assert.ok(run("antigravity-cli", "auto").includes("--mode auto") && !run("antigravity-cli", "auto").includes("deny"));
+assert.ok(run("codex-cli", "auto").includes("--sandbox workspace-write"));
+
+for (const p of ["opencode-cli", "antigravity-cli", "codex-cli"])
+    assert.ok(CliAgents.agents[p].modes.includes(CliAgents.agents[p].autoMode));
+assert.ok(run("antigravity-cli", "bypassPermissions").includes("--dangerously-skip-permissions"));
+assert.ok(!run("opencode-cli", "bypassPermissions").includes("--auto"), "a mode the agent lacks only reads");
 '
 }
 

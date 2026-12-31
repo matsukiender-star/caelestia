@@ -5,8 +5,8 @@
 
 // Neither CLI can ask for permission without a terminal, and both run commands
 // unasked by default (their plan modes only instruct the model). These rules
-// are enforced by the CLI itself: read and search, nothing else. The chat's
-// Auto mode lifts them.
+// are enforced by the CLI itself: read and search, nothing else. The
+// modes after "plan" lift them in part or whole.
 var opencodeConfig = {
     permission: {
         "*": "deny",
@@ -18,9 +18,6 @@ var opencodeConfig = {
         websearch: "allow"
     }
 };
-// What Auto adds. The MCP servers of the user's configuration stay denied:
-// opencode has no reviewer, and they can send mail or publish.
-var opencodeAuto = { edit: "allow", write: "allow", bash: "allow", shell: "allow", external_directory: "allow" };
 var antigravitySettings = {
     permissions: { deny: ["command(*)", "write_file(*)", "mcp(*)", "execute_url(*)"] }
 };
@@ -29,16 +26,22 @@ var agents = {
     "opencode-cli": {
         name: "opencode CLI",
         bin: "opencode",
+        modes: ["auto", "acceptEdits", "plan", "default"],
+        autoMode: "auto",
         models: "opencode models"
     },
     "antigravity-cli": {
         name: "Antigravity CLI",
         bin: "agy",
+        modes: ["bypassPermissions", "auto", "acceptEdits", "plan", "default"],
+        autoMode: "bypassPermissions",
         models: "sed -n -e 's/^ *\"model\": *\"\\(.*\\)\".*/default\\t\\1/p' -e 's/^ *\"\\(planner\\|executor\\)\": *\"\\(.*\\)\".*/default:\\1\\t\\2/p' \"$HOME/.gemini/antigravity-cli/settings.json\"; agy models"
     },
     "codex-cli": {
         name: "Codex CLI",
         bin: "codex",
+        modes: ["bypassPermissions", "auto", "plan", "default"],
+        autoMode: "auto",
         models: "sed -n 's/^model *= *\"\\(.*\\)\"/default\\t\\1/p' \"$HOME/.codex/config.toml\"; cat \"$HOME/.codex/models_cache.json\""
     }
 };
@@ -104,21 +107,36 @@ function savedRoleModel(models, role) {
     return (saved && roleModels(models, role).find(m => m.label === saved.label) || {}).id || "";
 }
 
-// The command for one reply. opts: { auto, orchestrator: { planner, executor } }.
-// Auto lets the agent edit files and run commands: Antigravity reviews the risky
-// ones, Codex is confined to the working directory, opencode asks nobody.
+// The CLIs' own plan modes do not fit a chat: Antigravity's writes the plan to a
+// file the read-only rules block, opencode's just refuses, Codex has none here.
+var planPrompt = "Plan mode: change nothing. Study the request below and answer with a step-by-step plan for approval.\n\n";
+
+// The command for one reply. opts: { mode, orchestrator: { planner, executor } }.
+// mode is one of the agent's modes, named as Claude Code's; "default" only reads.
+// In "auto" Antigravity reviews the risky commands, Codex is confined to the
+// working directory, and opencode allows all that its configuration does not deny.
 function replyCommand(provider, prompt, sessionId, model, opts) {
-    var auto = !!(opts && opts.auto);
+    var mode = opts && agents[provider].modes.indexOf(opts.mode) !== -1 ? opts.mode : "default";
+    var free = mode === "auto" || mode === "bypassPermissions";
+    if (mode === "plan")
+        prompt = planPrompt + prompt;
     var cmd = launcher.slice();
     var modelArgs = model && model !== "default" ? ["--model", model] : [];
     if (provider === "antigravity-cli") {
-        var settings = auto ? {} : Object.assign({}, antigravitySettings);
+        var deny = antigravitySettings.permissions.deny;
+        if (mode === "acceptEdits")
+            deny = deny.filter(r => r !== "write_file(*)");
+        var settings = free ? {} : { permissions: { deny: deny } };
         if (opts && opts.orchestrator)
             settings.orchestrator = opts.orchestrator;
         cmd.push("agy", "--disable-slash-commands", "--settings", JSON.stringify(settings),
             "--output-format", "stream-json");
-        if (auto)
+        if (mode === "bypassPermissions")
+            cmd.push("--dangerously-skip-permissions");
+        else if (mode === "auto")
             cmd.push("--mode", "auto");
+        else if (mode === "acceptEdits")
+            cmd.push("--mode", "accept-edits");
         cmd = cmd.concat(modelArgs);
         if (sessionId)
             cmd.push("--conversation", sessionId);
@@ -126,7 +144,12 @@ function replyCommand(provider, prompt, sessionId, model, opts) {
         return cmd;
     }
     if (provider === "codex-cli") {
-        cmd.push("codex", "exec", "--sandbox", auto ? "workspace-write" : "read-only", "--skip-git-repo-check", "--json");
+        cmd.push("codex", "exec");
+        if (mode === "bypassPermissions")
+            cmd.push("--dangerously-bypass-approvals-and-sandbox");
+        else
+            cmd.push("--sandbox", mode === "auto" ? "workspace-write" : "read-only");
+        cmd.push("--skip-git-repo-check", "--json");
         if (modelArgs.length > 0) {
             var pair = model.split(":");
             cmd.push("--model", pair[0], "-c", "model_reasoning_effort=" + pair[1]);
@@ -137,9 +160,13 @@ function replyCommand(provider, prompt, sessionId, model, opts) {
         return cmd;
     }
     // A running opencode service would ignore the environment, hence --standalone.
-    var config = auto ? { permission: Object.assign({}, opencodeConfig.permission, opencodeAuto) } : opencodeConfig;
-    cmd.push("env", "OPENCODE_CONFIG_CONTENT=" + JSON.stringify(config),
-        "opencode", "run", "--standalone", "--format", "json");
+    if (!free) {
+        var rules = Object.assign({}, opencodeConfig.permission, mode === "acceptEdits" ? { edit: "allow", write: "allow" } : {});
+        cmd.push("env", "OPENCODE_CONFIG_CONTENT=" + JSON.stringify({ permission: rules }));
+    }
+    cmd.push("opencode", "run", "--standalone", "--format", "json");
+    if (free)
+        cmd.push("--auto");
     cmd = cmd.concat(modelArgs);
     if (sessionId)
         cmd.push("--session", sessionId);
