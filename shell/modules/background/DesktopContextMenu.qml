@@ -40,7 +40,7 @@ Controls.Menu {
             return;
         }
         if (entry.action === "CreateNewItem") {
-            DesktopLayout.controllerFor(root.screenName)?.createNew(entry.template, root.attachTo.x, root.attachTo.y);
+            DesktopLayout.controllerFor(root.screenName)?.fileOps.createNew(entry.template, root.attachTo.x, root.attachTo.y);
             return;
         }
         if (entry.action === "AddWidget") {

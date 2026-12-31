@@ -53,7 +53,7 @@ Item {
     }
 
     function draggedNames(): var {
-        return controller.dragKeys.filter(k => !controller.isGroupKey(k)).map(k => controller.nameOf(k));
+        return controller.drag.dragKeys.filter(k => !controller.isGroupKey(k)).map(k => controller.nameOf(k));
     }
 
     function startTitleRename(): void {
@@ -110,7 +110,7 @@ Item {
         anchors.fill: parent
         enabled: root.open
         acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onPressed: root.controller.closeGroup()
+        onPressed: root.controller.groupActions.closeGroup()
     }
 
     Elevation {
@@ -120,13 +120,14 @@ Item {
         readonly property real wantX: root.anchorRect.x + root.anchorRect.width / 2 - width / 2
         readonly property real wantY: root.anchorRect.y + root.anchorRect.height / 2 - height / 2
 
-        x: Math.max(Tokens.padding.large, Math.min(root.width - width - Tokens.padding.large, wantX))
-        y: Math.max(Tokens.padding.large, Math.min(root.height - height - Tokens.padding.large, wantY))
+        // Inside the icon grid, which already leaves room for the bar.
+        x: Math.max(root.controller.gridX, Math.min(root.controller.gridX + root.controller.cols * root.controller.cellWidth - width, wantX))
+        y: Math.max(root.controller.gridY, Math.min(root.controller.gridY + root.controller.rows * root.controller.cellHeight - height, wantY))
         width: root.columns * root.controller.cellWidth + pad * 2
         height: Math.min(root.height * 0.8, title.height + Tokens.spacing.medium + root.gridRows * root.controller.cellHeight + pad * 2)
         radius: Tokens.rounding.large
         level: 3
-        opacity: root.shown * (root.controller.dragGroup === root.shownId && root.shownId !== "" && !dropArea.containsDrag ? 0.3 : 1)
+        opacity: root.shown * (root.controller.drag.dragGroup === root.shownId && root.shownId !== "" && !dropArea.containsDrag ? 0.3 : 1)
         transform: Scale {
             origin.x: root.anchorRect.x + root.anchorRect.width / 2 - panel.x
             origin.y: root.anchorRect.y + root.anchorRect.height / 2 - panel.y
@@ -176,7 +177,7 @@ Item {
                 onRenameRequested: root.startTitleRename()
                 onRenameCommitted: text => {
                     root.controller.finishRename(title);
-                    root.controller.renameGroup(root.shownId, text);
+                    root.controller.groupActions.renameGroup(root.shownId, text);
                 }
                 onRenameCancelled: root.controller.finishRename(title)
             }
@@ -227,7 +228,7 @@ Item {
                             pointingCursor: DesktopLayout.singleClick
                             selected: root.controller.selection[tileKey] === true && root.open
                             focusVisible: root.controller.keyboardActive && root.controller.focusKey === tileKey && root.open
-                            dimmed: root.controller.dragGroup === root.shownId && root.controller.dragKeys.indexOf(tileKey) !== -1
+                            dimmed: root.controller.drag.dragGroup === root.shownId && root.controller.drag.dragKeys.indexOf(tileKey) !== -1
 
                             Component.onCompleted: {
                                 const next = Object.assign({}, root.controller.tiles);
@@ -247,7 +248,7 @@ Item {
                             onClicked: mouse => root.controller.tileClicked(tileKey, mouse)
                             onDoubleClicked: mouse => root.controller.tileDoubleClicked(tileKey, mouse)
                             onContextMenuRequested: (x, y) => root.controller.tileContextMenu(tileKey, x, y)
-                            onDragRequested: root.controller.beginDrag(tileKey)
+                            onDragRequested: root.controller.drag.beginDrag(tileKey)
                             onRenameCommitted: text => {
                                 root.controller.finishRename(tile);
                                 root.controller.applyRename(tileKey, text);
@@ -271,8 +272,8 @@ Item {
             id: dropArea
 
             function update(drag: var): void {
-                if (root.controller.dragGroup !== root.shownId) {
-                    root.joinHover = root.controller.dragGroup === "";
+                if (root.controller.drag.dragGroup !== root.shownId) {
+                    root.joinHover = root.controller.drag.dragGroup === "";
                     return;
                 }
                 const names = root.draggedNames();
@@ -285,7 +286,7 @@ Item {
             anchors.fill: parent
             enabled: root.open
             onEntered: drag => {
-                if (!root.controller.isInternal(drag)) {
+                if (!root.controller.drag.isInternal(drag)) {
                     drag.accepted = false;
                     return;
                 }
@@ -298,15 +299,15 @@ Item {
                 root.joinHover = false;
             }
             onDropped: drop => {
-                const fromHere = root.controller.dragGroup === root.shownId;
+                const fromHere = root.controller.drag.dragGroup === root.shownId;
                 const index = root.indexAt(drop.x + panel.x, drop.y + panel.y);
                 root.previewOrder = null;
                 root.joinHover = false;
                 drop.accept(Qt.MoveAction);
                 if (fromHere)
-                    root.controller.reorderGroup(root.shownId, root.draggedNames(), index);
-                else if (root.controller.dragGroup === "" && root.controller.groupable(root.controller.dragKeys.concat([DesktopLayout.groupKey(root.shownId)])))
-                    root.controller.makeGroup(root.controller.dragKeys, null, root.shownId);
+                    root.controller.groupActions.reorderGroup(root.shownId, root.draggedNames(), index);
+                else if (root.controller.drag.dragGroup === "" && root.controller.groupActions.groupable(root.controller.drag.dragKeys.concat([DesktopLayout.groupKey(root.shownId)])))
+                    root.controller.groupActions.makeGroup(root.controller.drag.dragKeys, null, root.shownId);
             }
         }
     }

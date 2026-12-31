@@ -110,7 +110,7 @@ Item {
     anchors.fill: parent
     visible: !session.screenConfig.disableQuickshellDesktop && session.screenConfig.enabled && !ContextMenuStore.editMode
     focus: true
-    Keys.onPressed: event => session.handleKey(event)
+    Keys.onPressed: event => session.keyboard.handleKey(event)
 
     DesktopSession {
         id: session
@@ -211,25 +211,25 @@ Item {
     DropArea {
         anchors.fill: parent
         onEntered: drag => {
-            session.adoptForeignDrag(drag);
-            if (!drag.hasUrls && !session.isInternal(drag)) {
+            session.drag.adoptForeignDrag(drag);
+            if (!drag.hasUrls && !session.drag.isInternal(drag)) {
                 drag.accepted = false;
                 return;
             }
-            drag.accept(session.isInternal(drag) ? Qt.MoveAction : Qt.CopyAction);
-            session.updateDropPreview(drag.x, drag.y, session.isInternal(drag));
+            drag.accept(session.drag.isInternal(drag) ? Qt.MoveAction : Qt.CopyAction);
+            session.drag.updateDropPreview(drag.x, drag.y, session.drag.isInternal(drag));
         }
         onPositionChanged: drag => {
-            session.adoptForeignDrag(drag);
-            session.updateDropPreview(drag.x, drag.y, session.isInternal(drag));
+            session.drag.adoptForeignDrag(drag);
+            session.drag.updateDropPreview(drag.x, drag.y, session.drag.isInternal(drag));
         }
         onExited: {
-            session.clearDropPreview();
-            session.resetForeignDrag();
+            session.drag.clearDropPreview();
+            session.drag.resetForeignDrag();
         }
         onDropped: drop => {
-            session.commitDrop(drop);
-            session.resetForeignDrag();
+            session.drag.commitDrop(drop);
+            session.drag.resetForeignDrag();
         }
     }
 
@@ -341,7 +341,7 @@ Item {
         }
 
         Repeater {
-            model: session.dropCells
+            model: session.drag.dropCells
 
             StyledRect {
                 required property var modelData
@@ -375,8 +375,8 @@ Item {
                 z: resizing ? 3 : 0
                 selected: session.selection[key] === true && session.openGroupId === ""
                 focusVisible: session.keyboardActive && session.focusKey === key && session.openGroupId === ""
-                dimmed: session.dragGroup === "" && session.dragKeys.indexOf(key) !== -1
-                mergeTarget: session.mergeKey === key
+                dimmed: session.drag.dragGroup === "" && session.drag.dragKeys.indexOf(key) !== -1
+                mergeTarget: session.drag.mergeKey === key
 
                 Component.onCompleted: {
                     const next = Object.assign({}, session.tiles);
@@ -396,8 +396,8 @@ Item {
                 onClicked: mouse => session.tileClicked(key, mouse)
                 onDoubleClicked: mouse => session.tileDoubleClicked(key, mouse)
                 onContextMenuRequested: (x, y) => session.tileContextMenu(key, x, y)
-                onDragRequested: session.beginDrag(key)
-                onSettingsRequested: session.openWidgetSettings(key)
+                onDragRequested: session.drag.beginDrag(key)
+                onSettingsRequested: session.widgetActions.openWidgetSettings(key)
 
                 Behavior on x {
                     Anim {}
@@ -425,7 +425,7 @@ Item {
 
                 required property string key
                 readonly property var pos: session.displayPositions[key] ?? DesktopLayout.positions[key] ?? null
-                readonly property bool cut: !isGroup && session.cutUris.indexOf(entry?.url) !== -1
+                readonly property bool cut: !isGroup && session.fileOps.cutUris.indexOf(entry?.url) !== -1
 
                 isGroup: session.isGroupKey(key)
                 entry: session.entryOf(key)
@@ -444,8 +444,8 @@ Item {
                 pointingCursor: DesktopLayout.singleClick
                 selected: session.selection[key] === true && session.openGroupId === ""
                 focusVisible: session.keyboardActive && session.focusKey === key && session.openGroupId === ""
-                dimmed: cut || (session.dragGroup === "" && session.dragKeys.indexOf(key) !== -1)
-                mergeTarget: session.mergeKey === key
+                dimmed: cut || (session.drag.dragGroup === "" && session.drag.dragKeys.indexOf(key) !== -1)
+                mergeTarget: session.drag.mergeKey === key
 
                 Component.onCompleted: {
                     const next = Object.assign({}, session.tiles);
@@ -465,7 +465,7 @@ Item {
                 onClicked: mouse => session.tileClicked(key, mouse)
                 onDoubleClicked: mouse => session.tileDoubleClicked(key, mouse)
                 onContextMenuRequested: (x, y) => session.tileContextMenu(key, x, y)
-                onDragRequested: session.beginDrag(key)
+                onDragRequested: session.drag.beginDrag(key)
                 onRenameCommitted: text => {
                     session.finishRename(tile);
                     session.applyRename(key, text);
@@ -507,7 +507,7 @@ Item {
         Drag.dragType: Drag.Automatic
         Drag.supportedActions: Qt.MoveAction | Qt.CopyAction | Qt.LinkAction
         Drag.proposedAction: Qt.MoveAction
-        Drag.onDragFinished: session.endDrag()
+        Drag.onDragFinished: session.drag.endDrag()
     }
 
     DragPreview {

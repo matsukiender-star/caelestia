@@ -181,7 +181,7 @@ DesktopWidget {
                         const dy = mouse.y - pressPos.y;
                         if (dx * dx + dy * dy >= Qt.styleHints.startDragDistance * Qt.styleHints.startDragDistance) {
                             dragSent = true;
-                            root.controller.beginFileDrag([entry.url], visual, pressPos.x - visual.x, pressPos.y - visual.y);
+                            root.controller.drag.beginFileDrag([entry.url], visual, pressPos.x - visual.x, pressPos.y - visual.y);
                         }
                     }
                     onClicked: mouse => {
@@ -247,17 +247,17 @@ DesktopWidget {
             Controls.MenuItem {
                 text: qsTr("Copy")
                 icon: "content_copy"
-                onClicked: root.controller.copyUrls([fileMenu.entry.url], false)
+                onClicked: root.controller.fileOps.copyUrls([fileMenu.entry.url], false)
             },
             Controls.MenuItem {
                 text: qsTr("Cut")
                 icon: "content_cut"
-                onClicked: root.controller.copyUrls([fileMenu.entry.url], true)
+                onClicked: root.controller.fileOps.copyUrls([fileMenu.entry.url], true)
             },
             Controls.MenuItem {
                 text: qsTr("Move to Trash")
                 icon: "delete"
-                onClicked: root.controller.runFileOp(["kioclient", "move", fileMenu.entry.url, "trash:/"], qsTr("File operation failed"), null)
+                onClicked: root.controller.fileOps.runFileOp(["kioclient", "move", fileMenu.entry.url, "trash:/"], qsTr("File operation failed"), null)
             }
         ]
 

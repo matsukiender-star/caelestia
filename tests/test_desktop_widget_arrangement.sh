@@ -8,6 +8,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
 SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
+DRAG_QML="$REPO_ROOT/shell/modules/background/desktopicons/DesktopDragDrop.qml"
 ENGINE="$DESKTOP/desktopicons/LayoutEngine.js"
 MODEL="$DESKTOP/desktopicons/DesktopModel.js"
 ICONS_SRC="$(cat "$ICONS")"
@@ -248,8 +249,8 @@ assert.ok(Engine.inGrid(moved, 4, 3, { w: 1, h: 1 }), "the icon stays on the gri
 
 test_the_preview_and_the_commit_share_one_landing_plan() {
     local preview_body commit_body
-    preview_body="$(function_body "$SESSION" updateDropPreview)"
-    commit_body="$(function_body "$SESSION" commitDrop)"
+    preview_body="$(function_body "$DRAG_QML" updateDropPreview)"
+    commit_body="$(function_body "$DRAG_QML" commitDrop)"
     assert_contains "$preview_body" 'Model.land({' \
         "the drag preview must ask the shared landing plan where the drop goes"
     assert_contains "$commit_body" 'Model.land({' \
@@ -570,11 +571,11 @@ test_refit_keeps_saved_positions_and_preserves_locked_widgets() {
         "refit must not destructively overwrite saved DesktopLayout.positions on resolution change"
     assert_contains "$refit_body" 'Engine.fitIntoGrid(current, cols, rows, spans, lockedKeys())' \
         "refit must pass lockedKeys() so locked widgets are preserved"
-    assert_contains "$refit_body" 'fittedPositions = samePositions(next, current) ? null : next;' \
+    assert_contains "$refit_body" 'fittedPositions = root.samePositions(next, current) ? null : next;' \
         "refit must store temporary fits separately and clear them when returning to the original grid"
     assert_contains "$SESSION_SRC" 'readonly property var displayPositions: previewPositions ?? fittedPositions ?? DesktopLayout.positions' \
         "displayPositions must fall back from previewPositions to fittedPositions to canonical DesktopLayout.positions"
-    assert_contains "$SESSION_SRC" 'Engine.occupantAt(visiblePositionsTopLevel()' \
+    assert_contains "$SESSION_SRC" 'Engine.occupantAt(root.visiblePositionsTopLevel()' \
         "cellOccupant must hit-test fitted visual positions when active"
     assert_contains "$ICONS_SRC" 'Engine.keysInRect(session.visiblePositionsTopLevel()' \
         "marquee selection must hit-test fitted visual positions when active"

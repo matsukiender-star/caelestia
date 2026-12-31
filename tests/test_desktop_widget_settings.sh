@@ -8,6 +8,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
 SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
+KEYBOARD_QML="$REPO_ROOT/shell/modules/background/desktopicons/DesktopKeyboard.qml"
+WIDGETS_QML="$REPO_ROOT/shell/modules/background/desktopicons/DesktopWidgetActions.qml"
 BIG="$DESKTOP/desktopicons/BigItem.qml"
 CATALOG="$DESKTOP/desktopicons/WidgetCatalog.qml"
 FORM="$DESKTOP/desktopicons/WidgetSettingsForm.qml"
@@ -147,7 +149,7 @@ test_the_panel_opens_away_from_the_widget_it_edits() {
     assert_contains "$place" 'a.x - w - gap' "it must be able to open to the left of the card"
     assert_contains "$place" 'a.y + a.height + gap' "it must be able to open under the card"
     assert_file_contains "$DESKTOP/desktopicons/DesktopPanel.qml" 'Math.min(root.parent.width - root.width - root.edge, root.target.x)' "the panel must stay on screen"
-    assert_contains "$(function_body "$SESSION" openWidgetSettings)" 'width: tile.width' "the screen must hand over the card's rectangle, not a point"
+    assert_contains "$(function_body "$WIDGETS_QML" openWidgetSettings)" 'width: tile.width' "the screen must hand over the card's rectangle, not a point"
     assert_file_contains "$LAYOUT" 'signal widgetSettingsRequested(string screenName, var rect, string id)' "the request carries that rectangle across"
 }
 
@@ -282,10 +284,10 @@ test_every_widget_shares_one_frame() {
 test_settings_are_reachable_from_the_card_and_the_menu() {
     assert_file_contains "$BIG" 'onClicked: root.settingsRequested()' "the editor's gear must open the settings"
     assert_file_contains "$BIG" 'visible: root.widgetEditMode && !root.isGroup' "the gear belongs to the editor"
-    assert_file_contains "$ICONS" 'onSettingsRequested: session.openWidgetSettings(key)' "the card must hand its key to the screen"
-    assert_contains "$(function_body "$SESSION" openWidgetSettings)" 'DesktopLayout.widgetSettingsRequested(' "the screen must not open the panel itself"
-    assert_contains "$(function_body "$SESSION" editModeKey)" 'openWidgetSettings(picked[0])' "a picked widget must open its settings from the keyboard too"
-    assert_file_contains "$MENU" 'onClicked: root.controller?.openWidgetSettings(root.firstKey)' "the widget's menu must offer the same panel"
+    assert_file_contains "$ICONS" 'onSettingsRequested: session.widgetActions.openWidgetSettings(key)' "the card must hand its key to the screen"
+    assert_contains "$(function_body "$WIDGETS_QML" openWidgetSettings)" 'DesktopLayout.widgetSettingsRequested(' "the screen must not open the panel itself"
+    assert_contains "$(function_body "$KEYBOARD_QML" editModeKey)" 'openWidgetSettings(picked[0])' "a picked widget must open its settings from the keyboard too"
+    assert_file_contains "$MENU" 'onClicked: root.controller?.widgetActions.openWidgetSettings(root.firstKey)' "the widget's menu must offer the same panel"
     assert_file_contains "$WINDOW" 'widgetSettings.openAt(rect, id)' "one panel per screen must follow the request"
 }
 

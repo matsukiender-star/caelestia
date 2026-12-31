@@ -8,6 +8,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DESKTOP="$REPO_ROOT/shell/modules/background"
 ICONS="$DESKTOP/DesktopIcons.qml"
 SESSION="$DESKTOP/desktopicons/DesktopSession.qml"
+KEYBOARD_QML="$REPO_ROOT/shell/modules/background/desktopicons/DesktopKeyboard.qml"
+WIDGETS_QML="$REPO_ROOT/shell/modules/background/desktopicons/DesktopWidgetActions.qml"
 BIG="$DESKTOP/desktopicons/BigItem.qml"
 ENGINE="$DESKTOP/desktopicons/LayoutEngine.js"
 MENU="$DESKTOP/DesktopContextMenu.qml"
@@ -51,18 +53,18 @@ test_the_card_has_one_drag_surface() {
 
 test_the_key_handler_dispatches_the_mode_once() {
     local handle
-    handle="$(function_body "$SESSION" handleKey)"
+    handle="$(function_body "$KEYBOARD_QML" handleKey)"
     assert_not_contains "$handle" "widgetEditMode" "the key handler must not grow a mode check per shortcut"
     assert_contains "$handle" "editModeKey(event, ctrl)" "the mode's keys must be dispatched in one place"
-    assert_contains "$(function_body "$SESSION" editModeKey)" "WidgetEditor.close();" "Escape must leave the mode"
+    assert_contains "$(function_body "$KEYBOARD_QML" editModeKey)" "WidgetEditor.close();" "Escape must leave the mode"
 }
 
 test_adding_and_pasting_share_one_placement() {
-    assert_contains "$(function_body "$SESSION" addWidget)" "placeWidgets(" "adding must use the shared placement"
-    assert_contains "$(function_body "$SESSION" pasteWidgets)" "placeWidgets(" "pasting must use the shared placement"
-    assert_contains "$(function_body "$SESSION" placeWidgets)" "Engine.placeSpecs(" "placement must be the engine's, so it is testable"
-    assert_contains "$(function_body "$SESSION" placeWidgets)" "DesktopLayout.autoArrange" "adding and pasting must both honour auto-arrange"
-    assert_contains "$(function_body "$SESSION" copyWidgets)" "WidgetEditor.clipboard" "a copy belongs to the editor"
+    assert_contains "$(function_body "$WIDGETS_QML" addWidget)" "placeWidgets(" "adding must use the shared placement"
+    assert_contains "$(function_body "$WIDGETS_QML" pasteWidgets)" "placeWidgets(" "pasting must use the shared placement"
+    assert_contains "$(function_body "$WIDGETS_QML" placeWidgets)" "Engine.placeSpecs(" "placement must be the engine's, so it is testable"
+    assert_contains "$(function_body "$WIDGETS_QML" placeWidgets)" "DesktopLayout.autoArrange" "adding and pasting must both honour auto-arrange"
+    assert_contains "$(function_body "$WIDGETS_QML" copyWidgets)" "WidgetEditor.clipboard" "a copy belongs to the editor"
 }
 
 test_placement_is_pure_and_never_overlaps() {
@@ -95,12 +97,12 @@ test_the_pill_carries_both_modes() {
     assert_file_contains "$OVERLAY" 'qsTr("Editing widgets")' "the widget mode says which mode it is"
     assert_file_contains "$OVERLAY" 'WidgetEditor.close()' "the toolbar must be a way out"
     assert_file_contains "$OVERLAY" 'enabled: win.plasma' "the pill is a button itself only in the Plasma mode"
-    assert_file_contains "$OVERLAY" 'win.controller.requestWidgetGallery()' "the toolbar must not invent gallery coordinates"
+    assert_file_contains "$OVERLAY" 'win.controller.widgetActions.requestWidgetGallery()' "the toolbar must not invent gallery coordinates"
     assert_eq "1" "$(grep -c 'EditModeOverlay\.qml' "$SHELL_ROOT")" "one overlay must serve both modes"
 }
 
 test_editing_never_launches_anything() {
-    assert_contains "$(function_body "$SESSION" openKeys)" "if (widgetEditMode)" "opening files while editing must be impossible"
+    assert_contains "$(function_body "$SESSION" openKeys)" "if (root.widgetEditMode)" "opening files while editing must be impossible"
 }
 
 test_the_grid_and_identity_show_while_editing() {

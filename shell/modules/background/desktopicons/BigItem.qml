@@ -386,7 +386,7 @@ Item {
             onRenameRequested: root.controller.startRename(root.key)
             onRenameCommitted: text => {
                 root.controller.finishRename(root);
-                root.controller.renameGroup(root.itemId, text);
+                root.controller.groupActions.renameGroup(root.itemId, text);
             }
             onRenameCancelled: root.controller.finishRename(root)
         }
@@ -571,7 +571,7 @@ Item {
             if (!pressed)
                 return;
             const s = resized(mapToItem(root.controller.viewItem, mouse.x, mouse.y));
-            root.controller.previewResize(root.key, s.w, s.h, {
+            root.controller.widgetActions.previewResize(root.key, s.w, s.h, {
                 col: s.col,
                 row: s.row
             });
@@ -581,15 +581,15 @@ Item {
             const pos = root.controller.displayPositions[root.key] ?? startPos;
             // A click that never moved the border must not rewrite the layout.
             if (s.w === startSpan.w && s.h === startSpan.h && pos.col === startPos.col && pos.row === startPos.row) {
-                root.controller.endResizePreview();
+                root.controller.widgetActions.endResizePreview();
                 return;
             }
-            root.controller.resizeItem(root.key, s.w, s.h, {
+            root.controller.widgetActions.resizeItem(root.key, s.w, s.h, {
                 col: pos.col,
                 row: pos.row
             });
         }
-        onCanceled: root.controller.endResizePreview()
+        onCanceled: root.controller.widgetActions.endResizePreview()
 
         Behavior on opacity {
             Anim {

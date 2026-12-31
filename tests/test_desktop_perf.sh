@@ -10,6 +10,8 @@ BG_SRC="$(cat "$DESKTOP/Background.qml")"
 BG_CONFIG="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Config/backgroundconfig.hpp")"
 ICONS_SRC="$(cat "$DESKTOP/DesktopIcons.qml")"
 SESSION_SRC="$(cat "$DESKTOP/desktopicons/DesktopSession.qml")"
+DRAG_QML="$REPO_ROOT/shell/modules/background/desktopicons/DesktopDragDrop.qml"
+WIDGETS_QML="$REPO_ROOT/shell/modules/background/desktopicons/DesktopWidgetActions.qml"
 BIG_SRC="$(cat "$DESKTOP/desktopicons/BigItem.qml")"
 SYSTEM_SRC="$(cat "$DESKTOP/desktopicons/widgets/SystemWidget.qml")"
 SHADER_SRC="$(cat "$REPO_ROOT/shell/plugin/src/Caelestia/Components/shaders/liquidglass.frag")"
@@ -26,10 +28,10 @@ test_the_system_widget_has_no_endless_animation() {
 }
 
 test_drag_previews_are_rebuilt_only_when_the_plan_changes() {
-    assert_contains "$SESSION_SRC" 'property string previewPlanKey' "the last drop plan is remembered"
-    assert_contains "$SESSION_SRC" 'if (planKey === previewPlanKey)' "an unchanged drop plan must not rebuild the preview"
-    assert_contains "$SESSION_SRC" 'previewPlanKey = "";' "clearing the preview must forget the plan"
-    assert_contains "$SESSION_SRC" 'if (span && span.w === w && span.h === h)' "an unchanged resize span must not rebuild the preview"
+    assert_contains "$(cat "$DRAG_QML")" 'property string previewPlanKey' "the last drop plan is remembered"
+    assert_contains "$(cat "$DRAG_QML")" 'if (planKey === root.previewPlanKey)' "an unchanged drop plan must not rebuild the preview"
+    assert_contains "$(cat "$DRAG_QML")" 'previewPlanKey = "";' "clearing the preview must forget the plan"
+    assert_contains "$(cat "$WIDGETS_QML")" 'if (span && span.w === w && span.h === h)' "an unchanged resize span must not rebuild the preview"
 }
 
 test_the_frosted_cards_share_one_blurred_wallpaper() {

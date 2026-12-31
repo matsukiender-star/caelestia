@@ -28,7 +28,7 @@ Controls.Menu {
     }
 
     function run(action: string): void {
-        controller?.transfer(urls, dest, action, cell);
+        controller?.fileOps.transfer(urls, dest, action, cell);
         urls = [];
     }
 

@@ -182,51 +182,56 @@ test_toggling_desktop_icons_rebuilds_the_entries() {
 
 # The view and the desktop tiles hold the session rather than the other way
 # round, so a member the session does not declare reads as undefined at
-# runtime. These three checks keep that seam honest: QML cannot reach a child
+# runtime. These two checks keep that seam honest: QML cannot reach a child
 # object by id through its owner, and the session is a non-visual Scope, so it
 # is neither a list of models nor an item to map coordinates against.
-test_the_view_only_asks_the_session_for_declared_members() {
+test_the_desktop_only_asks_the_session_for_declared_members() {
     command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
 
-    python3 - "$REPO_ROOT/shell/modules/background/DesktopIcons.qml" \
-        "$REPO_ROOT/shell/modules/background/desktopicons/DesktopSession.qml" <<'PY' \
-        || fail "DesktopIcons.qml reads a member DesktopSession.qml does not declare"
-import re
-import sys
-
-view = open(sys.argv[1], encoding="utf-8").read()
-session = open(sys.argv[2], encoding="utf-8").read()
-declared = set(re.findall(r"^    (?:readonly )?property\s+(?:alias\s+)?[\w<>.]+ (\w+)", session, re.M))
-declared |= set(re.findall(r"^    required property\s+[\w<>.]+ (\w+)", session, re.M))
-declared |= set(re.findall(r"^    function (\w+)", session, re.M))
-missing = sorted(set(re.findall(r"\bsession\.(\w+)", view)) - declared)
-if missing:
-    sys.exit("undeclared session member(s): " + ", ".join(missing))
-PY
-}
-
-test_the_desktop_reads_only_controller_members_the_session_declares() {
-    command -v python3 >/dev/null 2>&1 || { skip_test "python3 is not installed"; return 0; }
-
-    python3 - "$REPO_ROOT/shell/modules/background" <<'PY' \
-        || fail "a desktop widget reads a controller member DesktopSession.qml does not declare"
+    python3 - "$REPO_ROOT/shell/modules" <<'PY' \
+        || fail "a desktop file reads a member the session or one of its pieces does not declare"
 import re
 import sys
 from pathlib import Path
 
-root = Path(sys.argv[1])
-session = (root / "desktopicons/DesktopSession.qml").read_text(encoding="utf-8")
-declared = set(re.findall(r"^    (?:readonly )?property\s+(?:alias\s+)?[\w<>.]+ (\w+)", session, re.M))
-declared |= set(re.findall(r"^    required property\s+[\w<>.]+ (\w+)", session, re.M))
-declared |= set(re.findall(r"^    function (\w+)", session, re.M))
-missing = {}
-for path in sorted(root.rglob("*.qml")):
-    text = path.read_text(encoding="utf-8")
-    for match in re.finditer(r"(?:\bcontroller|\broot\.controller)\??\.(\w+)", text):
-        if match.group(1) not in declared:
-            missing.setdefault(match.group(1), set()).add(path.name)
+modules = Path(sys.argv[1])
+icons = modules / "background/desktopicons"
+MEMBER = r"^    (?:(?:required|readonly) )*property\s+(?:alias\s+)?[\w<>.]+ (\w+)|^    function (\w+)"
+
+
+def declared(path):
+    return {a or b for a, b in re.findall(MEMBER, path.read_text(encoding="utf-8"), re.M)}
+
+
+session_file = icons / "DesktopSession.qml"
+session_text = session_file.read_text(encoding="utf-8")
+session = declared(session_file)
+pieces = {
+    name: declared(icons / f"{kind}.qml")
+    for kind, name in re.findall(r"^    readonly property (Desktop\w+) (\w+): \1 \{", session_text, re.M)
+}
+assert len(pieces) == 5, f"unexpected session pieces: {sorted(pieces)}"
+piece_files = {f"Desktop{name}" for name in ("FileOps", "DragDrop", "Keyboard", "GroupActions", "WidgetActions")}
+
+missing = set()
+for path in sorted((modules / "background").rglob("*.qml")):
+    text = re.sub(r"//.*", "", path.read_text(encoding="utf-8"))
+    owner = r"(?:\bcontroller|\bsession|\bcontrollerFor\([^()]*\))"
+    if path == session_file:
+        owner = r"\broot"
+    for member, sub in re.findall(owner + r"\??\.(\w+)(?:\??\.(\w+))?", text):
+        if member not in session:
+            missing.add(f"{path.name}: {member}")
+        elif sub and member in pieces and sub not in pieces[member]:
+            missing.add(f"{path.name}: {member}.{sub}")
+    if path.stem in piece_files:
+        own = declared(path)
+        missing |= {f"{path.name}: root.{m}" for m in re.findall(r"(?<![\w.])root\.(\w+)", text) if m not in own}
+        # A session member used bare inside a piece would be undefined there.
+        code = re.sub(r'"(?:\\.|[^"\\])*"', '""', text)
+        missing |= {f"{path.name}: bare {m}()" for m in re.findall(r"(?<![\w.])(\w+)\(", code) if m in session | own and f"function {m}(" not in code}
 if missing:
-    sys.exit("; ".join(f"{name} ({', '.join(sorted(files))})" for name, files in sorted(missing.items())))
+    sys.exit("undeclared: " + "; ".join(sorted(missing)))
 PY
 }
 

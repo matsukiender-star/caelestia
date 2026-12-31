@@ -113,7 +113,7 @@ Item {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
                                 root.open = false;
-                                root.controller.addWidget(card.modelData.type, root.cell);
+                                root.controller.widgetActions.addWidget(card.modelData.type, root.cell);
                             }
                         }
                     }

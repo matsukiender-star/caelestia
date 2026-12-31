@@ -94,16 +94,16 @@ Controls.Menu {
             onClicked: {
                 const size = root.controller?.widgetCatalog.group.size ?? { w: 2, h: 2 };
                 if (root.firstIsBig)
-                    root.controller?.resizeItem(root.firstKey, 1, 1);
+                    root.controller?.widgetActions.resizeItem(root.firstKey, 1, 1);
                 else
-                    root.controller?.resizeItem(root.firstKey, size.w, size.h);
+                    root.controller?.widgetActions.resizeItem(root.firstKey, size.w, size.h);
             }
         },
         Controls.MenuItem {
             text: qsTr("Widget Settings...")
             icon: "tune"
             visible: root.single && root.firstWidget !== null
-            onClicked: root.controller?.openWidgetSettings(root.firstKey)
+            onClicked: root.controller?.widgetActions.openWidgetSettings(root.firstKey)
         },
         Controls.MenuItem {
             text: qsTr("Change Folder...")
@@ -120,14 +120,14 @@ Controls.Menu {
         Controls.MenuItem {
             text: qsTr("Group Items")
             icon: "folder_special"
-            visible: root.groupId === "" && (root.controller?.groupable(root.keys) ?? false)
-            onClicked: root.controller?.groupSelection()
+            visible: root.groupId === "" && (root.controller?.groupActions.groupable(root.keys) ?? false)
+            onClicked: root.controller?.groupActions.groupSelection()
         },
         Controls.MenuItem {
             text: qsTr("Ungroup")
             icon: "folder_off"
             visible: root.groupId === "" && root.hasGroups
-            onClicked: root.keys.filter(k => root.controller?.isGroupKey(k) ?? false).forEach(k => root.controller?.ungroup(root.controller.nameOf(k)))
+            onClicked: root.keys.filter(k => root.controller?.isGroupKey(k) ?? false).forEach(k => root.controller?.groupActions.ungroup(root.controller.nameOf(k)))
         },
         Controls.MenuItem {
             text: qsTr("Remove from Group")
@@ -135,27 +135,27 @@ Controls.Menu {
             visible: root.groupId !== ""
             onClicked: {
                 const id = root.groupId;
-                root.controller?.closeGroup();
-                root.controller?.removeFromGroup(id, root.keys.map(k => root.controller.nameOf(k)), null);
+                root.controller?.groupActions.closeGroup();
+                root.controller?.groupActions.removeFromGroup(id, root.keys.map(k => root.controller.nameOf(k)), null);
             }
         },
         Controls.MenuItem {
             text: qsTr("Copy")
             icon: "content_copy"
             visible: root.hasFiles
-            onClicked: root.controller?.copyKeys(root.keys, false)
+            onClicked: root.controller?.fileOps.copyKeys(root.keys, false)
         },
         Controls.MenuItem {
             text: qsTr("Cut")
             icon: "content_cut"
             visible: root.hasFiles
-            onClicked: root.controller?.copyKeys(root.keys, true)
+            onClicked: root.controller?.fileOps.copyKeys(root.keys, true)
         },
         Controls.MenuItem {
             text: root.hasGroups ? qsTr("Move Contents to Trash") : qsTr("Move to Trash")
             icon: "delete"
             visible: root.hasFiles
-            onClicked: root.controller?.trashKeys(root.keys)
+            onClicked: root.controller?.fileOps.trashKeys(root.keys)
         },
         Controls.MenuItem {
             text: root.widgetsAllLocked ? (root.selectedWidgets.length > 1 ? qsTr("Unlock Widgets") : qsTr("Unlock Widget")) : (root.selectedWidgets.length > 1 ? qsTr("Lock Widgets") : qsTr("Lock Widget"))
@@ -167,7 +167,7 @@ Controls.Menu {
             text: root.keys.filter(k => root.controller?.isWidgetKey(k) ?? false).length > 1 ? qsTr("Remove Widgets") : qsTr("Remove Widget")
             icon: "close"
             visible: root.hasWidgets
-            onClicked: root.controller?.removeWidgets(root.keys)
+            onClicked: root.controller?.widgetActions.removeWidgets(root.keys)
         }
     ]
 

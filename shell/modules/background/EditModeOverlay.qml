@@ -139,7 +139,7 @@ Variants {
                     type: IconTextButton.Text
                     icon: "add"
                     text: qsTr("Add widget")
-                    onClicked: win.controller.requestWidgetGallery()
+                    onClicked: win.controller.widgetActions.requestWidgetGallery()
                 }
 
                 IconTextButton {

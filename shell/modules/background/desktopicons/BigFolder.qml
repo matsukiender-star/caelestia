@@ -81,7 +81,7 @@ Item {
             required property int index
             readonly property var modelData: root.controller.files[name] ?? null
             readonly property string memberKey: DesktopLayout.fileKey(name)
-            readonly property bool dragged: root.controller.dragGroup === root.groupId && root.controller.dragKeys.indexOf(memberKey) !== -1
+            readonly property bool dragged: root.controller.drag.dragGroup === root.groupId && root.controller.drag.dragKeys.indexOf(memberKey) !== -1
             readonly property bool fits: index < root.shownCount
 
             x: root.slotX(index)
@@ -161,7 +161,7 @@ Item {
                     if (dx * dx + dy * dy >= Qt.styleHints.startDragDistance * Qt.styleHints.startDragDistance) {
                         dragSent = true;
                         root.hoveredSlot = null;
-                        root.controller.beginMemberDrag(root.groupId, slotItem.name, icon, pressPos.x - icon.x, pressPos.y - icon.y);
+                        root.controller.drag.beginMemberDrag(root.groupId, slotItem.name, icon, pressPos.x - icon.x, pressPos.y - icon.y);
                     }
                 }
                 onClicked: mouse => {
@@ -237,7 +237,7 @@ Item {
             enabled: root.overflow
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: root.controller.openGroup(root.groupId)
+            onClicked: root.controller.groupActions.openGroup(root.groupId)
         }
     }
 
