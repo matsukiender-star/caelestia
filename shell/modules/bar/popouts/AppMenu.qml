@@ -12,7 +12,6 @@ import Caelestia.Config
 import Caelestia.Port
 import qs.components
 import qs.components.controls
-import qs.components.effects
 import qs.components.images
 import qs.services
 import qs.utils
@@ -74,12 +73,18 @@ ColumnLayout {
     }
     readonly property string workspaceLabel: {
         const id = root.currentWsId;
-        const wsObj = (DesktopPort.workspaces.list || []).find(w => w.index === id || w.id === id);
-        if (wsObj && wsObj.name && isNaN(wsObj.name))
-            return wsObj.name;
-        return (id !== undefined && id > 0) ? qsTr("Workspace %1").arg(id) : qsTr("Workspace 1");
+        const ws = (DesktopPort.workspaces.list || []).find(w => w.index === id || w.id === id);
+        return root.workspaceName(ws, id > 0 ? id : 1);
     }
     readonly property var workspacesList: (DesktopPort.workspaces.list && DesktopPort.workspaces.list.length > 0) ? DesktopPort.workspaces.list : [{ id: "1", name: "1", index: 1, active: true }]
+
+    function close(): void {
+        root.popouts.hasCurrent = false;
+    }
+
+    function workspaceName(ws: var, id: int): string {
+        return ws?.name && isNaN(ws.name) ? ws.name : qsTr("Workspace %1").arg(id);
+    }
 
     function requestIcon(): void {
         if (root.activeWindow && root.activeWindow.address)
@@ -92,7 +97,7 @@ ColumnLayout {
 
     function openRecent(entry: var): void {
         Launch.exec(["xdg-open", entry.path]);
-        root.popouts.hasCurrent = false;
+        root.close();
     }
 
     function triggerNativeMenu(): void {
@@ -100,7 +105,7 @@ ColumnLayout {
         const x = root.popouts.isHorizontal ? Math.round(center) : Math.round(root.width);
         const y = root.popouts.isHorizontal ? Math.round(Tokens.sizes.bar.innerWidth) : Math.round(center);
         DesktopPort.windows.showAppMenu(root.activeWindow?.menuService ?? "", root.activeWindow?.menuObject ?? "", x, y, 0);
-        root.popouts.hasCurrent = false;
+        root.close();
     }
 
     function selectWorkspace(wsId: int): void {
@@ -109,7 +114,7 @@ ColumnLayout {
         }
         DesktopPort.workspaces.setDesktop(wsId);
         root.wsMenuOpen = false;
-        root.popouts.hasCurrent = false;
+        root.close();
     }
 
     onActiveWindowChanged: root.requestIcon()
@@ -257,105 +262,38 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: Tokens.spacing.extraSmall * root.scaleOffset
 
-                StyledRect {
-                    id: minBtn
-
-                    Layout.fillWidth: true
-                    implicitHeight: 32 * root.scaleOffset
-                    radius: Tokens.rounding.small * root.scaleOffset
-                    color: Colours.tPalette.m3surfaceContainerHigh
-
-                    StateLayer {
-                        anchors.fill: parent
-                        radius: minBtn.radius
-                        onClicked: {
-                            DesktopPort.windows.minimizeWindow(root.activeWindow.address);
-                            root.popouts.hasCurrent = false;
-                        }
-                    }
-
-                    MaterialIcon {
-                        anchors.centerIn: parent
-                        text: "minimize"
-                        color: Colours.palette.m3onSurface
-                        fontStyle: Tokens.font.icon.builders.small.size(18 * root.scaleOffset).build()
+                WindowButton {
+                    icon: "minimize"
+                    onClicked: {
+                        DesktopPort.windows.minimizeWindow(root.activeWindow.address);
+                        root.close();
                     }
                 }
 
-                StyledRect {
-                    id: maxBtn
-
-                    Layout.fillWidth: true
-                    implicitHeight: 32 * root.scaleOffset
-                    radius: Tokens.rounding.small * root.scaleOffset
-                    color: Colours.tPalette.m3surfaceContainerHigh
-
-                    StateLayer {
-                        anchors.fill: parent
-                        radius: maxBtn.radius
-                        onClicked: {
-                            const isMax = Boolean(root.activeWindow.maximized);
-                            DesktopPort.windows.maximizeWindow(root.activeWindow.address, !isMax, !isMax);
-                            root.popouts.hasCurrent = false;
-                        }
-                    }
-
-                    MaterialIcon {
-                        anchors.centerIn: parent
-                        text: root.activeWindow?.maximized ? "fullscreen_exit" : "crop_square"
-                        color: Colours.palette.m3onSurface
-                        fontStyle: Tokens.font.icon.builders.small.size(18 * root.scaleOffset).build()
+                WindowButton {
+                    icon: root.activeWindow?.maximized ? "fullscreen_exit" : "crop_square"
+                    onClicked: {
+                        const maximize = !root.activeWindow.maximized;
+                        DesktopPort.windows.maximizeWindow(root.activeWindow.address, maximize, maximize);
+                        root.close();
                     }
                 }
 
-                StyledRect {
-                    id: fsBtn
-
-                    Layout.fillWidth: true
-                    implicitHeight: 32 * root.scaleOffset
-                    radius: Tokens.rounding.small * root.scaleOffset
-                    color: Colours.tPalette.m3surfaceContainerHigh
-
-                    StateLayer {
-                        anchors.fill: parent
-                        radius: fsBtn.radius
-                        onClicked: {
-                            const isFs = Boolean(root.activeWindow.fullscreen);
-                            DesktopPort.windows.setFullscreen(root.activeWindow.address, !isFs);
-                            root.popouts.hasCurrent = false;
-                        }
-                    }
-
-                    MaterialIcon {
-                        anchors.centerIn: parent
-                        text: root.activeWindow?.fullscreen ? "close_fullscreen" : "fullscreen"
-                        color: Colours.palette.m3onSurface
-                        fontStyle: Tokens.font.icon.builders.small.size(18 * root.scaleOffset).build()
+                WindowButton {
+                    icon: root.activeWindow?.fullscreen ? "close_fullscreen" : "fullscreen"
+                    onClicked: {
+                        DesktopPort.windows.setFullscreen(root.activeWindow.address, !root.activeWindow.fullscreen);
+                        root.close();
                     }
                 }
 
-                StyledRect {
-                    id: closeBtn
-
-                    Layout.fillWidth: true
-                    implicitHeight: 32 * root.scaleOffset
-                    radius: Tokens.rounding.small * root.scaleOffset
+                WindowButton {
                     color: Qt.alpha(Colours.palette.m3error, 0.15)
-
-                    StateLayer {
-                        anchors.fill: parent
-                        radius: closeBtn.radius
-                        onClicked: {
-                            DesktopPort.windows.closeWindow(root.activeWindow.address);
-                            root.popouts.hasCurrent = false;
-                        }
-                    }
-
-                    MaterialIcon {
-                        anchors.centerIn: parent
-                        text: "close"
-                        color: Colours.palette.m3error
-                        fontStyle: Tokens.font.icon.builders.small.size(18 * root.scaleOffset).build()
+                    ink: Colours.palette.m3error
+                    icon: "close"
+                    onClicked: {
+                        DesktopPort.windows.closeWindow(root.activeWindow.address);
+                        root.close();
                     }
                 }
             }
@@ -373,156 +311,10 @@ ColumnLayout {
             onClicked: root.wsMenuOpen = false
         }
 
-        TransformWatcher {
-            id: wsWatcher
-
-            a: headerCard
-            b: wsSelectorBtn
-        }
-
-        StyledRect {
-            id: wsMenuDropdown
-
-            readonly property real entryHeight: Math.round(32 * root.scaleOffset)
-            readonly property real entrySpacing: Tokens.spacing.extraSmall * root.scaleOffset
-            readonly property int maxVisibleEntries: 3
-            readonly property int entryCount: root.workspacesList.length
-            readonly property int visibleEntries: Math.min(entryCount, maxVisibleEntries)
-            readonly property real visibleListHeight: entryCount > 0 ? (visibleEntries * entryHeight + (visibleEntries - 1) * entrySpacing) : 0
-
-            visible: root.wsMenuOpen
-            z: 999
-            x: {
-                wsWatcher.transform;
-                const pt = wsSelectorBtn.mapToItem(headerCard, wsSelectorBtn.width, 0);
-                return Math.max(0, (pt ? pt.x : 0) - width);
-            }
-            y: {
-                wsWatcher.transform;
-                const pt = wsSelectorBtn.mapToItem(headerCard, 0, wsSelectorBtn.height);
-                return (pt ? pt.y : 0) + Tokens.spacing.extraSmall * root.scaleOffset;
-            }
-            implicitWidth: Math.max(
-                160 * root.scaleOffset,
-                wsSelectorBtn.implicitWidth + 36 * root.scaleOffset
-            )
-            implicitHeight: visibleListHeight + Tokens.padding.small * 2 * root.scaleOffset
-            radius: Tokens.rounding.medium * root.scaleOffset
-            color: Colours.tPalette.m3surfaceContainerHighest
-            border.color: Colours.palette.m3outlineVariant
-            border.width: 1
-
-            Connections {
-                function onWsMenuOpenChanged(): void {
-                    if (root.wsMenuOpen && wsMenuDropdown.entryCount > wsMenuDropdown.maxVisibleEntries) {
-                        Qt.callLater(() => {
-                            const list = root.workspacesList || [];
-                            const idx = list.findIndex((w, i) => (w.index ?? (i + 1)) === root.currentWsId);
-                            if (idx > 0) {
-                                const targetY = Math.max(0, Math.min(
-                                    wsFlickable.contentHeight - wsFlickable.height,
-                                    idx * (wsMenuDropdown.entryHeight + wsMenuDropdown.entrySpacing)
-                                ));
-                                wsFlickable.contentY = targetY;
-                            } else {
-                                wsFlickable.contentY = 0;
-                            }
-                        });
-                    }
-                }
-
-                target: root
-            }
-
-            Flickable {
-                id: wsFlickable
-
-                anchors.fill: parent
-                anchors.margins: Tokens.padding.small * root.scaleOffset
-                contentWidth: width
-                contentHeight: wsItemsCol.implicitHeight
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                interactive: contentHeight > height
-
-                WheelHandler {
-                    acceptedModifiers: Qt.NoModifier
-                    onWheel: event => {
-                        if (wsFlickable.contentHeight > wsFlickable.height) {
-                            wsFlickable.contentY = Math.max(0, Math.min(wsFlickable.contentHeight - wsFlickable.height, wsFlickable.contentY - event.angleDelta.y));
-                        }
-                    }
-                }
-
-                ScrollBar.vertical: StyledScrollBar {
-                    flickable: wsFlickable
-                }
-
-                Column {
-                    id: wsItemsCol
-
-                    width: wsFlickable.width - (wsMenuDropdown.entryCount > wsMenuDropdown.maxVisibleEntries ? (Tokens.padding.small * root.scaleOffset) : 0)
-                    spacing: wsMenuDropdown.entrySpacing
-
-                    Repeater {
-                        model: root.workspacesList
-
-                        StyledRect {
-                            id: wsItemPill
-
-                            required property var modelData
-                            required property int index
-
-                            readonly property int wsId: modelData.index ?? (index + 1)
-                            readonly property bool isSelected: root.currentWsId === wsId
-
-                            width: parent.width
-                            height: wsMenuDropdown.entryHeight
-                            implicitHeight: wsMenuDropdown.entryHeight
-                            radius: Tokens.rounding.full
-                            color: isSelected ? Colours.palette.m3primary : Colours.tPalette.m3surfaceContainerHigh
-
-                            RowLayout {
-                                id: wsItemContent
-
-                                anchors.fill: parent
-                                anchors.leftMargin: Tokens.padding.medium * root.scaleOffset
-                                anchors.rightMargin: Tokens.padding.medium * root.scaleOffset
-                                spacing: Tokens.spacing.extraSmall * root.scaleOffset
-
-                                StyledText {
-                                    id: wsItemText
-
-                                    Layout.alignment: Qt.AlignVCenter
-                                    Layout.fillWidth: true
-                                    elide: Text.ElideRight
-                                    text: {
-                                        if (wsItemPill.modelData.name && isNaN(wsItemPill.modelData.name))
-                                            return wsItemPill.modelData.name;
-                                        return qsTr("Workspace %1").arg(wsItemPill.wsId);
-                                    }
-                                    font: Tokens.font.label.builders.small.size(Tokens.font.label.small.pointSize * root.fontScale).build()
-                                    color: wsItemPill.isSelected ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
-                                }
-
-                                MaterialIcon {
-                                    visible: wsItemPill.isSelected
-                                    Layout.alignment: Qt.AlignVCenter
-                                    text: "check"
-                                    fontStyle: Tokens.font.icon.builders.small.size(14 * root.scaleOffset).build()
-                                    color: Colours.palette.m3onPrimary
-                                }
-                            }
-
-                            StateLayer {
-                                anchors.fill: parent
-                                radius: wsItemPill.radius
-                                onClicked: root.selectWorkspace(wsItemPill.wsId)
-                            }
-                        }
-                    }
-                }
-            }
+        WorkspaceMenu {
+            menu: root
+            button: wsSelectorBtn
+            card: headerCard
         }
     }
 
@@ -542,231 +334,43 @@ ColumnLayout {
             y: Tokens.padding.medium * root.scaleOffset
             spacing: Tokens.spacing.extraSmall * root.scaleOffset
 
-            StyledRect {
-                id: nativeMenuRow
-
+            MenuAction {
                 visible: root.hasNativeMenu
-                Layout.fillWidth: true
-                implicitHeight: 36 * root.scaleOffset
-                radius: Tokens.rounding.small * root.scaleOffset
-                color: "transparent"
+                opensMenu: true
+                iconColor: Colours.palette.m3primary
+                labelColor: Colours.palette.m3primary
+                icon: "menu"
+                label: qsTr("Open application menu")
+                onClicked: root.triggerNativeMenu()
+            }
 
-                StateLayer {
-                    anchors.fill: parent
-                    radius: nativeMenuRow.radius
-                    onClicked: root.triggerNativeMenu()
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: Tokens.padding.small * root.scaleOffset
-                    anchors.rightMargin: Tokens.padding.small * root.scaleOffset
-                    spacing: Tokens.spacing.small * root.scaleOffset
-
-                    MaterialIcon {
-                        text: "menu"
-                        color: Colours.palette.m3primary
-                        fontStyle: Tokens.font.icon.builders.small.size(20 * root.scaleOffset).build()
-                    }
-
-                    StyledText {
-                        Layout.fillWidth: true
-                        elide: Text.ElideRight
-                        text: qsTr("Open application menu")
-                        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).build()
-                        color: Colours.palette.m3primary
-                    }
-
-                    MaterialIcon {
-                        text: "chevron_right"
-                        color: Colours.palette.m3onSurfaceVariant
-                        fontStyle: Tokens.font.icon.builders.small.size(18 * root.scaleOffset).build()
-                    }
+            MenuAction {
+                icon: "add_box"
+                label: qsTr("Open new window")
+                onClicked: {
+                    if (root.desktopEntry)
+                        Launch.launchEntry(root.desktopEntry);
+                    else if (root.appClass)
+                        Launch.exec([root.appClass.split(".").pop() || root.appClass]);
+                    root.close();
                 }
             }
 
-            StyledRect {
-                id: newWinRow
-
-                Layout.fillWidth: true
-                implicitHeight: 36 * root.scaleOffset
-                radius: Tokens.rounding.small * root.scaleOffset
-                color: "transparent"
-
-                StateLayer {
-                    anchors.fill: parent
-                    radius: newWinRow.radius
-                    onClicked: {
-                        if (root.desktopEntry) {
-                            Launch.launchEntry(root.desktopEntry);
-                        } else if (root.appClass) {
-                            const bin = root.appClass.split('.').pop() || root.appClass;
-                            Launch.exec([bin]);
-                        }
-                        root.popouts.hasCurrent = false;
-                    }
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: Tokens.padding.small * root.scaleOffset
-                    anchors.rightMargin: Tokens.padding.small * root.scaleOffset
-                    spacing: Tokens.spacing.small * root.scaleOffset
-
-                    MaterialIcon {
-                        text: "add_box"
-                        color: Colours.palette.m3onSurface
-                        fontStyle: Tokens.font.icon.builders.small.size(20 * root.scaleOffset).build()
-                    }
-
-                    StyledText {
-                        Layout.fillWidth: true
-                        elide: Text.ElideRight
-                        text: qsTr("Open new window")
-                        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).build()
-                        color: Colours.palette.m3onSurface
-                    }
-                }
-            }
-
-            StyledRect {
-                id: allWinsRow
-
+            MenuAction {
                 visible: root.allAppWindows.length > 0
-                Layout.fillWidth: true
-                implicitHeight: 36 * root.scaleOffset
-                radius: Tokens.rounding.small * root.scaleOffset
-                color: "transparent"
-
-                StateLayer {
-                    anchors.fill: parent
-                    radius: allWinsRow.radius
-                    onClicked: {
-                        Visibilities.showAppWindows(root.appNames);
-                        root.popouts.hasCurrent = false;
-                    }
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: Tokens.padding.small * root.scaleOffset
-                    anchors.rightMargin: Tokens.padding.small * root.scaleOffset
-                    spacing: Tokens.spacing.small * root.scaleOffset
-
-                    MaterialIcon {
-                        text: "view_quilt"
-                        color: Colours.palette.m3onSurface
-                        fontStyle: Tokens.font.icon.builders.small.size(20 * root.scaleOffset).build()
-                    }
-
-                    StyledText {
-                        Layout.fillWidth: true
-                        elide: Text.ElideRight
-                        text: qsTr("Show all windows")
-                        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).build()
-                        color: Colours.palette.m3onSurface
-                    }
+                icon: "view_quilt"
+                label: qsTr("Show all windows")
+                onClicked: {
+                    Visibilities.showAppWindows(root.appNames);
+                    root.close();
                 }
             }
         }
     }
 
-    StyledRect {
+    WindowsSection {
         visible: root.hasMultipleWindows
-        Layout.fillWidth: true
-        implicitHeight: winSwitcherLayout.implicitHeight + Tokens.padding.medium * 2 * root.scaleOffset
-        radius: Tokens.rounding.medium * root.scaleOffset
-        color: Colours.tPalette.m3surfaceContainer
-        clip: true
-
-        ColumnLayout {
-            id: winSwitcherLayout
-
-            width: parent.width - Tokens.padding.medium * 2 * root.scaleOffset
-            x: Tokens.padding.medium * root.scaleOffset
-            y: Tokens.padding.medium * root.scaleOffset
-            spacing: Tokens.spacing.extraSmall * root.scaleOffset
-
-            StyledText {
-                Layout.fillWidth: true
-                Layout.leftMargin: Tokens.padding.extraSmall * root.scaleOffset
-                elide: Text.ElideRight
-                text: qsTr("Windows (%1)").arg(root.allAppWindows.length)
-                color: Colours.palette.m3onSurfaceVariant
-                font: Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).build()
-            }
-
-            Repeater {
-                model: ScriptModel {
-                    values: [...root.allAppWindows]
-                }
-
-                delegate: StyledRect {
-                    id: winRow
-
-                    required property var modelData
-
-                    readonly property bool isCurrent: modelData && root.activeWindow && modelData.address === root.activeWindow.address
-
-                    Layout.fillWidth: true
-                    implicitHeight: 36 * root.scaleOffset
-                    radius: Tokens.rounding.small * root.scaleOffset
-                    color: winRow.isCurrent ? Colours.tPalette.m3surfaceContainerHigh : "transparent"
-
-                    StateLayer {
-                        anchors.fill: parent
-                        radius: winRow.radius
-                        onClicked: {
-                            DesktopPort.windows.focusWindow(winRow.modelData.address);
-                            root.popouts.hasCurrent = false;
-                        }
-                    }
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: Tokens.padding.small * root.scaleOffset
-                        anchors.rightMargin: Tokens.padding.small * root.scaleOffset
-                        spacing: Tokens.spacing.small * root.scaleOffset
-
-                        MaterialIcon {
-                            text: winRow.isCurrent ? "radio_button_checked" : "radio_button_unchecked"
-                            color: winRow.isCurrent ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
-                            fontStyle: Tokens.font.icon.builders.small.size(16 * root.scaleOffset).build()
-                        }
-
-                        StyledText {
-                            Layout.fillWidth: true
-                            text: (winRow.modelData?.title && winRow.modelData.title.length > 0) ? winRow.modelData.title : root.appName
-                            font: Tokens.font.body.builders.small.size(Tokens.font.body.small.pointSize * root.fontScale).build()
-                            color: winRow.isCurrent ? Colours.palette.m3primary : Colours.palette.m3onSurface
-                            elide: Text.ElideRight
-                        }
-
-                        StyledText {
-                            visible: winRow.modelData?.workspace?.id !== undefined && winRow.modelData?.workspace?.id !== -1
-                            text: qsTr("W%1").arg(winRow.modelData?.workspace?.id ?? "")
-                            font: Tokens.font.label.builders.small.size(Tokens.font.label.small.pointSize * root.fontScale).build()
-                            color: Colours.palette.m3onSurfaceVariant
-                        }
-
-                        MaterialIcon {
-                            text: "close"
-                            color: Colours.palette.m3onSurfaceVariant
-                            fontStyle: Tokens.font.icon.builders.small.size(16 * root.scaleOffset).build()
-
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: mouse => {
-                                    mouse.accepted = true;
-                                    DesktopPort.windows.closeWindow(winRow.modelData.address);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        menu: root
     }
 
     OpenAppsSection {
@@ -776,11 +380,11 @@ ColumnLayout {
         fontScale: root.fontScale
         onAppChosen: address => {
             DesktopPort.windows.focusWindow(address);
-            root.popouts.hasCurrent = false;
+            root.close();
         }
         onLaunchRequested: entry => {
             Launch.launchEntry(entry);
-            root.popouts.hasCurrent = false;
+            root.close();
         }
     }
 
@@ -817,122 +421,67 @@ ColumnLayout {
                 font: Tokens.font.label.builders.medium.size(Tokens.font.label.medium.pointSize * root.fontScale).build()
             }
 
-            StyledRect {
-                id: launcherRow
-
-                Layout.fillWidth: true
-                implicitHeight: 36 * root.scaleOffset
-                radius: Tokens.rounding.small * root.scaleOffset
-                color: "transparent"
-
-                StateLayer {
-                    anchors.fill: parent
-                    radius: launcherRow.radius
-                    onClicked: {
-                        Visibilities.toggleLauncher("");
-                        root.popouts.hasCurrent = false;
-                    }
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: Tokens.padding.small * root.scaleOffset
-                    anchors.rightMargin: Tokens.padding.small * root.scaleOffset
-                    spacing: Tokens.spacing.small * root.scaleOffset
-
-                    MaterialIcon {
-                        text: "apps"
-                        color: Colours.palette.m3primary
-                        fontStyle: Tokens.font.icon.builders.small.size(20 * root.scaleOffset).build()
-                    }
-
-                    StyledText {
-                        Layout.fillWidth: true
-                        elide: Text.ElideRight
-                        text: qsTr("Open applications launcher")
-                        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).build()
-                        color: Colours.palette.m3onSurface
-                    }
+            MenuAction {
+                iconColor: Colours.palette.m3primary
+                icon: "apps"
+                label: qsTr("Open applications launcher")
+                onClicked: {
+                    Visibilities.toggleLauncher("");
+                    root.close();
                 }
             }
 
-            StyledRect {
-                id: nexusRow
-
-                Layout.fillWidth: true
-                implicitHeight: 36 * root.scaleOffset
-                radius: Tokens.rounding.small * root.scaleOffset
-                color: "transparent"
-
-                StateLayer {
-                    anchors.fill: parent
-                    radius: nexusRow.radius
-                    onClicked: {
-                        WindowFactory.create();
-                        root.popouts.hasCurrent = false;
-                    }
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: Tokens.padding.small * root.scaleOffset
-                    anchors.rightMargin: Tokens.padding.small * root.scaleOffset
-                    spacing: Tokens.spacing.small * root.scaleOffset
-
-                    MaterialIcon {
-                        text: "settings"
-                        color: Colours.palette.m3primary
-                        fontStyle: Tokens.font.icon.builders.small.size(20 * root.scaleOffset).build()
-                    }
-
-                    StyledText {
-                        Layout.fillWidth: true
-                        elide: Text.ElideRight
-                        text: qsTr("System settings")
-                        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).build()
-                        color: Colours.palette.m3onSurface
-                    }
+            MenuAction {
+                iconColor: Colours.palette.m3primary
+                icon: "settings"
+                label: qsTr("System settings")
+                onClicked: {
+                    WindowFactory.create();
+                    root.close();
                 }
             }
 
-            StyledRect {
-                id: wallpaperRow
-
-                Layout.fillWidth: true
-                implicitHeight: 36 * root.scaleOffset
-                radius: Tokens.rounding.small * root.scaleOffset
-                color: "transparent"
-
-                StateLayer {
-                    anchors.fill: parent
-                    radius: wallpaperRow.radius
-                    onClicked: {
-                        Visibilities.toggleLauncher("wallpaper");
-                        root.popouts.hasCurrent = false;
-                    }
-                }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: Tokens.padding.small * root.scaleOffset
-                    anchors.rightMargin: Tokens.padding.small * root.scaleOffset
-                    spacing: Tokens.spacing.small * root.scaleOffset
-
-                    MaterialIcon {
-                        text: "wallpaper"
-                        color: Colours.palette.m3primary
-                        fontStyle: Tokens.font.icon.builders.small.size(20 * root.scaleOffset).build()
-                    }
-
-                    StyledText {
-                        Layout.fillWidth: true
-                        elide: Text.ElideRight
-                        text: qsTr("Change wallpaper")
-                        font: Tokens.font.body.builders.medium.size(Tokens.font.body.medium.pointSize * root.fontScale).build()
-                        color: Colours.palette.m3onSurface
-                    }
+            MenuAction {
+                iconColor: Colours.palette.m3primary
+                icon: "wallpaper"
+                label: qsTr("Change wallpaper")
+                onClicked: {
+                    Visibilities.toggleLauncher("wallpaper");
+                    root.close();
                 }
             }
+        }
+    }
+
+    component MenuAction: ActionRow {
+        scaleOffset: root.scaleOffset
+        fontScale: root.fontScale
+    }
+
+    component WindowButton: StyledRect {
+        id: button
+
+        required property string icon
+        property color ink: Colours.palette.m3onSurface
+
+        signal clicked
+
+        Layout.fillWidth: true
+        implicitHeight: 32 * root.scaleOffset
+        radius: Tokens.rounding.small * root.scaleOffset
+        color: Colours.tPalette.m3surfaceContainerHigh
+
+        StateLayer {
+            anchors.fill: parent
+            radius: button.radius
+            onClicked: button.clicked()
+        }
+
+        MaterialIcon {
+            anchors.centerIn: parent
+            text: button.icon
+            color: button.ink
+            fontStyle: Tokens.font.icon.builders.small.size(18 * root.scaleOffset).build()
         }
     }
 }
