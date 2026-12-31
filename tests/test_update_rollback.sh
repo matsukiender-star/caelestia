@@ -119,4 +119,17 @@ test_a_rollback_to_the_running_build_changes_nothing() {
         "and the outcome on the page is left as it was"
 }
 
+test_a_fork_is_never_rolled_back_to_the_original() {
+    command -v git >/dev/null 2>&1 || { skip_test "git is not installed"; return 0; }
+    local root status
+    root="$(make_rollback_fixture)"
+    : > "$root/home/.config/quickshell/caelestia/.fork"
+
+    status="$(run_rollback "$root")"
+    assert_eq "1" "$status" "the updater's checkout is the original, so a fork refuses the rollback"
+    assert_file_missing "$root/steps.log" "nothing is deployed or built"
+    assert_eq "$(cat "$root/new")" "$(cat "$root/home/.config/quickshell/caelestia/.current_commit")" \
+        "and the installed build stays recorded"
+}
+
 run_tests

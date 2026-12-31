@@ -153,7 +153,9 @@ REPO_URL="https://github.com/caelestia-kde/caelestia.git"
 UPD_DIR="$HOME/.config/caelestia-update"
 QUICKSHELL_DIR="$HOME/.config/quickshell/caelestia"
 START_EPOCH="$(date +%s)"
-if [ -e "$QUICKSHELL_DIR/.fork" ] && [ "$ROLLBACK_REQUEST" -eq 0 ]; then
+if [ -e "$QUICKSHELL_DIR/.fork" ]; then
+    [ "$ROLLBACK_REQUEST" -eq 0 ] ||
+        die "This is Sukiestial: the build to go back to is the original Caelestia, which would replace it. Restore the fork's previous build instead."
     die "This is Sukiestial: updating from here would replace it with the original Caelestia. Pull the fork's branch and run scripts/setup.sh instead."
 fi
 FROM_LABEL="$(sed -nE 's/^VERSION[[:space:]]*=[[:space:]]*//p' "$QUICKSHELL_DIR/.current_version" 2>/dev/null | head -n 1)"
