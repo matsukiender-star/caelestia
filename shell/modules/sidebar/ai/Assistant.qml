@@ -1,0 +1,130 @@
+import QtQuick
+import Quickshell
+import qs.services
+import "claudecode.js" as ClaudeCode
+
+// The assistant without its looks: the parts that answer a chat, and what
+// sending, stopping and switching chats means for them.
+Scope {
+    id: root
+
+    readonly property bool busy: root.chat.typing || root.chat.working || root.cli.active
+
+    readonly property ChatState chat: ChatState {}
+    readonly property ApiKeys keys: ApiKeys {}
+    readonly property ClaudeAccounts accounts: ClaudeAccounts {}
+    readonly property ModelCatalog models: ModelCatalog {
+        chat: root.chat
+        keys: root.keys
+        accounts: root.accounts
+    }
+    readonly property CliRuns cli: CliRuns {
+        chat: root.chat
+        models: root.models
+        accounts: root.accounts
+    }
+    readonly property ToolRunner tools: ToolRunner {
+        chat: root.chat
+    }
+    readonly property ApiChat api: ApiChat {
+        chat: root.chat
+        models: root.models
+        keys: root.keys
+        tools: root.tools
+    }
+    readonly property PromptSuggester suggester: PromptSuggester {
+        chat: root.chat
+        accounts: root.accounts
+        cli: root.cli
+    }
+    readonly property Attachments attachments: Attachments {}
+
+    // Emitted when another chat is on screen.
+    signal chatShown
+
+    function send(text: string): void {
+        const paths = root.chat.isClaudeCode ? root.attachments.pending.map(a => a.path) : [];
+        if (text.trim() === "" && paths.length === 0)
+            return;
+        root.attachments.take();
+        root.suggester.clear();
+        root.api.cancelRetry();
+        root.chat.store.append(root.chat.chatId, { isUser: true, text, attachments: paths.join("\n") });
+        root.chat.scrollToEnd();
+
+        if (!root.chat.usesCli) {
+            root.api.send(null);
+            return;
+        }
+        root.chat.begin("Thinking...");
+        root.cli.send(root.chat.isClaudeCode ? ClaudeCode.withAttachmentList(text, paths) : text, paths);
+    }
+
+    // Ends whatever the open chat is waiting for.
+    function stop(): void {
+        root.cli.stop([root.chat.chatId]);
+        root.leave();
+        const reply = root.chat.reply;
+        if (reply)
+            root.chat.store.update(reply.chatId, reply.msgId, { isFinished: true });
+    }
+
+    // A command-line agent goes on with its reply; a request ends here.
+    function leave(): void {
+        root.api.cancel();
+        root.chat.settle();
+        root.chat.thought = "";
+    }
+
+    function newChat(): void {
+        root.leave();
+        root.chat.store.newChat(root.cli.chatDefaults());
+        root.attachments.take();
+        root.chatShown();
+    }
+
+    function openChat(id: string): void {
+        root.leave();
+        if (!root.chat.store.open(id)) {
+            root.newChat();
+            return;
+        }
+        root.cli.resume();
+        root.chatShown();
+    }
+
+    Component.onCompleted: {
+        root.keys.load();
+        root.models.refresh();
+        root.chat.store.load();
+        root.openChat(root.chat.store.sessions[0]?.id ?? "");
+        AiToolCalls.onAllToolsFinished = (text, image) => root.api.send({ text, image });
+    }
+
+    Component.onDestruction: AiToolCalls.onAllToolsFinished = null
+
+    Connections {
+        function onTitleNeeded(chatId: string, firstMessage: string): void {
+            if (firstMessage === "")
+                return;
+            if (root.chat.isClaudeCode)
+                root.suggester.requestTitle(chatId, firstMessage);
+            else if (root.chat.isCliAgent)
+                // Asking these for a title would cost a whole agent run.
+                root.chat.setTitle(chatId, firstMessage);
+            else
+                root.api.requestTitle(chatId, firstMessage);
+        }
+
+        target: root.chat.store
+    }
+
+    Connections {
+        function onProviderChanged(): void {
+            root.api.cancelRetry();
+            root.suggester.clear();
+        }
+
+        target: root.chat
+    }
+}

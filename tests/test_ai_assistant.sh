@@ -9,7 +9,7 @@ SIDEBAR="$REPO_ROOT/shell/modules/sidebar"
 
 # The assistant's logic that does not need Qt lives in .pragma library files
 # (shell/modules/sidebar/ai/*.js). run_ai_js loads them as ClaudeCode, Sessions,
-# Attachments and CliAgents, runs the given script with node's assert, and prints "ok"
+# Attachments, CliAgents, Usage, Providers and ChatApi, runs the given script with node's assert, and prints "ok"
 # when every assertion held.
 JS_PRELUDE='
 const fs = require("fs");
@@ -24,6 +24,8 @@ const Sessions = load("chatsessions.js");
 const Attachments = load("attachments.js");
 const CliAgents = load("cliagents.js");
 const Usage = load("usage.js");
+const Providers = load("providers.js");
+const ChatApi = load("chatapi.js");
 // Feeds stream-json events to a fresh reply and collects the updates.
 function stream(events) {
     const st = ClaudeCode.createState();
@@ -515,7 +517,7 @@ assert.strictEqual(age(new Date(2025, 11, 31).getTime()).kind, "fullDate");
 test_the_history_list_is_its_own_component() {
     local assistant
     assistant="$(cat "$SIDEBAR/AiAssistant.qml")"
-    assert_contains "$assistant" $'HistoryPane {\n                 id: historyPane' "the assistant should show the history through HistoryPane"
+    assert_contains "$assistant" 'HistoryPane {' "the assistant should show the history through HistoryPane"
     assert_not_contains "$assistant" "historyRows" "building the history list should be left to HistoryPane"
     assert_not_contains "$assistant" "takeChats" "removing chats from the history should be left to HistoryPane"
 }
@@ -538,26 +540,106 @@ test_only_the_chat_store_writes_chat_history() {
     local store
     store="$(cat "$SIDEBAR/ai/ChatStore.qml")"
     assert_contains "$store" $'if (GlobalConfig.ai.saveChatHistory)\n            GlobalConfig.ai.ollamaHistoryJson = Sessions.serialize(sessions);' \
-        "persist() should write only with history saving enabled"
+        "store() should write only with history saving enabled"
 }
 
 test_the_chat_is_laid_out_in_full() {
-    local assistant
-    assistant="$(cat "$SIDEBAR/AiAssistant.qml")"
-    assert_not_contains "$assistant" "cacheBuffer" "the chat should not rely on a ListView cache to keep its layout"
-    assert_contains "$assistant" $'Repeater {\n                                 model: chatStore.messages\n\n                                 ChatMessage {' \
-        "messages should be drawn by ChatMessage from the store's view"
-    assert_not_contains "$assistant" "\"claudeCodeProc\"" "Claude Code should run through ClaudeCodeSession"
+    local view
+    view="$(cat "$SIDEBAR/ai/ChatView.qml")"
+    assert_not_contains "$view" "cacheBuffer" "the chat should not rely on a ListView cache to keep its layout"
+    assert_contains "$view" "model: root.chat.store.messages" "messages should be drawn from the store's view"
 }
 
 test_switching_chats_does_not_stop_claude_code() {
-    local assistant leave
-    assistant="$(cat "$SIDEBAR/AiAssistant.qml")"
-    leave="$(printf '%s\n' "$assistant" | sed -n '/^    function leaveChat() {/,/^    }/p')"
-    assert_ne "" "$leave" "leaveChat() should exist"
-    assert_not_contains "$leave" "stopClaudeCode" "leaving a chat should leave its Claude Code reply running"
-    assert_contains "$assistant" "readonly property var currentClaudeCodeProc: claudeCodeRuns[currentChatId] ?? null" \
-        "the status line should follow the run of the open chat"
+    local leave
+    leave="$(sed -n '/^    function leave(): void {/,/^    }/p' "$SIDEBAR/ai/Assistant.qml")"
+    assert_ne "" "$leave" "leave() should exist"
+    assert_not_contains "$leave" "cli.stop" "leaving a chat should leave its Claude Code reply running"
+}
+
+test_a_provider_decides_the_protocol_and_the_address() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "each provider should get the request its API expects" '
+const none = {};
+assert.deepStrictEqual(Providers.enabled(none), ["ollama"], "there is always a provider");
+assert.deepStrictEqual(Providers.enabled({ enableGemini: true, enableCodexCli: true }), ["gemini", "codex-cli"]);
+assert.strictEqual(Providers.keyOwner("opencode-go"), "opencode", "both opencode catalogues share a key");
+assert.strictEqual(Providers.needsKey("ollama"), false);
+
+assert.strictEqual(Providers.wire("opencode", "claude-x"), "anthropic");
+assert.strictEqual(Providers.wire("opencode", "kimi"), "openai");
+assert.strictEqual(Providers.supportsModel("opencode", "gpt-5"), false);
+
+const claude = Providers.endpoint("claude", none, "K", "m", "chat", "c1");
+assert.strictEqual(claude.url, "https://api.anthropic.com/v1/messages");
+assert.strictEqual(claude.headers["x-api-key"], "K");
+assert.strictEqual(claude.headers.Authorization, undefined);
+
+const zen = Providers.endpoint("opencode", none, "K", "claude-x", "chat", "c1");
+assert.strictEqual(zen.url, "https://opencode.ai/zen/v1/messages");
+assert.strictEqual(zen.headers["x-opencode-session"], "c1");
+
+const own = Providers.endpoint("openai", { openaiUrl: "http://box/v1" }, "", "m", "models");
+assert.strictEqual(own.url, "http://box/v1/models");
+assert.strictEqual(own.headers.Authorization, undefined, "no empty bearer token");
+
+assert.deepStrictEqual(Providers.modelsFrom("gemini", { data: [{ id: "models/b" }, { id: "a" }, { id: "text-embedding" }, {}] }), ["a", "b"]);
+assert.deepStrictEqual(Providers.modelsFrom("ollama", { models: [{ name: "llama3" }] }), ["llama3"]);
+'
+}
+
+test_a_streamed_answer_is_read_in_any_pieces() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "an answer should read the same however it is cut" '
+const line = o => "data: " + JSON.stringify(o) + "\n";
+const openai = line({ choices: [{ delta: { reasoning_content: "hm" } }] }) + ": ping\n\n" + line({ choices: [{ delta: { content: "Hola " } }] }) + line({ choices: [{ delta: { content: "mundo" } }] }) + "data: [DONE]";
+for (let cut = 0; cut <= openai.length; cut++) {
+    const st = ChatApi.createStream("openai");
+    ChatApi.feed(st, openai.substring(0, cut), false);
+    ChatApi.feed(st, openai, true);
+    assert.deepStrictEqual([st.raw, st.thought, st.errors], ["Hola mundo", "hm", []], "cut at " + cut);
+}
+
+const anthropic = ChatApi.createStream("anthropic");
+assert.strictEqual(ChatApi.feed(anthropic, "event: x\n" + line({ type: "content_block_delta", delta: { type: "text_delta", text: "a" } }), false), true);
+assert.strictEqual(ChatApi.feed(anthropic, "event: x\n" + line({ type: "content_block_delta", delta: { type: "text_delta", text: "a" } }), false), false, "nothing new");
+assert.strictEqual(anthropic.raw, "a");
+
+const ollama = ChatApi.createStream("ollama");
+ChatApi.feed(ollama, JSON.stringify({ message: { content: "x", thinking: "t" } }), true);
+assert.deepStrictEqual([ollama.raw, ollama.thought], ["x", "t"]);
+
+const failed = ChatApi.createStream("openai");
+ChatApi.feed(failed, line({ error: { message: "no" } }), true);
+assert.strictEqual(failed.errors.length, 1);
+'
+}
+
+test_requests_errors_and_thoughts() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "bodies, thoughts and refusals should be read right" '
+const history = [{ isUser: true, text: "hi" }, { isUser: false, text: "" }];
+const claude = ChatApi.chatBody("anthropic", "m", "sys", history, { text: "res", image: "B64" });
+assert.strictEqual(claude.system, "sys");
+assert.strictEqual(claude.messages.length, 2, "Anthropic refuses empty messages");
+assert.strictEqual(claude.messages[1].content[1].source.data, "B64");
+const ollama = ChatApi.chatBody("ollama", "m", "sys", history, { text: "res", image: "B64" });
+assert.strictEqual(ollama.messages[0].role, "system");
+assert.deepStrictEqual(ollama.messages[3].images, ["B64"]);
+assert.strictEqual(ChatApi.chatBody("openai", "m", "sys", history, null).messages.length, 3);
+
+assert.deepStrictEqual(ChatApi.splitThought("<think>why</think> yes", ""), { text: "yes", thought: "why" });
+assert.deepStrictEqual(ChatApi.splitThought("<think>wh", ""), { text: "", thought: "wh" });
+assert.deepStrictEqual(ChatApi.splitThought("a <think>", "own"), { text: "a <think>", thought: "own" });
+
+assert.strictEqual(ChatApi.retryDelaySeconds("3", ""), 4);
+assert.strictEqual(ChatApi.retryDelaySeconds(null, "Please retry in 7.2s"), 8);
+assert.strictEqual(ChatApi.retryDelaySeconds(null, ""), 15);
+assert.strictEqual(ChatApi.isDailyQuota("GenerateRequestsPerDay"), true);
+assert.strictEqual(ChatApi.errorDetail(JSON.stringify([{ error: { message: "bad\nmore" } }])), "bad");
+assert.strictEqual(ChatApi.errorDetail("<html>"), "");
+assert.strictEqual(ChatApi.titleFrom("openai", { choices: [{ message: { content: "T" } }] }), "T");
+'
 }
 
 test_the_sidebar_lifetime_does_not_depend_on_assistant_dialogs() {

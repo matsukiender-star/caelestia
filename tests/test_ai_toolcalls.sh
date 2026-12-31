@@ -5,8 +5,8 @@ set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-AI="$REPO_ROOT/shell/modules/sidebar/AiAssistant.qml"
-AI_SRC="$(cat "$AI")"
+AI_DIR="$REPO_ROOT/shell/modules/sidebar/ai"
+AI_SRC="$(cat "$AI_DIR/ToolRunner.qml" "$AI_DIR/ApiChat.qml")"
 SVC="$REPO_ROOT/shell/services/AiToolCalls.qml"
 SVC_SRC="$(cat "$SVC")"
 
@@ -43,7 +43,7 @@ test_the_model_prompt_shows_the_real_tags() {
         "the rules must name the tag for multi-call replies"
     assert_contains "$SVC_SRC" 'return `' \
         "the prompt must be a template literal so the constants interpolate"
-    assert_contains "$AI_SRC" 'sysPrompt += AiToolCalls.toolsPrompt();' \
+    assert_contains "$AI_SRC" 'AiToolCalls.toolsPrompt()' \
         "the assistant must build its prompt from the one owned by the service"
 }
 

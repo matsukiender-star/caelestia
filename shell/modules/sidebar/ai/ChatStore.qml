@@ -13,6 +13,11 @@ QtObject {
 
     readonly property ListModel messages: ListModel {}
 
+    readonly property Timer storeTimer: Timer {
+        interval: 3000
+        onTriggered: root.store()
+    }
+
     signal titleNeeded(string chatId, string firstMessage)
 
     function load(): void {
@@ -20,7 +25,14 @@ QtObject {
         revision++;
     }
 
+    // A reply updates many times a second and storing rewrites the whole history,
+    // so changes are gathered and stored together.
     function persist(): void {
+        storeTimer.start();
+    }
+
+    function store(): void {
+        storeTimer.stop();
         if (GlobalConfig.ai.saveChatHistory)
             GlobalConfig.ai.ollamaHistoryJson = Sessions.serialize(sessions);
     }
@@ -94,9 +106,11 @@ QtObject {
         const s = session(chatId);
         if (!s || !Sessions.editMessage(s, viewOf(chatId), "update", msgId, patch))
             return;
-        if (patch.isFinished)
-            touch(s);
         persist();
+        if (patch.isFinished) {
+            touch(s);
+            store();
+        }
     }
 
     function remove(chatId: string, msgId: string): void {
@@ -194,5 +208,10 @@ QtObject {
 
     function viewOf(chatId: string): ListModel {
         return chatId === currentChatId ? messages : null;
+    }
+
+    Component.onDestruction: {
+        if (storeTimer.running)
+            store();
     }
 }

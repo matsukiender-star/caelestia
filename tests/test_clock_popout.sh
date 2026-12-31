@@ -13,7 +13,7 @@ WRAPPER="$SHELL_DIR/modules/bar/popouts/Wrapper.qml"
 CLOCK="$SHELL_DIR/modules/bar/components/Clock.qml"
 POPOUT_DIR="$SHELL_DIR/modules/bar/popouts/clock"
 CALENDAR="$POPOUT_DIR/CalendarPage.qml"
-AI="$SHELL_DIR/modules/sidebar/AiAssistant.qml"
+AI="$SHELL_DIR/modules/sidebar/ai/ToolRunner.qml"
 CONFIG="$SHELL_DIR/plugin/src/Caelestia/Config/keybindsdefaults.hpp"
 
 test_the_popout_pages_exist() {
@@ -70,7 +70,7 @@ test_the_selected_stopwatch_tab_keeps_its_outline() {
 }
 
 test_the_assistant_sets_a_real_timer() {
-    assert_file_contains "$AI" 'Chrono.startFor(secs + "s", msg);' \
+    assert_file_contains "$AI" 'Chrono.startFor(seconds + "s", message);' \
         "a timer the assistant sets is the one the popout shows"
 }
 
