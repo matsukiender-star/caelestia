@@ -2,6 +2,7 @@
 
 #include <qmutex.h>
 #include <qqmlintegration.h>
+#include <qtimer.h>
 
 #include <pipewire/pipewire.h>
 #include <spa/param/audio/format-utils.h>
@@ -86,6 +87,9 @@ private:
     ~AudioCollector();
 
     std::jthread m_thread;
+    // Set by a worker that ended on its own, cleared with each new one.
+    std::atomic<bool> m_workerEnded = false;
+    QTimer m_retryTimer;
     util::RingBuffer<float> m_samples;
     ac::SpinLock m_samplesLock;
     util::RingBuffer<float> m_pending;
@@ -95,6 +99,7 @@ private:
 
     void start() override;
     void stop() override;
+    void workerLost();
 };
 
 } // namespace caelestia::services

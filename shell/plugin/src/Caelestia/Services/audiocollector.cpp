@@ -157,7 +157,9 @@ void PipeWireWorker::streamStateChanged(pw_stream_state state) {
     case PW_STREAM_STATE_STREAMING:
         pw_loop_update_timer(pw_main_loop_get_loop(m_loop), m_timer, nullptr, nullptr, false);
         break;
+    // A stream only goes back to unconnected when the daemon went away.
     case PW_STREAM_STATE_ERROR:
+    case PW_STREAM_STATE_UNCONNECTED:
         pw_main_loop_quit(m_loop);
         break;
     default:
@@ -247,6 +249,9 @@ AudioCollector::AudioCollector(QObject* parent)
     , m_samples(ac::CHUNK_SIZE)
     , m_pending(ac::CHUNK_SIZE)
     , m_discardPending(false) {
+    m_retryTimer.setSingleShot(true);
+    m_retryTimer.setInterval(2000);
+    QObject::connect(&m_retryTimer, &QTimer::timeout, this, &AudioCollector::start);
     auto* services = caelestia::config::ConfigSingleton::instance()->services();
     QObject::connect(services, &caelestia::config::ServiceConfig::visualiserInputChanged, this, [this] {
         // The worker builds its stream from the mode at start, so a running one
@@ -263,6 +268,7 @@ AudioCollector::~AudioCollector() {
 }
 
 void AudioCollector::start() {
+    m_retryTimer.stop();
     if (m_thread.joinable()) {
         return;
     }
@@ -270,12 +276,29 @@ void AudioCollector::start() {
     clearBuffer();
 
     const auto captureMode = caelestia::config::ConfigSingleton::instance()->services()->visualiserInput();
+    m_workerEnded = false;
     m_thread = std::jthread([this, captureMode](std::stop_token token) {
         PipeWireWorker worker(token, this, captureMode);
+        if (!token.stop_requested()) {
+            m_workerEnded = true;
+            QMetaObject::invokeMethod(this, &AudioCollector::workerLost, Qt::QueuedConnection);
+        }
     });
 }
 
+void AudioCollector::workerLost() {
+    // stop() may have run since, and start() again: that worker is not the one that ended.
+    if (!m_thread.joinable() || !m_workerEnded.exchange(false)) {
+        return;
+    }
+    m_thread.join();
+    clearBuffer();
+    qCInfo(lcAc) << "PipeWire went away, retrying";
+    m_retryTimer.start();
+}
+
 void AudioCollector::stop() {
+    m_retryTimer.stop();
     if (m_thread.joinable()) {
         m_thread.request_stop();
         m_thread.join();

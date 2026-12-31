@@ -53,6 +53,11 @@ if(CAELESTIA_BUILD_PORT_TESTS)
     add_test(NAME desktop-port COMMAND caelestia-port-test)
     set_tests_properties(desktop-port PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+    qt_add_executable(caelestia-audiocollector-test ../../../tests/audiocollector-test.cpp)
+    target_include_directories(caelestia-audiocollector-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../Services" "${CMAKE_CURRENT_SOURCE_DIR}/../../../include")
+    target_link_libraries(caelestia-audiocollector-test PRIVATE caelestia-services PkgConfig::Pipewire Qt6::Network Qt6::Qml Qt6::Test caelestia-cxx-flags)
+    add_test(NAME audio-collector COMMAND caelestia-audiocollector-test)
+
     qt_add_executable(caelestia-workspacestate-test ../../../tests/workspacestate-test.cpp)
     target_include_directories(caelestia-workspacestate-test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../Services")
     target_link_libraries(caelestia-workspacestate-test PRIVATE caelestia-services Qt6::DBus Qt6::Network Qt6::Qml Qt6::Test caelestia-cxx-flags)
