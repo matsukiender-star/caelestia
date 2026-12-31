@@ -8,7 +8,9 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCRIPT="$REPO_ROOT/shell/scripts/calendar_events.py"
 SERVICE="$REPO_ROOT/shell/services/CalendarEvents.qml"
-POPOUT="$REPO_ROOT/shell/modules/bar/popouts/clock/CalendarPage.qml"
+CLOCK_DIR="$REPO_ROOT/shell/modules/bar/popouts/clock"
+POPOUT="$CLOCK_DIR/CalendarPage.qml"
+AGENDA="$CLOCK_DIR/DayAgenda.qml"
 CLOCK="$REPO_ROOT/shell/modules/bar/components/Clock.qml"
 MONTH="$REPO_ROOT/shell/components/CalendarMonth.qml"
 CONFIG="$REPO_ROOT/shell/plugin/src/Caelestia/Config/serviceconfig.hpp"
@@ -118,20 +120,22 @@ test_service_reads_the_configured_sources() {
 }
 
 test_the_selected_day_drives_the_agenda() {
-    local popout month
+    local popout month agenda grid
     popout="$(cat "$POPOUT")"
+    agenda="$(cat "$AGENDA")"
+    grid="$(cat "$CLOCK_DIR/CalendarGrid.qml")"
     month="$(cat "$MONTH")"
 
     assert_contains "$popout" 'readonly property var selectedEvents: CalendarEvents.eventsOn(root.selectedDate)' \
         "the agenda must follow the selected day"
-    assert_contains "$popout" 'text: root.selectedLabel' "and be headed by which day it is"
-    assert_contains "$popout" 'root.select(root.cells[i].day)' \
+    assert_contains "$popout" 'label: root.isToday(root.selectedDate)' "and be headed by which day it is"
+    assert_contains "$grid" 'root.page.select(root.page.cells[i].day)' \
         "picking a day in the grid must move the list"
     assert_contains "$popout" 'if (d.getMonth() !== root.month || d.getFullYear() !== root.year)' \
         "clicking a day of the adjacent month must follow it there"
     assert_contains "$month" 'if (root.isMarked(dayItem.model.date))' \
         "the marked day must be highlighted in the grid"
-    assert_contains "$popout" 'root.eventTime(eventRow.modelData)' "a timed event shows its time"
+    assert_contains "$agenda" 'root.eventTime(eventRow.modelData)' "a timed event shows its time"
     assert_contains "$month" 'CalendarEvents.hasEventsOn(dayItem.model.date)' \
         "days with events must be marked in the grid"
     assert_contains "$(cat "$SERVICE")" 'return root.events.filter(event => event.start.getTime() < end && event.end.getTime() > start);' \
@@ -152,16 +156,16 @@ test_the_month_lives_in_one_place() {
 }
 
 test_the_empty_agenda_offers_the_way_out() {
-    local popout
-    popout="$(cat "$POPOUT")"
+    local agenda
+    agenda="$(cat "$AGENDA")"
 
-    assert_contains "$popout" 'qsTr("No calendars yet - click to add one")' \
+    assert_contains "$agenda" 'qsTr("No calendars yet - click to add one")' \
         "an empty agenda must offer the way to configure one"
-    assert_contains "$popout" 'onClicked: root.openCalendarSettings()' \
+    assert_contains "$agenda" 'onClicked: root.openCalendarSettings()' \
         "and the row has to act on it"
-    assert_contains "$popout" 'disabled: eventRow.modelData !== null || CalendarEvents.configured' \
+    assert_contains "$agenda" 'disabled: eventRow.modelData !== null || CalendarEvents.configured' \
         "only the hint row is clickable, not an event"
-    assert_contains "$popout" 'initialSubPage: "calendar"' \
+    assert_contains "$agenda" 'initialSubPage: "calendar"' \
         "the subpage is specified"
 }
 

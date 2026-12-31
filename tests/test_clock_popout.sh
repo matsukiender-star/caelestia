@@ -18,7 +18,8 @@ CONFIG="$SHELL_DIR/plugin/src/Caelestia/Config/keybindsdefaults.hpp"
 
 test_the_popout_pages_exist() {
     local page
-    for page in ClockPopout CalendarPage TimerPage StopwatchPage WorldPage StatsPage Digits PlayButton; do
+    for page in ClockPopout DayBadge HeaderClock CountdownChip ClockTabs CalendarPage CalendarGrid DayAgenda \
+        CountdownComposer UpcomingRow DateBadge TimerPage StopwatchPage WorldPage StatsPage Digits PlayButton; do
         assert_file_exists "$POPOUT_DIR/$page.qml"
     done
 }
@@ -77,7 +78,7 @@ test_the_assistant_sets_a_real_timer() {
 test_the_calendar_keeps_the_event_agenda() {
     assert_file_contains "$CALENDAR" 'CalendarEvents.eventsOn(root.selectedDate)' \
         "the day picked in the grid drives the agenda"
-    assert_file_contains "$CALENDAR" 'Countdowns.add(' "and a day can still start a countdown"
+    assert_file_contains "$POPOUT_DIR/CountdownComposer.qml" 'Countdowns.add(' "and a day can still start a countdown"
     assert_file_contains "$CALENDAR" 'Holidays.ensureYear(year)' "with public holidays marked"
 }
 
