@@ -23,6 +23,45 @@ var messageDefaults = {
 
 var viewOnlyFields = ["isNew", "thoughtExpanded", "expandedTools"];
 
+function isViewState(patch) {
+    for (var k in patch)
+        if (viewOnlyFields.indexOf(k) === -1)
+            return false;
+    return true;
+}
+
+// The stored chats plus those only the old place had, newest first.
+function merge(stored, old) {
+    var missing = old.filter(o => !find(stored, o.id));
+    return missing.length === 0 ? stored : stored.concat(missing).sort((a, b) => chatTimestamp(b) - chatTimestamp(a));
+}
+
+// A reply split where tools were called: each piece of text and the range of tools
+// used right after it.
+function splitReply(text, tools) {
+    var out = [{ text: "", first: 0, count: 0 }];
+    var pos = 0;
+    for (var i = 0; i < tools.length; i++) {
+        var at = Math.max(pos, Math.min(tools[i].at || 0, text.length));
+        var cur = out[out.length - 1];
+        if (at > pos) {
+            if (cur.count > 0) {
+                cur = { text: "", first: i, count: 0 };
+                out.push(cur);
+            }
+            cur.text = text.substring(pos, at).trim();
+            pos = at;
+        }
+        cur.count++;
+    }
+    var rest = text.substring(pos).trim();
+    if (out[out.length - 1].count > 0)
+        out.push({ text: rest, first: tools.length, count: 0 });
+    else
+        out[out.length - 1].text = rest;
+    return out;
+}
+
 function newMessageId() {
     nextMessageSerial++;
     return "m_" + Date.now().toString(36) + "_" + nextMessageSerial;

@@ -532,15 +532,53 @@ assert.strictEqual(Attachments.fileName("/a/b.txt"), "b.txt");
 '
 }
 
-test_only_the_chat_store_writes_chat_history() {
-    local writers
-    writers="$(grep -rl 'ollamaHistoryJson *=' "$SIDEBAR" | sed "s|$SIDEBAR/||" | sort)"
-    assert_eq "ai/ChatStore.qml" "$writers" "chat history should be written only by ChatStore"
-
+test_chats_live_in_their_own_file() {
     local store
     store="$(cat "$SIDEBAR/ai/ChatStore.qml")"
-    assert_contains "$store" $'if (GlobalConfig.ai.saveChatHistory)\n            GlobalConfig.ai.ollamaHistoryJson = Sessions.serialize(sessions);' \
+    assert_contains "$store" '`${Paths.state}/ai-chats.json`' "chats should be kept out of shell.json, which is read again at every change"
+    assert_contains "$store" $'if (GlobalConfig.ai.saveChatHistory)\n            file.setText(Sessions.serialize(sessions));' \
         "store() should write only with history saving enabled"
+    assert_eq '                GlobalConfig.ai.ollamaHistoryJson = "[]";' "$(grep -rh 'ollamaHistoryJson *= ' "$SIDEBAR")" \
+        "the old place should only ever be emptied"
+    assert_contains "$(sed -n '/onSaved:/,/^        }/p' "$SIDEBAR/ai/ChatStore.qml")" 'ollamaHistoryJson = "[]"' \
+        "and only once the file is written"
+}
+
+test_old_chats_join_the_stored_ones_once() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "chats from shell.json should be added without repeating any" '
+const chat = (id, title) => ({ id, title, messages: [] });
+const stored = [chat("chat_30", "new"), chat("chat_10", "kept")];
+assert.strictEqual(Sessions.merge(stored, []), stored);
+const all = Sessions.merge(stored, [chat("chat_20", "old"), chat("chat_10", "stale")]);
+assert.deepStrictEqual(all.map(s => s.title), ["new", "old", "kept"]);
+assert.deepStrictEqual(Sessions.merge([], [chat("chat_5", "a")]).length, 1);
+'
+}
+
+test_tool_names_drop_the_mcp_prefix() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "MCP tools should be named by server and tool" '
+assert.strictEqual(ClaudeCode.toolLabel("mcp__agent-kwin__app_launch"), "agent-kwin: app_launch");
+assert.strictEqual(ClaudeCode.toolLabel("Bash"), "Bash");
+'
+}
+
+test_a_reply_is_split_where_tools_were_called() {
+    have_node || { skip_test "node is not installed"; return 0; }
+    check_ai_js "each piece of text should be followed by the tools used after it" '
+const plain = x => JSON.parse(JSON.stringify(x));
+assert.deepStrictEqual(plain(Sessions.splitReply("hola", [])), [{ text: "hola", first: 0, count: 0 }]);
+const tools = [{ at: 5 }, { at: 5 }, { at: 9 }];
+assert.deepStrictEqual(plain(Sessions.splitReply("uno. dos. fin", tools)), [
+    { text: "uno.", first: 0, count: 2 },
+    { text: "dos.", first: 2, count: 1 },
+    { text: "fin", first: 3, count: 0 }
+]);
+assert.deepStrictEqual(plain(Sessions.splitReply("", [{ at: 0 }])), [{ text: "", first: 0, count: 1 }, { text: "", first: 1, count: 0 }]);
+assert.strictEqual(Sessions.isViewState({ isNew: false }), true);
+assert.strictEqual(Sessions.isViewState({ expandedTools: "", text: "x" }), false);
+'
 }
 
 test_the_chat_is_laid_out_in_full() {

@@ -187,6 +187,11 @@ function shortPaths(text, home) {
     return String(text).split(home + "/").join("~/");
 }
 
+// "mcp__server__do_it" as "server: do_it".
+function toolLabel(name) {
+    return String(name || "").replace(/^mcp__(.+?)__/, "$1: ");
+}
+
 function toolResultText(content) {
     var t = "";
     if (typeof content === "string")

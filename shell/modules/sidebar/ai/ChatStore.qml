@@ -1,5 +1,8 @@
 import QtQuick
+import Quickshell
+import Quickshell.Io
 import Caelestia.Config
+import qs.utils
 import "chatsessions.js" as Sessions
 
 QtObject {
@@ -13,15 +16,37 @@ QtObject {
 
     readonly property ListModel messages: ListModel {}
 
+    // What the open chat's view has yet to show, by message.
+    property var pendingView: ({})
+
     readonly property Timer storeTimer: Timer {
-        interval: 3000
+        interval: 10000
         onTriggered: root.store()
+    }
+    readonly property Timer viewTimer: Timer {
+        interval: 100
+        onTriggered: root.syncView()
+    }
+    readonly property FileView file: FileView {
+        path: `${Paths.state}/ai-chats.json`
+        blockLoading: true
+        atomicWrites: true
+        printErrors: false
+        onSaved: {
+            Quickshell.execDetached(["chmod", "600", path]);
+            // Chats used to live in shell.json. They leave it once they are safe here.
+            if (GlobalConfig.ai.ollamaHistoryJson !== "[]")
+                GlobalConfig.ai.ollamaHistoryJson = "[]";
+        }
     }
 
     signal titleNeeded(string chatId, string firstMessage)
 
     function load(): void {
-        sessions = Sessions.parseStored(GlobalConfig.ai.ollamaHistoryJson);
+        const old = Sessions.parseStored(GlobalConfig.ai.ollamaHistoryJson);
+        sessions = Sessions.merge(Sessions.parseStored(file.text()), old);
+        if (old.length > 0)
+            file.setText(Sessions.serialize(sessions));
         revision++;
     }
 
@@ -34,15 +59,15 @@ QtObject {
     function store(): void {
         storeTimer.stop();
         if (GlobalConfig.ai.saveChatHistory)
-            GlobalConfig.ai.ollamaHistoryJson = Sessions.serialize(sessions);
+            file.setText(Sessions.serialize(sessions));
     }
 
     function forgetStored(ids: var): void {
         if (GlobalConfig.ai.saveChatHistory)
             return;
-        const json = Sessions.withoutChats(GlobalConfig.ai.ollamaHistoryJson, ids);
+        const json = Sessions.withoutChats(file.text(), ids);
         if (json !== null)
-            GlobalConfig.ai.ollamaHistoryJson = json;
+            file.setText(json);
     }
 
     function session(id: string): var {
@@ -104,13 +129,32 @@ QtObject {
 
     function update(chatId: string, msgId: string, patch: var): void {
         const s = session(chatId);
-        if (!s || !Sessions.editMessage(s, viewOf(chatId), "update", msgId, patch))
+        if (!s || !Sessions.editMessage(s, null, "update", msgId, patch))
+            return;
+        if (chatId === currentChatId) {
+            pendingView[msgId] = Object.assign(pendingView[msgId] || {}, patch);
+            // A click shows at once. A reply comes in pieces, far more often than
+            // anyone can read, and each one lays its bubble out again.
+            if (patch.isFinished || Sessions.isViewState(patch))
+                syncView();
+            else
+                viewTimer.start();
+        }
+        if (Sessions.isViewState(patch))
             return;
         persist();
         if (patch.isFinished) {
             touch(s);
             store();
         }
+    }
+
+    function syncView(): void {
+        viewTimer.stop();
+        const pending = pendingView;
+        pendingView = {};
+        for (const msgId in pending)
+            Sessions.editMessage(current(), messages, "update", msgId, pending[msgId]);
     }
 
     function remove(chatId: string, msgId: string): void {
@@ -184,6 +228,8 @@ QtObject {
 
     function show(id: string): void {
         currentChatId = id;
+        viewTimer.stop();
+        pendingView = {};
         Sessions.showMessages(session(id), messages);
         revision++;
     }

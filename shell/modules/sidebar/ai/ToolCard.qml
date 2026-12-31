@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -78,9 +80,11 @@ StyledRect {
                 }
 
                 StyledText {
-                    text: toolCard.isAgent ? (toolCard.tool.agentType || "subagent") : toolCard.tool.name
+                    Layout.maximumWidth: toolCardCol.width * 0.7
+                    text: toolCard.isAgent ? (toolCard.tool.agentType || "subagent") : ClaudeCode.toolLabel(toolCard.tool.name)
                     color: Colours.palette.m3onSurface
                     font: Tokens.font.label.medium
+                    elide: Text.ElideRight
                 }
 
                 StyledText {
@@ -127,26 +131,28 @@ StyledRect {
             model: toolCard.visibleSteps
 
             RowLayout {
+                id: step
+
                 required property var modelData
 
                 width: toolCardCol.width
                 spacing: Tokens.spacing.small
 
                 MaterialIcon {
-                    text: parent.modelData.isError ? "close" : (parent.modelData.done ? "check" : "more_horiz")
-                    color: parent.modelData.isError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    text: step.modelData.isError ? "close" : (step.modelData.done ? "check" : "more_horiz")
+                    color: step.modelData.isError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
                     font: Tokens.font.icon.small
                 }
 
                 StyledText {
-                    text: parent.modelData.name
+                    text: step.modelData.name
                     color: Colours.palette.m3onSurfaceVariant
                     font: Tokens.font.label.small
                 }
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: toolCard.shortPaths(parent.modelData.summary)
+                    text: toolCard.shortPaths(step.modelData.summary)
                     color: Colours.palette.m3outline
                     font: Tokens.font.mono.small
                     elide: Text.ElideRight
@@ -162,16 +168,29 @@ StyledRect {
             font: Tokens.font.label.small
         }
 
+        // Outputs are long and nearly always folded away, so they are laid out when asked for.
+        Loader {
+            width: parent.width
+            active: toolCard.expanded
+            visible: active
+            sourceComponent: toolCard.isAgent ? agentReply : output
+        }
+    }
+
+    Component {
+        id: agentReply
+
         ChatMarkdown {
-            visible: toolCard.isAgent && toolCard.expanded && text !== ""
             text: toolCard.tool.result || ""
-            maxWidth: parent.width
+            maxWidth: toolCardCol.width
             color: toolCard.tool.isError ? Colours.palette.m3error : Colours.palette.m3onSurface
         }
+    }
+
+    Component {
+        id: output
 
         TextEdit {
-            visible: toolCard.expanded && !toolCard.isAgent
-            width: parent.width
             text: toolCard.shortPaths(toolCard.tool.summary) + ((toolCard.tool.result || "") !== "" ? "\n\n" + toolCard.tool.result : "")
             textFormat: Text.PlainText
             color: toolCard.tool.isError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant

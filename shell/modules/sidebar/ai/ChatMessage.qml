@@ -4,6 +4,7 @@ import Caelestia.Config
 import qs.components
 import qs.services
 import "attachments.js" as AttachmentPaths
+import "chatsessions.js" as Sessions
 
 Item {
     id: root
@@ -33,29 +34,10 @@ Item {
             return [];
         }
     }
-    readonly property var segments: {
-        var out = [{ text: "", tools: [] }];
-        var pos = 0;
-        for (var i = 0; i < tools.length; i++) {
-            var at = Math.max(pos, Math.min(tools[i].at || 0, text.length));
-            var cur = out[out.length - 1];
-            if (at > pos) {
-                if (cur.tools.length > 0) {
-                    cur = { text: "", tools: [] };
-                    out.push(cur);
-                }
-                cur.text = text.substring(pos, at).trim();
-                pos = at;
-            }
-            cur.tools.push(tools[i]);
-        }
-        var rest = text.substring(pos).trim();
-        if (out[out.length - 1].tools.length > 0)
-            out.push({ text: rest, tools: [] });
-        else
-            out[out.length - 1].text = rest;
-        return out;
-    }
+    readonly property var segments: Sessions.splitReply(text, tools)
+    // A long job calls hundreds of tools in a row. Only the last ones are drawn
+    // until the rest are asked for.
+    readonly property int shownTools: 6
     readonly property var attachmentList: attachments ? attachments.split("\n") : []
     readonly property var expandedToolIds: expandedTools ? expandedTools.split(",") : []
 
@@ -214,10 +196,14 @@ Item {
                     id: segmentItem
 
                     required property int index
-                    readonly property var segment: root.segments[index] || ({ text: "", tools: [] })
+                    readonly property var segment: root.segments[index] || ({ text: "", first: 0, count: 0 })
                     readonly property bool isLast: index === root.segments.length - 1
+                    readonly property string runId: segment.count > 0 ? "run:" + root.tools[segment.first].id : ""
+                    readonly property bool runExpanded: root.expandedToolIds.indexOf(runId) !== -1
+                    readonly property int extraTools: Math.max(0, segment.count - root.shownTools)
+                    readonly property int hiddenTools: runExpanded ? 0 : extraTools
 
-                    visible: segment.text !== "" || segment.tools.length > 0
+                    visible: segment.text !== "" || segment.count > 0
                     spacing: bubbleLayout.spacing
 
                     ChatMarkdown {
@@ -230,14 +216,28 @@ Item {
                         color: root.isUser ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
                     }
 
+                    StyledText {
+                        visible: segmentItem.extraTools > 0
+                        text: segmentItem.runExpanded ? qsTr("Hide earlier steps") : qsTr("+%1 earlier steps").arg(segmentItem.extraTools)
+                        color: Colours.palette.m3primary
+                        font: Tokens.font.label.medium
+
+                        MouseArea {
+                            anchors.fill: parent
+                            anchors.margins: -Tokens.padding.small
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.toggleTool(segmentItem.runId)
+                        }
+                    }
+
                     Repeater {
-                        model: segmentItem.segment.tools.length
+                        model: segmentItem.segment.count - segmentItem.hiddenTools
 
                         ToolCard {
                             required property int index
 
                             width: root.maxBubbleWidth - Tokens.padding.medium * 2
-                            tool: segmentItem.segment.tools[index] || ({})
+                            tool: root.tools[segmentItem.segment.first + segmentItem.hiddenTools + index] || ({})
                             expanded: root.expandedToolIds.indexOf(tool.id) !== -1
                             onToggled: root.toggleTool(tool.id)
                         }
