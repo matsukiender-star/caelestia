@@ -212,7 +212,7 @@ Item {
                         visible: text !== ""
                         text: segmentItem.segment.text
                         showCursor: !root.isFinished && segmentItem.isLast
-                        maxWidth: root.maxBubbleWidth - Tokens.padding.medium * 2
+                        maxWidth: (root?.maxBubbleWidth ?? 0) - Tokens.padding.medium * 2
                         color: root.isUser ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
                     }
 
@@ -236,7 +236,7 @@ Item {
                         ToolCard {
                             required property int index
 
-                            width: root.maxBubbleWidth - Tokens.padding.medium * 2
+                            width: (root?.maxBubbleWidth ?? 0) - Tokens.padding.medium * 2
                             tool: root.tools[segmentItem.segment.first + segmentItem.hiddenTools + index] || ({})
                             expanded: root.expandedToolIds.indexOf(tool.id) !== -1
                             onToggled: root.toggleTool(tool.id)
