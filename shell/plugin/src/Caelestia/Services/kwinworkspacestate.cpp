@@ -179,9 +179,26 @@ void KWinWorkspaceState::clearOutputState() {
 }
 
 void KWinWorkspaceState::setupTrackerServer() {
-    m_trackerServer = new QLocalServer(this);
-    QString socketPath = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) +
-                         QStringLiteral("/caelestia-workspace-tracker");
+    const QString socketPath = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) +
+                               QStringLiteral("/caelestia-workspace-tracker");
+
+    // Another shell that answers owns the socket: taking it would leave that shell without
+    // the effect. Stay connected to it, and try again when it goes away.
+    auto* const owner = new QLocalSocket(this);
+    owner->connectToServer(socketPath);
+    if (owner->waitForConnected(200)) {
+        qInfo() << "KWinWorkspaceState: another shell already serves the workspace tracker";
+        connect(owner, &QLocalSocket::disconnected, this, [this, owner] {
+            owner->deleteLater();
+            setupTrackerServer();
+        });
+        return;
+    }
+    delete owner;
+
+    if (!m_trackerServer)
+        m_trackerServer = new QLocalServer(this);
+    // Only a socket nobody answers is left here.
     QLocalServer::removeServer(socketPath);
 
     qDebug() << "KWinWorkspaceState: Setting up tracker server at" << socketPath;
