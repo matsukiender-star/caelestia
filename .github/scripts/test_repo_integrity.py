@@ -152,7 +152,7 @@ class ShellSurfaceTests(unittest.TestCase):
 
     def test_ai_key_writes_wait_for_the_keyring_result(self) -> None:
         """#652: committing the field before secret-tool replies claims a save that may not have happened."""
-        page = (ROOT / "shell" / "modules" / "nexus" / "pages" / "AiSettingsPage.qml").read_text(encoding="utf-8")
+        page = (ROOT / "shell" / "modules" / "nexus" / "pages" / "ai" / "ApiKeys.qml").read_text(encoding="utf-8")
 
         store_at = page.find("function storeApiKey")
         start_at = page.find("function startKeyStore")

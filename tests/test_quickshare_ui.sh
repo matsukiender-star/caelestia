@@ -117,7 +117,7 @@ test_every_elevation_names_the_program_it_runs() {
     assert_eq "" "$rellooked" "and hands the helper to a bash named by absolute path"
 
     assert_contains "$sites" 'QuickShareSetup.qml' "the Quick Share helper is one of them"
-    assert_contains "$sites" 'AiSettingsPage.qml' "so is the Ollama helper"
+    assert_contains "$sites" 'OllamaSetup.qml' "so is the Ollama helper"
 }
 
 run_tests
