@@ -5,47 +5,116 @@ set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TAB="$REPO_ROOT/shell/modules/dashboard/NotesTab.qml"
 DASHBOARD="$REPO_ROOT/shell/modules/dashboard/Content.qml"
 EXPORT="$REPO_ROOT/shell/scripts/export_config.py"
 
-SRC="$(cat "$TAB")"
+NOTES="$REPO_ROOT/shell/modules/dashboard/notes"
+STORE="$(cat "$NOTES/NoteStore.qml")"
+
+# The logic that does not need Qt lives in .pragma library files, run here by node.
+check_notes_js() {
+    local message="$1" script="$2" out
+    command -v node >/dev/null 2>&1 || { skip_test "node is not installed"; return 0; }
+    out="$(NOTES="$NOTES" node -e '
+const fs = require("fs");
+const assert = require("assert");
+function load(file) {
+    const src = fs.readFileSync(process.env.NOTES + "/" + file, "utf8").replace(/^\.pragma library$/m, "");
+    const names = [...src.matchAll(/^(?:function|var) (\w+)/gm)].map(m => m[1]);
+    return new Function(src + "\nreturn {" + names.join(",") + "};")();
+}
+const Files = load("notefiles.js");
+const Text = load("notetext.js");
+const Markdown = load("markdown.js");
+const Preview = load("livepreview.js");
+'"$script"'
+console.log("ok");' 2>&1)"
+    [[ "$out" == "ok" ]] || fail_with_output "$message" "$out"
+}
 
 test_a_note_is_one_markdown_file_in_the_state_directory() {
-    assert_contains "$SRC" 'readonly property string notesDir: `${root.stateDir}/notes`' "notes live under the shell's state directory"
-    assert_contains "$SRC" "for f in \"\$1\"/*.md; do" "only markdown files are read as notes"
-    assert_contains "$SRC" 'readonly property string legacyFile: `${root.stateDir}/notes_tab.json`' "the old JSON store is still found"
+    assert_contains "$STORE" 'readonly property string notesDir: `${root.stateDir}/notes`' "notes live under the shell's state directory"
+    assert_contains "$STORE" 'readonly property string legacyFile: `${root.stateDir}/notes_tab.json`' "the old JSON store is still found"
+    assert_contains "$STORE" '`${root.legacyFile}.bak`' "and is kept as a backup once converted"
+}
+
+test_a_folder_of_notes_is_read_back_as_written() {
+    command -v node >/dev/null 2>&1 || { skip_test "node is not installed"; return 0; }
+    local dir script out
+    dir="$(mktemp -d)"
+    printf -- '---\ntitle: "Una: nota"\npinned: true\ncolour: primary\ntags: x\n---\nhola\n' >"$dir/a.md"
+    printf '# Sin cabecera\ntexto' >"$dir/b.md"
+    echo no >"$dir/c.txt"
+    script="$(NOTES="$NOTES" node -e 'const s = require("fs").readFileSync(process.env.NOTES + "/notefiles.js", "utf8").replace(/^\.pragma library$/m, ""); console.log(new Function(s + ";return dumpScript")())')"
+    sh -c "$script" sh "$dir" "$dir/none.json" >"$dir/dump"
+    out="$(NOTES="$NOTES" DUMP="$dir/dump" node -e '
+const fs = require("fs"), assert = require("assert");
+const s = fs.readFileSync(process.env.NOTES + "/notefiles.js", "utf8").replace(/^\.pragma library$/m, "");
+const F = new Function(s + ";return { parseDump, parseNote, serialise }")();
+const { notes, legacy } = F.parseDump(fs.readFileSync(process.env.DUMP, "utf8"));
+assert.strictEqual(legacy, false);
+assert.strictEqual(notes.length, 2);
+const a = notes.find(n => n.id === "a"), b = notes.find(n => n.id === "b");
+assert.deepStrictEqual([a.title, a.pinned, a.colour, a.body, a.extra], ["Una: nota", true, "primary", "hola\n", ["tags: x"]]);
+assert.strictEqual(b.title, "Sin cabecera");
+const again = F.parseNote("a.md", 0, F.serialise(a));
+assert.deepStrictEqual(again, a, "keys we do not use are written back untouched");
+console.log("ok");' 2>&1)"
+    rm -rf "$dir"
+    [[ "$out" == "ok" ]] || fail_with_output "notes should survive the trip through their files" "$out"
 }
 
 test_the_old_json_store_is_converted_rather_than_dropped() {
-    assert_contains "$SRC" 'root.migrate(out.slice(1));' "an empty folder with a v1 file migrates it"
-    assert_contains "$SRC" 'Quickshell.execDetached(["mv", "-n", root.legacyFile, `${root.legacyFile}.bak`]);' "the JSON is kept as a backup"
-    assert_contains "$SRC" 'parts.push(`- [${item.checked ? "x" : " "}] ${item.text ?? ""}`);' "a v1 checklist becomes markdown checkboxes"
-    assert_contains "$SRC" 'parts.push(`![${n.caption ?? n.title ?? ""}](${n.imagePath})`);' "a v1 image note keeps a link to its file"
-}
-
-test_frontmatter_carries_the_pins_and_colours() {
-    assert_contains "$SRC" 'if (kv && kv[1] === "title") {' "the title comes from the frontmatter"
-    assert_contains "$SRC" 'pinned = /^true$/i.test(root.unquote(kv[2]));' "a note is pinned by its frontmatter"
-    assert_contains "$SRC" 'colour = root.noteColours.includes(root.unquote(kv[2]))' "only a known role is taken as the colour"
-    assert_contains "$SRC" 'head.push(...(note.extra || []));' "keys we do not use are written back untouched"
+    check_notes_js "a v1 store should become markdown notes" '
+const old = JSON.stringify([{ id: 5, title: "T", items: [{ checked: true, text: "a" }, { text: "b" }], imagePath: "/i.png", caption: "c" }]);
+const { notes, legacy } = Files.parseDump("\x1d" + old);
+assert.strictEqual(legacy, true);
+assert.strictEqual(notes[0].body, "- [x] a\n- [ ] b\n![c](/i.png)");
+assert.strictEqual(notes[0].id, "5");
+assert.deepStrictEqual(Files.parseDump("\x1dbroken").notes, []);
+assert.strictEqual(Files.parseNote("n.md", 1, "---\ncolour: pink\n---\n").colour, "", "only a known role is taken as the colour");
+'
 }
 
 test_pinned_notes_float_and_the_search_needs_every_word() {
-    assert_contains "$SRC" 'return out.filter(i => root.notes[i].pinned).concat(out.filter(i => !root.notes[i].pinned));' "pinned notes come first, the rest stay newest first"
-    assert_contains "$SRC" 'if (words.every(w => hay.includes(w)))' "every word in the query has to match"
+    check_notes_js "searching should narrow and pins should float" '
+const notes = [{ title: "Pan", body: "harina" }, { title: "Lista", body: "pan y **leche**", pinned: true }];
+assert.deepStrictEqual(Text.matching(notes, []), [1, 0]);
+assert.deepStrictEqual(Text.matching(notes, Text.words(" PAN leche ")), [1]);
+assert.strictEqual(Text.snippet("# A\n- [ ] **b** [c](d)"), "A b c");
+assert.strictEqual(Text.mark("a<b pan", ["pan"]), "a&lt;b <b><u>pan</u></b>");
+assert.strictEqual(Text.wordCount(" uno  dos "), 2);
+'
+}
+
+test_the_format_buttons_edit_markdown() {
+    check_notes_js "formatting should toggle and keep the selection" '
+const bold = Markdown.toggleInline("un dia", 3, 6, "bold");
+assert.deepStrictEqual(bold, { src: "un **dia**", s: 5, e: 8 });
+assert.strictEqual(Markdown.toggleInline(bold.src, bold.s, bold.e, "bold").src, "un dia");
+assert.strictEqual(Markdown.toggleLines("a\nb", 0, 3, "numbered").src, "1. a\n2. b");
+assert.strictEqual(Markdown.toggleLines("- a", 0, 0, "task").src, "- [ ] a");
+assert.strictEqual(Markdown.cycleHeading("### a", 0, 0).src, "a");
+assert.strictEqual(Markdown.makeLink("web", 0, 3).src, "[web](url)");
+'
+}
+
+test_the_preview_keeps_every_character() {
+    check_notes_js "the rich text should hold the source, with markers drawn over it" '
+const col = { dim: "#1", accent: "#2", codeBg: "#3", indent: 20 };
+const src = "# T\n- [x] hecho\n- punto\n> cita\n---\n```\n**no**\n```\n**si** <b>";
+const out = Preview.htmlFor(src, col, -1, -1);
+const text = out.html.replace(/^.*<body>|<\/body>.*$/g, "").split("</p>").slice(0, -1).map(p => p.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")).join("\n");
+assert.strictEqual(text, src);
+assert.deepStrictEqual(out.marks.map(m => m.kind), ["done", "bullet", "quote", "rule"]);
+assert.strictEqual(src[out.marks[0].pos], "[", "the checkbox is drawn over its brackets");
+assert.deepStrictEqual(Preview.htmlFor("- a", col, 0, 0).marks, [], "the line with the cursor shows its source");
+'
 }
 
 test_a_deleted_note_waits_before_its_file_goes() {
-    assert_contains "$SRC" 'interval: 5000' "the undo window is five seconds"
-    assert_contains "$SRC" 'Quickshell.execDetached(["rm", "-f", root.notePath(root.pendingDelete.note.id)]);' "the file is only removed after the window"
-    assert_contains "$SRC" 'root.markDirty(p.note.id);' "an undone note is written again"
-}
-
-test_the_editor_hides_the_markers_it_draws() {
-    assert_contains "$SRC" 'component LiveEdit: TextEdit {' "the body is a live editor"
-    assert_contains "$SRC" 'kind: done ? "done" : "todo",' "checklist lines are drawn as checkboxes"
-    assert_contains "$SRC" 'onClicked: ed.toggleTask(mk.modelData.pos)' "a drawn checkbox can be clicked"
+    assert_contains "$STORE" 'interval: 5000' "the undo window is five seconds"
+    assert_contains "$STORE" 'Quickshell.execDetached(["rm", "-f", root.notePath(root.pendingDelete.note.id)]);' "the file is only removed after the window"
 }
 
 test_the_notes_tab_is_still_the_one_the_dashboard_opens() {
