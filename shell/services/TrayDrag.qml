@@ -92,7 +92,9 @@ Singleton {
     function claimedByAnother(self: var, x: real, y: real): bool {
         for (let i = root.targets.length - 1; i >= 0; i--) {
             const target = root.targets[i];
-            if (!target || target === self)
+            // A bar only takes what nothing inside it claimed, so asking another bar
+            // would have it ask this one back, without end.
+            if (!target || target === self || target.trayDropFallback)
                 continue;
             if (target.trayDropAt(root.window, x, y))
                 return true;

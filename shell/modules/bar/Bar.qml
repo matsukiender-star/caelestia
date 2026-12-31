@@ -54,6 +54,7 @@ Item {
         };
     }
 
+    readonly property bool trayDropFallback: true
     readonly property bool dropActive: TrayDrag.active && root.trayDropAt(TrayDrag.window, TrayDrag.pos.x, TrayDrag.pos.y)
     readonly property var dropZone: root.dropActive ? root.zoneAt(TrayDrag.pos.x, TrayDrag.pos.y) : null
     readonly property var dropSlot: root.dropZone ? root.dropZone.slotAt(TrayDrag.pos.x, TrayDrag.pos.y) : null
