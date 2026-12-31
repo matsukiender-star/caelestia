@@ -5762,8 +5762,8 @@
     <name>CursorGuide</name>
     <message>
         <location filename="../modules/screenshot/regionSelector/CursorGuide.qml" line="+26"/>
-        <source>Copy region (LMB) or annotate (RMB)</source>
-        <translation>Regio kopiëren (LMB) of aantekeningen (RMB)</translation>
+        <source>Annotate region (LMB) or just copy it (RMB)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
@@ -19575,7 +19575,7 @@ Click to continue</source>
 <context>
     <name>Players</name>
     <message>
-        <location filename="../services/Players.qml" line="+287"/>
+        <location filename="../services/Players.qml" line="+288"/>
         <source>Now Playing</source>
         <translation>Speelt nu</translation>
     </message>

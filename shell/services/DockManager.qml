@@ -320,7 +320,7 @@ Singleton {
     }
 
     function _toplevelsFor(screen: string, source: string): var {
-        return root._selectToplevels(DesktopPort.windows.windowList || [], screen, Quickshell.screens.length, root._allMonitorsFor(source), root._currentDesktopOnlyFor(source));
+        return root._selectToplevels((DesktopPort.windows.windowList || []).filter(w => !AppDrawers.owns(w)), screen, Quickshell.screens.length, root._allMonitorsFor(source), root._currentDesktopOnlyFor(source));
     }
 
     function _resolvePinned(pinnedIds: var): var {

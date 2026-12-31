@@ -311,7 +311,7 @@ root.snapshotWorkspaceUuid = DesktopPort.workspaces.list[snapIdx]
         root.regionHeight = Math.max(0, Math.min(root.regionHeight, root.screen.height - root.regionY));
 
         if (root.action === ScreenshotAction.SnipAction.Copy || root.action === ScreenshotAction.SnipAction.Edit) {
-            root.action = root.mouseButton === Qt.RightButton ? ScreenshotAction.SnipAction.Edit : ScreenshotAction.SnipAction.Copy;
+            root.action = root.mouseButton === Qt.RightButton ? ScreenshotAction.SnipAction.Copy : ScreenshotAction.SnipAction.Edit;
         }
 
         const command = ScreenshotAction.getCommand(

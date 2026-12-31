@@ -6,6 +6,7 @@ import Quickshell.Io
 import Quickshell.Services.Mpris
 import Caelestia
 import Caelestia.Config
+import Caelestia.Services as Services
 import qs.components.misc
 import qs.utils
 
@@ -452,6 +453,11 @@ Singleton {
 
         function stop(): void {
             root.active?.stop();
+        }
+
+        // The name the lyrics helper calls when it saves a new file.
+        function recargarLetras(): void {
+            Services.Lyrics.refresh();
         }
 
         target: "mpris"

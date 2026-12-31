@@ -18,7 +18,10 @@ Process {
 
     readonly property string _safePath: screenshotPath.split("'").join("'\\''")
 
+    readonly property string _safeScreen: screen.name.split("'").join("'\\''")
+
     property int timeoutSeconds: 15
 
-    command: ["bash", "-c", `mkdir -p '${_safeDir}' && exec timeout --kill-after=5 ${timeoutSeconds} spectacle -b -n -m -o '${_safePath}'`]
+    // suki-captura, where installed, takes the picture in a tenth of the time Spectacle needs.
+    command: ["bash", "-c", `mkdir -p '${_safeDir}' && { command -v suki-captura >/dev/null && timeout 2 suki-captura '${_safeScreen}' '${_safePath}' && exit 0; exec timeout --kill-after=5 ${timeoutSeconds} spectacle -b -n -m -o '${_safePath}'; }`]
 }

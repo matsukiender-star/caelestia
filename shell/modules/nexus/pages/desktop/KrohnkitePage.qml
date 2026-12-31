@@ -288,7 +288,7 @@ PageBase {
 
                     Rectangle {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 32
+                        Layout.preferredHeight: 52
                         Layout.topMargin: Tokens.spacing.small
                         radius: Tokens.rounding.small
                         color: Colours.layer(Colours.palette.m3surfaceVariant, 2)

@@ -42,7 +42,7 @@ Item {
     Component.onCompleted: root.maybeStartIntro()
 
     implicitWidth: container.implicitWidth
-    implicitHeight: container.implicitHeight
+    implicitHeight: container.implicitHeight + (drawers.visible ? drawers.implicitHeight + Tokens.spacing.small : 0)
 
     Timer {
         id: startDelayTimer
@@ -246,5 +246,15 @@ Item {
                 }
             }
         }
+    }
+
+    AppDrawerButtons {
+        id: drawers
+
+        screen: root.screen
+        thickness: root.barThickness
+        visible: AppDrawers.available && !root.bar.isHorizontal
+        anchors.top: container.bottom
+        anchors.topMargin: Tokens.spacing.small
     }
 }

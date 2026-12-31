@@ -5762,8 +5762,8 @@
     <name>CursorGuide</name>
     <message>
         <location filename="../modules/screenshot/regionSelector/CursorGuide.qml" line="+26"/>
-        <source>Copy region (LMB) or annotate (RMB)</source>
-        <translation>Capturar pantalla (Clic izquierdo) o Anotar (Clic derecho)</translation>
+        <source>Annotate region (LMB) or just copy it (RMB)</source>
+        <translation>Clic izquierdo: editar. Clic derecho: solo copiar</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -19578,7 +19578,7 @@ Pulsa para continuar</translation>
 <context>
     <name>Players</name>
     <message>
-        <location filename="../services/Players.qml" line="+287"/>
+        <location filename="../services/Players.qml" line="+288"/>
         <source>Now Playing</source>
         <translation>Reproduciendo ahora</translation>
     </message>

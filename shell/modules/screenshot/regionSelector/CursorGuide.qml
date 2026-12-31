@@ -23,7 +23,7 @@ Item {
     property string description: switch (root.action) {
     case ScreenshotAction.SnipAction.Copy:
     case ScreenshotAction.SnipAction.Edit:
-        return qsTr("Copy region (LMB) or annotate (RMB)");
+        return qsTr("Annotate region (LMB) or just copy it (RMB)");
     case ScreenshotAction.SnipAction.Search:
         return qsTr("Search with Google Lens");
     case ScreenshotAction.SnipAction.CharRecognition:
