@@ -359,7 +359,7 @@ QtObject {
                 key: "network"
                 label: qsTr("Network")
                 icon: "wifi"
-                status: Nmcli.activeWifiSsid ? Nmcli.activeWifiSsid : (Nmcli.wifiEnabled ? qsTr("Disconnected") : qsTr("Disabled"))
+                status: Nmcli.active?.ssid || (Nmcli.wifiEnabled ? qsTr("Disconnected") : qsTr("Disabled"))
                 description: qsTr("Wi-Fi, wired ethernet, IPv4 gateways, and VPN tunnel connections")
                 keywords: ["wireless", "internet", "connections", "network", "vpn", "ethernet"]
                 component: Component { NetworkPage {} }

@@ -21,7 +21,7 @@ Popup {
             if (name)
                 return name;
         }
-        return Screens.activeScreen?.name ?? Screens.screens[0]?.name ?? "";
+        return Screens.screens[0]?.name ?? "";
     }
     Config.screen: root.screenName
     Tokens.screen: root.screenName

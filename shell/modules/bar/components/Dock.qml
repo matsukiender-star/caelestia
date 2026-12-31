@@ -272,7 +272,7 @@ Item {
                     radius: Tokens.rounding.medium
                     color: Colours.palette.m3onSurface
                     // An open launcher should not keep its own tile highlighted.
-                    opacity: launcherItem.hovered && !Visibilities.launcher ? 0.12 : 0
+                    opacity: launcherItem.hovered && !Visibilities.launcherOpen ? 0.12 : 0
 
                     Behavior on opacity {
                         Anim {

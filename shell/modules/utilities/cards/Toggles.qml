@@ -263,7 +263,7 @@ StyledRect {
 
                     Behavior on implicitWidth {
                         Anim {
-                            type: Anim.Spatial
+                            type: Anim.FastSpatial
                         }
                     }
 
@@ -337,7 +337,6 @@ StyledRect {
     MouseArea {
         id: rowOverlay
 
-        property bool pressed: false
         property real pressX: 0
         property real pressY: 0
         property var pressHit: null
@@ -355,7 +354,6 @@ StyledRect {
             const p = rowOverlay.mapToItem(root, mouse.x, mouse.y);
             pressX = p.x;
             pressY = p.y;
-            pressed = true;
             pressHit = root.toggleAt(rowTop, p.x, p.y) || root.toggleAt(rowBottom, p.x, p.y);
         }
         onPositionChanged: mouse => {
@@ -375,13 +373,11 @@ StyledRect {
             } else if (pressHit) {
                 pressHit.clicked();
             }
-            pressed = false;
             pressHit = null;
         }
         onCanceled: {
             if (root.dragging)
                 root.finishDrag(false);
-            pressed = false;
             pressHit = null;
         }
     }
