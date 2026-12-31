@@ -8,8 +8,10 @@
 #include <QDBusPendingReply>
 #include <QDBusReply>
 #include <QDebug>
+#include <QGuiApplication>
 #include <QLocalServer>
 #include <QLocalSocket>
+#include <QScreen>
 #include <QStandardPaths>
 #include <algorithm>
 
@@ -122,6 +124,12 @@ KWinWorkspaceState::KWinWorkspaceState(QObject* parent)
         QStringLiteral("org.kde.ActivityManager.Activities"), QStringLiteral("CurrentActivityChanged"), this,
         SLOT(onCurrentActivityChanged(QString)));
 
+    if (qGuiApp) {
+        connect(qGuiApp, &QGuiApplication::screenRemoved, this, [this](const QScreen* screen) {
+            forgetOutput(screen->name());
+        });
+    }
+
     fetchInitialState();
     setupTrackerServer();
 }
@@ -133,6 +141,28 @@ KWinWorkspaceState::~KWinWorkspaceState() {
     }
     if (s_instance == this) {
         s_instance = nullptr;
+    }
+}
+
+void KWinWorkspaceState::forgetOutput(const QString& output) {
+    if (m_activeByOutput.remove(output) > 0)
+        emit activeByOutputChanged();
+    if (m_swipeOffsetByOutput.remove(output) > 0)
+        emit swipeOffsetByOutputChanged();
+}
+
+void KWinWorkspaceState::clearOutputState() {
+    if (!m_activeByOutput.isEmpty()) {
+        m_activeByOutput.clear();
+        emit activeByOutputChanged();
+    }
+    if (!m_swipeOffsetByOutput.isEmpty()) {
+        m_swipeOffsetByOutput.clear();
+        emit swipeOffsetByOutputChanged();
+    }
+    if (!qFuzzyIsNull(m_swipeOffset)) {
+        m_swipeOffset = 0.0;
+        emit swipeOffsetChanged();
     }
 }
 
@@ -165,6 +195,7 @@ void KWinWorkspaceState::setupTrackerServer() {
                     float y;
                 };
 
+                m_trackerClient = clientSocket;
                 while (clientSocket->bytesAvailable() >= static_cast<qint64>(sizeof(LegacyTransition))) {
                     quint32 magic = 0;
                     clientSocket->peek(reinterpret_cast<char*>(&magic), sizeof(magic));
@@ -222,7 +253,14 @@ void KWinWorkspaceState::setupTrackerServer() {
                     }
                 }
             });
-            connect(clientSocket, &QLocalSocket::disconnected, clientSocket, &QLocalSocket::deleteLater);
+            connect(clientSocket, &QLocalSocket::disconnected, this, [this, clientSocket] {
+                // The effect is gone, maybe in the middle of a gesture: fall back to activeId.
+                if (m_trackerClient == clientSocket) {
+                    m_trackerClient = nullptr;
+                    clearOutputState();
+                }
+                clientSocket->deleteLater();
+            });
         });
     } else {
         qDebug() << "Failed to start workspace tracker server:" << m_trackerServer->errorString();

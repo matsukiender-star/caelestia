@@ -3,12 +3,14 @@
 #include <QDBusArgument>
 #include <QHash>
 #include <QObject>
+#include <QPointer>
 #include <QQmlEngine>
 #include <QStringList>
 #include <QVariantList>
 #include <QVariantMap>
 
 class QLocalServer;
+class QLocalSocket;
 class QJSEngine;
 
 namespace caelestia::services {
@@ -87,6 +89,8 @@ private slots:
 
 private:
     void fetchInitialState();
+    void forgetOutput(const QString& output);
+    void clearOutputState();
     void switchEverywhere(const QString& uuid);
     void updateActiveId();
     void setupTrackerServer();
@@ -105,6 +109,7 @@ private:
     bool m_showingDesktop = false;
     QString m_currentActivity;
     ::QLocalServer* m_trackerServer = nullptr;
+    QPointer<::QLocalSocket> m_trackerClient;
 };
 
 } // namespace caelestia::services

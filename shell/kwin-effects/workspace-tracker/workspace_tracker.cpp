@@ -58,6 +58,8 @@ WorkspaceTrackerEffect::WorkspaceTrackerEffect()
             this, &WorkspaceTrackerEffect::onDesktopChangingCancelled);
     connect(KWin::effects, &KWin::EffectsHandler::desktopChanged,
             this, &WorkspaceTrackerEffect::onDesktopChanged);
+    // A new output has no desktop on the shell's side until something reports it.
+    connect(KWin::effects, &KWin::EffectsHandler::screenAdded, this, &WorkspaceTrackerEffect::sendFullState);
 
     connect(m_socket, &QLocalSocket::disconnected, this, [this]() {
         qDebug() << "WorkspaceTracker: Socket disconnected, retrying...";
