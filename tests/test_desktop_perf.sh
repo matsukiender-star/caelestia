@@ -199,7 +199,8 @@ assert.strictEqual(interactive("eDP-1"), true, "overview is interactive");
 setup({ rename: true });
 assert.strictEqual(interactive("eDP-1"), true, "renaming is interactive");'
     check_qml_function "widget activity follows the setting, coverage, and overlay state" "$visibility" widgetsActive '
-function setup({ enabled = true, covered = true, overlay = false } = {}) {
+function setup({ enabled = true, covered = true, overlay = false, game = false } = {}) {
+    globalThis.GameMode = { enabled: game };
     globalThis.GlobalConfig = { forScreen: () => ({ background: { onlyRunWidgetsWhenVisible: enabled } }) };
     globalThis.DesktopPort = {
         windows: {
@@ -221,7 +222,11 @@ assert.strictEqual(widgetsActive("eDP-1"), false, "covered desktop pauses widget
 setup({ overlay: true });
 assert.strictEqual(widgetsActive("eDP-1"), true, "an interactive overlay keeps widgets loaded");
 setup({ covered: false });
-assert.strictEqual(widgetsActive("eDP-1"), true, "an uncovered desktop keeps widgets running");'
+assert.strictEqual(widgetsActive("eDP-1"), true, "an uncovered desktop keeps widgets running");
+setup({ enabled: false, covered: false, game: true });
+assert.strictEqual(widgetsActive("eDP-1"), false, "game mode unloads widgets whatever the setting says");
+setup({ overlay: true, game: true });
+assert.strictEqual(widgetsActive("eDP-1"), true, "widgets can still be edited in game mode");'
 }
 
 run_tests

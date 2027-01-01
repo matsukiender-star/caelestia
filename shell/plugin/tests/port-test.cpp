@@ -1343,6 +1343,44 @@ private slots:
         QVERIFY(focusedSpy.count() >= 1);
     }
 
+    void desktopWidgetsHideUnderTiledWindows() {
+        QTemporaryDir stateDir;
+        QVERIFY(stateDir.isValid());
+        const auto monitor = [](const char* name, int x, int width, int height) {
+            return QVariantMap{ { QStringLiteral("name"), QLatin1String(name) }, { QStringLiteral("x"), x },
+                { QStringLiteral("y"), 0 }, { QStringLiteral("width"), width }, { QStringLiteral("height"), height } };
+        };
+        const auto window = [](const char* output, int x, int width, int height, bool minimized = false) {
+            return QVariantMap{ { QStringLiteral("output"), QLatin1String(output) }, { QStringLiteral("x"), x },
+                { QStringLiteral("y"), 10 }, { QStringLiteral("width"), width }, { QStringLiteral("height"), height },
+                { QStringLiteral("minimized"), minimized } };
+        };
+        auto monitorsBackend = std::make_unique<FakeMonitorsBackend>();
+        monitorsBackend->monitorList = { monitor("A", 0, 1920, 1080), monitor("B", 1920, 1440, 900) };
+        auto windowsBackend = std::make_unique<FakeWindowsBackend>();
+        auto* fake = windowsBackend.get();
+        DesktopPort port(std::make_unique<FakeEffectsBackend>(), std::make_unique<FakeWorkspacesBackend>(),
+            std::move(monitorsBackend), std::move(windowsBackend), stateDir.path());
+        const auto hides = [&](const char* screen, bool all = false) {
+            return port.windows()->windowHidesDesktopWidgets(QLatin1String(screen), all);
+        };
+
+        QVERIFY(!hides("A"));
+        fake->windowListValue = { window("A", 70, 1826, 1032) };
+        QVERIFY(hides("A"));
+        QVERIFY(!hides("B"));
+        QVERIFY(hides("B", true));
+        // Half a screen does not cover it, two halves do, and overlapping ones count once.
+        fake->windowListValue = { window("A", 70, 905, 1050) };
+        QVERIFY(!hides("A"));
+        fake->windowListValue = { window("A", 70, 905, 1050), window("A", 985, 925, 1050) };
+        QVERIFY(hides("A"));
+        fake->windowListValue = { window("A", 70, 905, 1050), window("A", 70, 905, 1050) };
+        QVERIFY(!hides("A"));
+        fake->windowListValue = { window("A", 70, 1826, 1032, true) };
+        QVERIFY(!hides("A"));
+    }
+
     void windowsPortExposesStateQueriesAndActions() {
         QTemporaryDir stateDir;
         QVERIFY(stateDir.isValid());

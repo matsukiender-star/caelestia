@@ -2,6 +2,7 @@
 
 #include <qjsvalue.h>
 #include <qmetatype.h>
+#include <qregion.h>
 
 #include <algorithm>
 
@@ -11,6 +12,9 @@
 namespace caelestia::port {
 
 namespace {
+
+// Share of a screen that has to be under windows before its desktop counts as hidden.
+constexpr double kCoveredRatio = 0.85;
 
 // A JS value passed from QML to a QVariant parameter may arrive wrapped in a QJSValue.
 QVariant unwrapJsValue(const QVariant& value) {
@@ -374,14 +378,51 @@ bool WindowsPort::hasWindowOverlapping(
 
 bool WindowsPort::windowHidesDesktopWidgets(const QString& screenName, bool hideOnAll) const {
     const QVariantList wins = windowList();
-    const auto isMaximizedOnWs = [this](const QVariantMap& win, const QString& outName) {
-        if (win.value(QStringLiteral("minimized")).toBool() ||
-            (!win.value(QStringLiteral("maximized")).toBool() && !win.value(QStringLiteral("fullscreen")).toBool()))
+    const auto isShownOnWs = [this](const QVariantMap& win, const QString& outName) {
+        if (win.value(QStringLiteral("minimized")).toBool())
             return false;
         const int winWs = workspaceId(win);
         const int activeWs = m_workspaces ? m_workspaces->activeWorkspaceFor(outName) : 1;
         return activeWs == -1 || winWs == -1 || winWs == activeWs;
     };
+    const auto isMaximizedOnWs = [&](const QVariantMap& win, const QString& outName) {
+        return (win.value(QStringLiteral("maximized")).toBool() || win.value(QStringLiteral("fullscreen")).toBool()) &&
+               isShownOnWs(win, outName);
+    };
+    // Tiled windows leave the bar and the gaps free, so they never count as maximized
+    // even when nothing of the desktop is left to look at.
+    const auto isCovered = [&](const QVariantMap& monitor) {
+        const QString name = monitor.value(QStringLiteral("name")).toString();
+        const auto rectOf = [](const QVariantMap& map) {
+            return QRectF(map.value(QStringLiteral("x")).toReal(), map.value(QStringLiteral("y")).toReal(),
+                map.value(QStringLiteral("width")).toReal(), map.value(QStringLiteral("height")).toReal())
+                .toRect();
+        };
+        const QRect screen = rectOf(monitor);
+        if (screen.isEmpty())
+            return false;
+        QRegion covered;
+        for (const QVariant& value : wins) {
+            const QVariantMap win = value.toMap();
+            if (win.value(QStringLiteral("output")).toString() == name && isShownOnWs(win, name))
+                covered += rectOf(win) & screen;
+        }
+        qint64 area = 0;
+        for (const QRect& rect : covered)
+            area += qint64(rect.width()) * rect.height();
+        return static_cast<double>(area) >= kCoveredRatio * screen.width() * screen.height();
+    };
+
+    if (m_monitors) {
+        const QVariantList monitors = m_monitors->list();
+        if (std::ranges::any_of(monitors, [&](const QVariant& value) {
+                const QVariantMap monitor = value.toMap();
+                return (hideOnAll || screenName.isEmpty() ||
+                           monitor.value(QStringLiteral("name")).toString() == screenName) &&
+                       isCovered(monitor);
+            }))
+            return true;
+    }
 
     if (hideOnAll) {
         return std::ranges::any_of(wins, [&](const QVariant& value) {

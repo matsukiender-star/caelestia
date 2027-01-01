@@ -28,6 +28,8 @@ Singleton {
     }
 
     function widgetsActive(screenName: string): bool {
+        if (GameMode.enabled && !root.interactive(screenName))
+            return false;
         const background = GlobalConfig.forScreen(screenName).background;
         if (!background.onlyRunWidgetsWhenVisible)
             return true;
