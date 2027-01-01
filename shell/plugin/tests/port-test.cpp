@@ -1370,6 +1370,9 @@ private slots:
         QVERIFY(hides("A"));
         QVERIFY(!hides("B"));
         QVERIFY(hides("B", true));
+        // Same share as a tiled window on a 1440x900 screen, without its title bar.
+        fake->windowListValue = { window("A", 70, 1826, 952) };
+        QVERIFY(hides("A"));
         // Half a screen does not cover it, two halves do, and overlapping ones count once.
         fake->windowListValue = { window("A", 70, 905, 1050) };
         QVERIFY(!hides("A"));

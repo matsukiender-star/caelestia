@@ -14,7 +14,9 @@ namespace caelestia::port {
 namespace {
 
 // Share of a screen that has to be under windows before its desktop counts as hidden.
-constexpr double kCoveredRatio = 0.85;
+// KWin reports windows without their title bar, so a lone tiled one on a small screen with
+// the bar below it stays around 0.84.
+constexpr double kCoveredRatio = 0.8;
 
 // A JS value passed from QML to a QVariant parameter may arrive wrapped in a QJSValue.
 QVariant unwrapJsValue(const QVariant& value) {
