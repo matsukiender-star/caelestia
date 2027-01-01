@@ -23,6 +23,8 @@ Variants {
         readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || DesktopPort.compositor.isKde
         readonly property bool wallpaperUp: wallpaper.item?.shown ?? false
         property bool wallpaperHasBeenUp: false
+        readonly property bool liveWallpaper: LiveWallpapers.covers(modelData.name, Wallpapers.forScreen(modelData.name) || Wallpapers.actualCurrent)
+        readonly property bool paintsWallpaper: Config.background.wallpaperEnabled && !liveWallpaper && !ContextMenuStore.editMode && !Config.background.disableQuickshellDesktop
         property int widgetUpdateTrigger: 0
 
         readonly property var widgetRegions: {
@@ -78,7 +80,7 @@ Variants {
             return drawsOverFullscreen || !GameMode.releaseGraphicsOn(modelData.name) || !DesktopPort.monitors.hasFullscreenOn(modelData.name);
         }
         isDesktopWidget: true
-        color: (Config.background.wallpaperEnabled && wallpaperHasBeenUp && !ContextMenuStore.editMode && !Config.background.disableQuickshellDesktop) ? "black" : "transparent"
+        color: paintsWallpaper && wallpaperHasBeenUp ? "black" : "transparent"
         surfaceFormat.opaque: false
         mask: {
             if (ContextMenuStore.editMode)
@@ -136,7 +138,7 @@ Variants {
 
                 asynchronous: true
                 anchors.fill: parent
-                active: Config.background.wallpaperEnabled && !ContextMenuStore.editMode && !Config.background.disableQuickshellDesktop
+                active: win.paintsWallpaper
                 visible: !ContextMenuStore.editMode
                 sourceComponent: Wallpaper {
                     screen: win.modelData

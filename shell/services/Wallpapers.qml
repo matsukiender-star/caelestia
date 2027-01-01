@@ -41,11 +41,11 @@ Searcher {
     property var filteredList: {
         const res = wallpapers.entries || [];
         if (currentMediaFilter === "Image") {
-            return res.filter(w => !Images.isVideo(w.relativePath) && !Images.isAnimated(w.relativePath));
+            return res.filter(w => !Images.isVideo(w.relativePath) && !Images.isAnimated(w.relativePath) && !LiveWallpapers.isLive(w.path));
         } else if (currentMediaFilter === "Video") {
             return res.filter(w => Images.isVideo(w.relativePath));
         } else if (currentMediaFilter === "Animated") {
-            return res.filter(w => Images.isAnimated(w.relativePath) || Images.isVideo(w.relativePath));
+            return res.filter(w => Images.isAnimated(w.relativePath) || Images.isVideo(w.relativePath) || LiveWallpapers.isLive(w.path));
         }
         return res;
     }
