@@ -61,7 +61,7 @@ Rectangle {
 
             MaterialShape {
                 id: tempBadge
-                readonly property real badgeSize: Math.max(16, Math.round(cpu.shapeSize * 0.32))
+                readonly property real badgeSize: Math.max(16, Math.round(cpu.shapeSize * 0.38))
                 x: cpu.mShape.pointAtAngle(45).x - badgeSize / 2 + Math.max(2, 4 * root.centerScale)
                 y: cpu.mShape.pointAtAngle(45).y - badgeSize / 2
                 shape: root.liveTemp > 90 ? MaterialShape.SoftBurst : MaterialShape.Circle
@@ -72,7 +72,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: root.liveTemp + "°C"
                     font {
-                        pixelSize: Math.max(8, Math.round(tempBadge.badgeSize * 0.45))
+                        pixelSize: Math.max(8, Math.round(tempBadge.badgeSize * 0.36))
                         family: LockScreenConfig.fontMetrics
                         weight: Font.Medium
                     }

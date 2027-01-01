@@ -122,7 +122,7 @@ FocusScope {
     TextMetrics {
         id: placeholderMetrics
         text: root.pamTimeout ? qsTr("Please wait...") : (root.faceActive ? qsTr("Scanning face...") : (root.lockoutActive && root.lockoutText.length > 0 ? root.lockoutText : qsTr("Enter your password")))
-        font { pixelSize: Math.max(11, Math.round(13 * root.centerScale)); family: LockScreenConfig.fontHeading; weight: Font.Normal }
+        font { pixelSize: Math.max(13, Math.round(16 * root.centerScale)); family: LockScreenConfig.fontHeading; weight: Font.Normal }
     }
 
     readonly property real nonInputWidth: {

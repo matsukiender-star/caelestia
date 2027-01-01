@@ -51,9 +51,9 @@ ColumnLayout {
             color: root.clPrimary
             font {
                 family: root.clockFontFamily
-                pointSize: Math.max(1, Math.round(72 * root.centerScale))
+                pointSize: Math.max(1, Math.round(110 * root.centerScale))
                 weight: Font.Normal
-                variableAxes: ({ "wdth": 100 })
+                variableAxes: ({ "wdth": 30 })
             }
 
             TextMetrics {
@@ -74,9 +74,9 @@ ColumnLayout {
             color: root.clSecondary
             font {
                 family: root.clockFontFamily
-                pointSize: Math.max(1, Math.round((root.use12h ? 40 : 72) * root.centerScale))
+                pointSize: Math.max(1, Math.round((root.use12h ? 59 : 110) * root.centerScale))
                 weight: Font.Normal
-                variableAxes: ({ "wdth": 100 })
+                variableAxes: ({ "wdth": 30 })
             }
 
             TextMetrics {
@@ -112,9 +112,9 @@ ColumnLayout {
                 color: root.clSurfaceFg
                 font {
                     family: root.clockFontFamily
-                    pointSize: Math.max(1, Math.round(20 * root.centerScale))
+                    pointSize: Math.max(1, Math.round(22 * root.centerScale))
                     weight: Font.Normal
-                    variableAxes: ({ "wdth": 100 })
+                    variableAxes: ({ "wdth": 30 })
                 }
 
                 TextMetrics {
@@ -134,7 +134,7 @@ ColumnLayout {
         text: root.currentTime.toLocaleDateString(Qt.locale(), "dddd • d MMM").toUpperCase()
         font {
             family: root.clockFontFamily
-            pointSize: Math.max(10, Math.round(14 * root.centerScale))
+            pointSize: Math.max(10, Math.round(16 * root.centerScale))
             weight: Font.DemiBold
             letterSpacing: 1.5
         }

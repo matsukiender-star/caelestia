@@ -24,4 +24,12 @@ test_no_component_opts_back_into_qt_rendering() {
         "no shell text may ask for QtRendering: it draws nothing with Rubik, and it is not a per-site choice"
 }
 
+# The lock screen greeter is not started by the shell, so the pragma does not reach it.
+test_the_lock_screen_does_not_use_rubik() {
+    local offenders
+    offenders="$(grep -rn --include='*.qml' '"Rubik' "$REPO_ROOT/src/kde/shells/caelestia.desktop/contents/lockscreen" || true)"
+
+    assert_eq "" "$offenders" "the greeter draws with QtRendering, where Rubik text is blank"
+}
+
 run_tests

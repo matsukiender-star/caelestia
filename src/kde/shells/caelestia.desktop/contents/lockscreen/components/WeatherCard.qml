@@ -91,7 +91,7 @@ Rectangle {
                 Layout.maximumWidth: detailsSection.Layout.maximumWidth
                 text: Weather.description
                 font {
-                    pixelSize: Math.max(12, Math.round(14 * root.centerScale))
+                    pixelSize: Math.max(14, Math.round(18 * root.centerScale))
                     family: LockScreenConfig.fontHeading
                     weight: Font.Medium
                 }
@@ -104,7 +104,7 @@ Rectangle {
                 Layout.maximumWidth: detailsSection.Layout.maximumWidth
                 text: qsTr("Feels like %1").arg(Weather.hasWeather ? Weather.feelsLike : "--°C")
                 font {
-                    pixelSize: Math.max(10, Math.round(12 * root.centerScale))
+                    pixelSize: Math.max(12, Math.round(16 * root.centerScale))
                     family: LockScreenConfig.fontBody
                 }
                 color: root.clSurfaceVariantFg
@@ -119,7 +119,7 @@ Rectangle {
                       ? qsTr("High %1 • Low %2").arg(Weather.maxTemp).arg(Weather.minTemp)
                       : ""
                 font {
-                    pixelSize: Math.max(10, Math.round(11 * root.centerScale))
+                    pixelSize: Math.max(12, Math.round(16 * root.centerScale))
                     family: LockScreenConfig.fontMetrics
                 }
                 color: root.clSurfaceVariantFg

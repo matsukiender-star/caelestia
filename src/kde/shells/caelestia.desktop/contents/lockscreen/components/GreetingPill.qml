@@ -43,13 +43,13 @@ Rectangle {
             Text {
                 text: (root.greetingInfo ? root.greetingInfo.greeting : "") + ","
                 color: root.clSurfaceVariantFg
-                font { pixelSize: Math.max(11, Math.round(13 * root.centerScale)); family: "Rubik" }
+                font { pixelSize: Math.max(13, Math.round(16 * root.centerScale)); family: LockScreenConfig.fontBody }
                 elide: Text.ElideRight
             }
             Text {
                 text: root.displayName
                 color: root.clPrimary
-                font { pixelSize: Math.max(11, Math.round(13 * root.centerScale)); family: "Rubik"; weight: Font.Bold }
+                font { pixelSize: Math.max(13, Math.round(16 * root.centerScale)); family: LockScreenConfig.fontBody; weight: Font.Bold }
                 elide: Text.ElideRight
             }
         }

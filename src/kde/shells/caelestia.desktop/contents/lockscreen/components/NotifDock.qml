@@ -37,7 +37,8 @@ Rectangle {
         if (s.startsWith("/")) {
             return "file://" + s;
         }
-        return s;
+        // A bare name is a theme icon, which Image would look for next to this file.
+        return s.includes(":") ? s : "";
     }
 
     function formatNotifTime(timeStr) {
@@ -283,7 +284,7 @@ Rectangle {
                                 anchors.centerIn: parent
                                 width: 22 * root.centerScale
                                 height: 22 * root.centerScale
-                                source: modelData.appIcon || "preferences-desktop-notification"
+                                source: modelData.appIcon || (modelData.image || "").toString().replace("image://icon/", "") || "preferences-desktop-notification"
                                 fallback: "preferences-desktop-notification"
                                 visible: !groupImg.visible
                             }

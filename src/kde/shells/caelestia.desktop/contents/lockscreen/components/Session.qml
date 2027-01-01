@@ -269,7 +269,7 @@ Item {
                 anchors.centerIn: parent
                 text: root.hoveredLabel
                 font.family: LockScreenConfig.fontBody
-                font.pixelSize: Math.max(10, Math.round(12 * root.centerScale))
+                font.pixelSize: Math.max(12, Math.round(15 * root.centerScale))
                 color: root.clPrimary
                 opacity: root.hoveredLabel.length > 0 ? 1 : 0
 
