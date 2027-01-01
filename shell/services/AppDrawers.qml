@@ -20,10 +20,10 @@ Singleton {
             name: "Vesktop"
         },
         {
-            windowClass: "spotify",
+            windowClass: "ytm-rs",
             icon: "music_cast",
-            shortcut: "SukiCajonSpotify",
-            name: "Spotify"
+            shortcut: "SukiCajonAeri",
+            name: "Aeri"
         }
     ] : []
 
