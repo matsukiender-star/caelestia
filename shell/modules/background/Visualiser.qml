@@ -103,9 +103,13 @@ Item {
                         Anim {}
                     }
                 }
-                FrameAnimation {
+                // 24 fps: every step repaints the whole desktop window, and the bars ease
+                // between steps anyway.
+                Timer {
+                    interval: 1000 / 24
+                    repeat: true
                     running: root.opacity > 0 && !bars.settled && bars.values.length > 0 && Tokens.anim.enabled
-                    onTriggered: bars.advance(frameTime)
+                    onTriggered: bars.advance(interval / 1000)
                 }
             }
         }
