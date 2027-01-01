@@ -8,11 +8,14 @@ import pwd
 
 
 def find_logo(logo_id: str) -> str:
-    """Search standard icon directories for the distro SVG logo."""
+    """Search standard icon directories for the distro logo, SVG first."""
     candidates = [
         f"/usr/share/icons/{logo_id}.svg",
         f"/usr/share/pixmaps/{logo_id}.svg",
         f"/usr/share/icons/hicolor/scalable/apps/{logo_id}.svg",
+        # Nobara, for one, only ships its logo as PNG.
+        f"/usr/share/icons/hicolor/256x256/apps/{logo_id}.png",
+        f"/usr/share/pixmaps/{logo_id}.png",
         "/usr/share/icons/hicolor/scalable/apps/distributor-logo.svg",
         "/usr/share/pixmaps/distributor-logo.svg",
     ]
