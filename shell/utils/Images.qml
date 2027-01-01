@@ -23,6 +23,6 @@ Singleton {
 
     function isAnimated(name: string): bool {
         if (!name) return false;
-        return name.endsWith(".gif");
+        return name.toLowerCase().endsWith(".gif");
     }
 }

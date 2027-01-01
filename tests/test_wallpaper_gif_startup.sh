@@ -20,11 +20,11 @@ python3 - "$repo/shell/modules/background/Wallpaper.qml" "$tmp/shell.qml" <<'PY'
 from pathlib import Path
 import sys
 source = Path(sys.argv[1]).read_text()
-start = source.index('            CachingAnimatedImage {')
-end = source.index('\n            }\n', start) + len('\n            }')
+start = source.index('            Image {\n                id: stillImage')
+end = source.index('\n            }\n', source.index('            CachingAnimatedImage {', start)) + len('\n            }')
 block = source[start:end]
-block = block.replace('                onStatusChanged: {',
-    '                onCurrentFrameChanged: { if (currentFrame > 0) root.frameSeen = true; }\n                onStatusChanged: {')
+block = block.replace('                cache: false\n',
+    '                onCurrentFrameChanged: { if (currentFrame > 0) root.frameSeen = true; }\n                cache: false\n')
 Path(sys.argv[2]).write_text('''import QtQuick
 import Quickshell
 Scope {
@@ -43,11 +43,12 @@ Scope {
             property string imagePath: root.source
             property bool isVideoImage: false
             property bool tiled: false
+            readonly property bool isGif: /\\.gif$/i.test(imagePath)
 ''' + block + '''
             Timer { interval: 400; running: true; onTriggered: { img.width = 640; img.height = 360; } }
             Timer { interval: 4500; running: true; onTriggered: {
                 const gif = /\\.gif$/i.test(img.imagePath);
-                const ok = root.current === img && wallpaperImage.status === Image.Ready && (!gif || root.frameSeen);
+                const ok = root.current === img && (gif ? wallpaperImage : stillImage).status === Image.Ready && (!gif || root.frameSeen);
                 console.info("WALLPAPER_TEST", ok ? "PASS" : "FAIL");
                 Qt.exit(ok ? 0 : 1);
             } }

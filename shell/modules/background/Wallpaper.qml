@@ -224,11 +224,12 @@ Item {
         // Follows what this layer holds, not root.source: the hidden layer keeps
         // its old content and must not start decoding a new video as well.
         readonly property bool isVideoImage: videoPath !== ""
+        readonly property bool isGif: Images.isAnimated(imagePath)
         property var screen: null
         readonly property bool shown: {
             if (root.source === "")
                 return false;
-            return img.isVideoImage ? wallpaperVideo.ready : wallpaperImage.status === Image.Ready;
+            return img.isVideoImage ? wallpaperVideo.ready : (img.isGif ? wallpaperImage : stillImage).status === Image.Ready;
         }
         readonly property real maxRadius: Math.sqrt(width * width + height * height)
         property real maskRadius: root.skipTransition ? maxRadius : 0
@@ -339,34 +340,48 @@ Item {
                 }
             }
 
-            CachingAnimatedImage {
-                id: wallpaperImage
+            // An animated image reads and decodes its file on the GUI thread, which froze the
+            // whole shell on every change of a large picture. Only a GIF is worth that.
+            Image {
+                id: stillImage
 
                 x: (root.spanned && img.screen) ? -(img.screen.x - root.desktopRect.x) : 0
                 y: (root.spanned && img.screen) ? -(img.screen.y - root.desktopRect.y) : 0
                 width: root.spanned ? root.desktopRect.width : parent.width
                 height: root.spanned ? root.desktopRect.height : parent.height
-                path: img.imagePath
-                visible: !img.isVideoImage && img.imagePath !== ""
+                visible: !img.isVideoImage && !img.isGif && img.imagePath !== ""
                 asynchronous: true
-                cache: !/\.gif(?:[?#]|$)/i.test(img.imagePath)
                 fillMode: root.fillMode
-                source: wallpaperImage.width > 0 && wallpaperImage.height > 0 ? (img.imagePath || "") : ""
-                playing: true
+                source: !img.isGif && width > 0 && height > 0 ? img.imagePath : ""
                 sourceSize: {
-                    // An unset size preserves GIF aspect ratio and avoids starting QMovie at 0x0.
-                    if (/\.gif(?:[?#]|$)/i.test(img.imagePath))
-                        return Qt.size(-1, -1);
                     if (img.isVideoImage || img.imagePath === "" || img.tiled)
                         return Qt.size(0, 0);
-                    const dpr = wallpaperImage.Screen.devicePixelRatio || 1;
-                    const edge = Math.ceil(Math.max(wallpaperImage.width, wallpaperImage.height) * dpr * 1.5);
+                    const dpr = stillImage.Screen.devicePixelRatio || 1;
+                    const edge = Math.ceil(Math.max(stillImage.width, stillImage.height) * dpr * 1.5);
                     return edge > 0 ? Qt.size(edge, 0) : Qt.size(-1, -1);
                 }
                 onStatusChanged: {
                     // A reload of a layer that still holds the previous picture must not take
                     // over: only the layer painting what this screen should show becomes current.
                     if (status === Image.Ready && !img.isVideoImage && img.imagePath === root.source)
+                        root.current = img;
+                }
+            }
+            CachingAnimatedImage {
+                id: wallpaperImage
+
+                x: stillImage.x
+                y: stillImage.y
+                width: stillImage.width
+                height: stillImage.height
+                path: img.isGif ? img.imagePath : ""
+                visible: !img.isVideoImage && img.isGif
+                cache: false
+                fillMode: root.fillMode
+                // An unset size preserves GIF aspect ratio and avoids starting QMovie at 0x0.
+                source: img.isGif && width > 0 && height > 0 ? img.imagePath : ""
+                onStatusChanged: {
+                    if (status === Image.Ready && img.isGif && img.imagePath === root.source)
                         root.current = img;
                 }
             }
@@ -404,7 +419,7 @@ Item {
                 from: 0
                 to: img.maxRadius
                 easing: Tokens.anim.emphasized
-                duration: Tokens.anim.duration(2500)
+                duration: Tokens.anim.duration(600)
                 onFinished: root.releaseHidden()
             }
     }

@@ -132,7 +132,7 @@ PathView {
     Timer {
         id: previewTimer
 
-        interval: 500
+        interval: 150
         onTriggered: {
             if (!root.visibilities.launcher) return;
             if (root.currentItem)
