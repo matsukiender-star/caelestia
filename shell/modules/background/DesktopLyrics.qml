@@ -319,7 +319,7 @@ Item {
                     font.family: LyricFonts.familyForText(text, root.sansFont)
                     font.pointSize: Tokens.font.body.medium.pointSize * root.lyricsScale
                     color: root.safeSecondary
-                    opacity: 0.6
+                    opacity: root.useLightSet ? 0.85 : 0.6
                     wrapMode: Text.WordWrap
                     horizontalAlignment: {
                         switch (root.alignment) {
@@ -372,7 +372,7 @@ Item {
                     font.family: LyricFonts.familyForText(text, root.sansFont)
                     font.pointSize: Tokens.font.title.medium.pointSize * 1.3 * root.lyricsScale
                     font.weight: Font.Bold
-                    color: Colours.palette.m3primary
+                    color: root.safePrimary
                     wrapMode: Text.WordWrap
                     horizontalAlignment: {
                         switch (root.alignment) {
@@ -410,7 +410,7 @@ Item {
                     font.family: LyricFonts.familyForText(text, root.sansFont)
                     font.pointSize: Tokens.font.body.medium.pointSize * root.lyricsScale
                     color: root.safeSecondary
-                    opacity: 0.6
+                    opacity: root.useLightSet ? 0.85 : 0.6
                     wrapMode: Text.WordWrap
                     horizontalAlignment: {
                         switch (root.alignment) {
