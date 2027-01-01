@@ -157,24 +157,8 @@ QSGNode* VisualiserBars::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* 
         return nullptr;
     }
 
-    auto* node = static_cast<QSGGeometryNode*>(oldNode);
-    if (!node) {
-        node = new QSGGeometryNode();
-        auto* geom =
-            new QSGGeometry(QSGGeometry::defaultAttributes_ColoredPoint2D(), 0, 0, QSGGeometry::UnsignedIntType);
-        geom->setDrawingMode(QSGGeometry::DrawTriangles);
-        node->setGeometry(geom);
-        node->setFlag(QSGNode::OwnsGeometry);
-
-        auto* mat = new QSGVertexColorMaterial();
-        mat->setFlag(QSGMaterial::Blending, true);
-        node->setMaterial(mat);
-        node->setFlag(QSGNode::OwnsMaterial);
-        m_geometryDirty = true;
-    }
-
-    if (!m_geometryDirty)
-        return node;
+    if (oldNode && !m_geometryDirty)
+        return oldNode;
 
     const BarStyle style = {
         .width = w,
@@ -196,6 +180,29 @@ QSGNode* VisualiserBars::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* 
 
     appendSide(m_verts, m_indices, m_displayValues, style, false);
     appendSide(m_verts, m_indices, m_displayValues, style, true);
+
+    // The batch renderer drops a node without vertices and does not look at it again when
+    // it gets some, so bars that touched zero would stay invisible. A new node is noticed.
+    if (m_verts.isEmpty()) {
+        delete oldNode;
+        m_geometryDirty = true;
+        return nullptr;
+    }
+
+    auto* node = static_cast<QSGGeometryNode*>(oldNode);
+    if (!node) {
+        node = new QSGGeometryNode();
+        auto* geom =
+            new QSGGeometry(QSGGeometry::defaultAttributes_ColoredPoint2D(), 0, 0, QSGGeometry::UnsignedIntType);
+        geom->setDrawingMode(QSGGeometry::DrawTriangles);
+        node->setGeometry(geom);
+        node->setFlag(QSGNode::OwnsGeometry);
+
+        auto* mat = new QSGVertexColorMaterial();
+        mat->setFlag(QSGMaterial::Blending, true);
+        node->setMaterial(mat);
+        node->setFlag(QSGNode::OwnsMaterial);
+    }
 
     QSGGeometry* const geom = node->geometry();
     geom->allocate(static_cast<int>(m_verts.size()), static_cast<int>(m_indices.size()));

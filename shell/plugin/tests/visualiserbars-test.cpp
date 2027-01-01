@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include <qsignalspy.h>
+#include <qsgnode.h>
 #include <qtest.h>
 
 #include "visualiserbars.hpp"
@@ -15,6 +16,7 @@ private slots:
     static void advancesAndEmitsSettledOnce();
     static void settlesImmediatelyWhenDurationIsNonPositive();
     static void clearsSettledStateOnEmptyValues();
+    static void neverHandsOutAnEmptyNode();
 };
 
 void VisualiserBarsTest::advancesAndEmitsSettledOnce() {
@@ -59,6 +61,27 @@ void VisualiserBarsTest::clearsSettledStateOnEmptyValues() {
     bars.setValues({});
     QVERIFY(bars.settled());
     QCOMPARE(settledSpy.size(), 2);
+}
+
+void VisualiserBarsTest::neverHandsOutAnEmptyNode() {
+    class Bars : public VisualiserBars {
+    public:
+        using VisualiserBars::updatePaintNode;
+    } bars;
+    bars.setSize(QSizeF(400, 100));
+    bars.setValues({ 0.5, 0.9 });
+    QVERIFY(!bars.updatePaintNode(nullptr, nullptr));
+
+    bars.advance(0.05);
+    QSGNode* node = bars.updatePaintNode(nullptr, nullptr);
+    QVERIFY(node);
+    QVERIFY(static_cast<QSGGeometryNode*>(node)->geometry()->vertexCount() > 0);
+    QCOMPARE(bars.updatePaintNode(node, nullptr), node);
+
+    bars.setAnimationDuration(0);
+    bars.setValues({ 0.0, 0.0 });
+    bars.advance(0.05);
+    QVERIFY(!bars.updatePaintNode(node, nullptr));
 }
 
 } // namespace
