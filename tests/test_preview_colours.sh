@@ -64,6 +64,15 @@ test_a_result_is_shown_only_when_it_loaded_and_is_still_wanted() {
     assert_contains "$PC_SRC" 'Colours.loadPreview(text)' "the result must go through the scheme parse gate"
 }
 
+test_a_known_palette_is_shown_without_rendering_it_again() {
+    local cache
+    cache="$(cat "$(dirname "$PREVIEW_COLOURS")/PreviewPalettes.qml")"
+    assert_contains "$PC_SRC" 'if (root.showKnown())' "a palette worked out before must be shown at once"
+    assert_contains "$PC_SRC" 'PreviewPalettes.put(root.runningKey, text)' "a render must be kept under the settings it was made with"
+    assert_contains "$cache" 'CAELESTIA_WORK_DIR' "background renders must not share files with the one on screen"
+    assert_contains "$cache" '!GameMode.enabled' "background renders must rest in game mode"
+}
+
 test_the_preview_ends_only_while_nothing_wants_it() {
     assert_contains "$PC_SRC" 'if (!active && !held)' "the preview is cleared only while nothing wants it"
 }
