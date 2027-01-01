@@ -45,7 +45,7 @@ Searcher {
         } else if (currentMediaFilter === "Video") {
             return res.filter(w => Images.isVideo(w.relativePath));
         } else if (currentMediaFilter === "Animated") {
-            return res.filter(w => Images.isAnimated(w.relativePath));
+            return res.filter(w => Images.isAnimated(w.relativePath) || Images.isVideo(w.relativePath));
         }
         return res;
     }
