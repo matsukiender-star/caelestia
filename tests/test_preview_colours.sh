@@ -68,11 +68,13 @@ test_the_preview_ends_only_while_nothing_wants_it() {
     assert_contains "$PC_SRC" 'if (!active && !held)' "the preview is cleared only while nothing wants it"
 }
 
-test_previewing_never_changes_the_desktop_wallpaper() {
+test_previewing_shows_the_picture_without_applying_it() {
     assert_not_contains "$WALL_SRC" 'previousWallpaperEnabledState' \
         "previewing must not toggle the Quickshell wallpaper layer"
-    assert_contains "$(cat "$WALLPAPER_QML")" 'property string source: root.screenWallpaper || Wallpapers.actualCurrent' \
-        "the desktop wallpaper must follow the applied wallpaper, not the highlighted preview"
+    assert_contains "$(cat "$WALLPAPER_QML")" 'property string source: root.screenWallpaper || Wallpapers.current' \
+        "the desktop must show the highlighted picture while the picker is open"
+    assert_contains "$WALL_SRC" 'readonly property string current: previewing ? previewPath : actualCurrent' \
+        "and go back to the applied one when the preview ends"
 }
 
 test_the_applied_scheme_ends_the_hold() {

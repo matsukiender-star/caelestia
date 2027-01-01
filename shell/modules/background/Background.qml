@@ -23,7 +23,7 @@ Variants {
         readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || DesktopPort.compositor.isKde
         readonly property bool wallpaperUp: wallpaper.item?.shown ?? false
         property bool wallpaperHasBeenUp: false
-        readonly property bool liveWallpaper: LiveWallpapers.covers(modelData.name, Wallpapers.forScreen(modelData.name) || Wallpapers.actualCurrent)
+        readonly property bool liveWallpaper: LiveWallpapers.covers(modelData.name, Wallpapers.forScreen(modelData.name) || Wallpapers.current)
         readonly property bool paintsWallpaper: Config.background.wallpaperEnabled && !liveWallpaper && !ContextMenuStore.editMode && !Config.background.disableQuickshellDesktop
         property int widgetUpdateTrigger: 0
 
@@ -65,6 +65,12 @@ Variants {
 
             if (widget.inputRegionsChanged)
                 widget.inputRegionsChanged.connect(() => { win.widgetUpdateTrigger++; });
+        }
+
+        // Coming back from a live wallpaper the picture loads over it, not over black.
+        onLiveWallpaperChanged: {
+            if (liveWallpaper)
+                wallpaperHasBeenUp = false;
         }
 
         onWallpaperUpChanged: {
