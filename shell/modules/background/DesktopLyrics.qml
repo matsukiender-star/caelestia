@@ -32,7 +32,6 @@ Item {
     readonly property int alignment: Config.background.desktopLyrics.alignment
     readonly property bool autoHide: Config.background.desktopLyrics.autoHide
     readonly property bool windowHidesLyrics: DesktopVisibility.hiddenByWindows(root.screen ? root.screen.name : "", false)
-    readonly property bool allWindowsFloating: !windowHidesLyrics
     readonly property bool shouldHide: autoHide && windowHidesLyrics
     readonly property bool gameModeHidden: GameMode.enabled && GlobalConfig.utilities.gameMode.disableDesktopLyrics
     readonly property bool isPlaying: Players.active?.isPlaying ?? false
@@ -41,7 +40,6 @@ Item {
     property int currentLyricIndex: -1
     readonly property bool isCurrentActive: currentLyricIndex >= 0
 
-    property var player: Players.active
     property string displayedLyric: ""
     property string previousLyricText: ""
     property string nextLyricText: ""
@@ -61,45 +59,29 @@ Item {
         }
     }
 
-    function forceUpdate() {
-        if (Lyrics.hasLyrics) {
-            currentLyricIndex = Lyrics.indexForTime(Players.active?.position ?? 0);
-            if (currentLyricIndex >= 0) {
-                displayedLyric = (Lyrics.lyrics[currentLyricIndex] ?? "").replace(/\u00A0/g, " ");
-                previousLyricText = currentLyricIndex > 0 ? (Lyrics.lyrics[currentLyricIndex - 1] ?? "").replace(/\u00A0/g, " ") : "";
-                nextLyricText = currentLyricIndex < Lyrics.lyrics.length - 1 ? (Lyrics.lyrics[currentLyricIndex + 1] ?? "").replace(/\u00A0/g, " ") : "";
-            } else {
-                displayedLyric = "";
-                previousLyricText = "";
-                nextLyricText = (Lyrics.lyrics[0] ?? "").replace(/\u00A0/g, " ");
-            }
-            lyricSlide.running = true;
-        } else {
-            currentLyricIndex = -1;
-            displayedLyric = "";
-            previousLyricText = "";
-            nextLyricText = "";
-        }
+    function lineAt(index: int): string {
+        return (Lyrics.lyrics[index] ?? "").replace(/\u00A0/g, " ");
     }
 
-    onCurrentLyricIndexChanged: {
-        if (Lyrics.hasLyrics) {
-            if (currentLyricIndex >= 0) {
-                displayedLyric = (Lyrics.lyrics[currentLyricIndex] ?? "").replace(/\u00A0/g, " ");
-                previousLyricText = currentLyricIndex > 0 ? (Lyrics.lyrics[currentLyricIndex - 1] ?? "").replace(/\u00A0/g, " ") : "";
-                nextLyricText = currentLyricIndex < Lyrics.lyrics.length - 1 ? (Lyrics.lyrics[currentLyricIndex + 1] ?? "").replace(/\u00A0/g, " ") : "";
-            } else {
-                displayedLyric = "";
-                previousLyricText = "";
-                nextLyricText = (Lyrics.lyrics[0] ?? "").replace(/\u00A0/g, " ");
-            }
-            lyricSlide.running = true;
-        } else {
-            displayedLyric = "";
-            previousLyricText = "";
-            nextLyricText = "";
-        }
+    function updateLines(): void {
+        const has = Lyrics.hasLyrics;
+        const i = root.currentLyricIndex;
+        displayedLyric = has && i >= 0 ? lineAt(i) : "";
+        previousLyricText = has && i > 0 ? lineAt(i - 1) : "";
+        nextLyricText = has ? lineAt(i + 1) : "";
+        if (has)
+            lyricSlide.restart();
     }
+
+    function refresh(): void {
+        const index = Lyrics.hasLyrics ? Lyrics.indexForTime(Players.active?.position ?? 0) : -1;
+        if (index !== currentLyricIndex)
+            currentLyricIndex = index;
+        else
+            updateLines();
+    }
+
+    onCurrentLyricIndexChanged: updateLines()
 
     Component.onCompleted: {
         root.reloadTrack();
@@ -181,7 +163,6 @@ Item {
             if (!Players.active)
                 return;
             currentLyricIndex = Lyrics.indexForTime(Players.active.position);
-            Players.active?.positionChanged();
         }
     }
 
@@ -210,15 +191,13 @@ Item {
 
     Connections {
         function onHasLyricsChanged() {
-            root.forceUpdate();
+            root.refresh();
         }
 
-        // hasLyricsChanged only fires when the boolean flips, so a track with
-        // lyrics replacing another one never triggered a refresh and the widget
-        // kept showing the previous song until it was rebuilt. lyricsChanged
-        // fires on every load, which keeps the lines in sync.
+        // hasLyricsChanged only fires when the boolean flips; a track with lyrics
+        // replacing another one only announces itself through lyricsChanged.
         function onLyricsChanged() {
-            root.forceUpdate();
+            root.refresh();
         }
 
         target: Lyrics
