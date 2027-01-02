@@ -579,6 +579,13 @@ StyledRect {
                     }
                 }
                 DelegateChoice {
+                    roleValue: "desktopWidgets"
+                    delegate: Toggle {
+                        checked: GlobalConfig.background.desktopWidgetsEnabled
+                        onClicked: GlobalConfig.background.desktopWidgetsEnabled = !GlobalConfig.background.desktopWidgetsEnabled
+                    }
+                }
+                DelegateChoice {
                     roleValue: "easyeffects"
                     delegate: Toggle {
                         checked: EasyEffects.active

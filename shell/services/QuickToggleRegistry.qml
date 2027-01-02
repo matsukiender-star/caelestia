@@ -24,6 +24,7 @@ Singleton {
         { id: "restartShell", label: qsTr("Restart shell"), icon: "restart_alt", group: qsTr("System"), defaultEnabled: true },
         { id: "pauseWallpaper", label: qsTr("Pause wallpaper"), icon: "pause", group: qsTr("System"), defaultEnabled: true },
         { id: "visualiser", label: qsTr("Audio visualizer"), icon: "equalizer", group: qsTr("System"), defaultEnabled: true },
+        { id: "desktopWidgets", label: qsTr("Desktop widgets"), icon: "widgets", group: qsTr("System"), defaultEnabled: true },
         { id: "nightlight", label: qsTr("Night light"), icon: "bedtime", group: qsTr("System"), defaultEnabled: true },
         { id: "easyeffects", label: qsTr("EasyEffects"), icon: "graphic_eq", group: qsTr("System"), defaultEnabled: true },
         { id: "keepAwake", label: qsTr("Keep awake"), icon: "coffee", group: qsTr("System"), defaultEnabled: true },

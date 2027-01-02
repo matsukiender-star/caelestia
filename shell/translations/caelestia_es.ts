@@ -20976,6 +20976,11 @@ Comprueba que %1 muestra este código antes de aceptar: %2</translation>
         <translation>Visualizador de audio</translation>
     </message>
     <message>
+        <location filename="../services/QuickToggleRegistry.qml" line="+1"/>
+        <source>Desktop widgets</source>
+        <translation>Widgets del escritorio</translation>
+    </message>
+    <message>
         <location line="+1"/>
         <source>Night light</source>
         <translation>Luz nocturna</translation>

@@ -27,6 +27,13 @@ Singleton {
         return DesktopPort.windows.windowHidesDesktopWidgets(screenName ?? "", hideOnAll);
     }
 
+    // The widgets on their own: turning them off leaves the visualizer alone, and the widget
+    // editor brings them back while it is open.
+    function desktopWidgetsActive(screenName: string): bool {
+        const shown = GlobalConfig.forScreen(screenName).background.desktopWidgetsEnabled;
+        return (shown || WidgetEditor.active) && root.widgetsActive(screenName);
+    }
+
     function widgetsActive(screenName: string): bool {
         if (GameMode.enabled && !root.interactive(screenName))
             return false;

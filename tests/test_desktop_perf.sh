@@ -141,13 +141,13 @@ test_hidden_desktop_widgets_can_be_paused() {
         "the performance toggle must default to keeping widgets running"
     assert_contains "$BG_SRC" 'readonly property bool widgetsActive: DesktopVisibility.widgetsActive(modelData.name)' \
         "presets can pause widgets when the desktop is covered, while overlays keep them alive"
-    assert_contains "$BG_SRC" 'widgetsActive: win.widgetsActive' \
+    assert_contains "$BG_SRC" 'widgetsActive: win.desktopWidgetsActive' \
         "desktop icons and their widgets receive the activity gate"
     assert_contains "$BG_SRC" '!ContextMenuStore.editMode && win.widgetsActive && Config.background.visualiser.enabled' \
         "the visualizer pauses while hidden"
     assert_contains "$BG_SRC" '!ContextMenuStore.editMode && win.widgetsActive && Config.background.musicSnowfall.enabled' \
         "music snowfall pauses while hidden"
-    assert_contains "$BG_SRC" 'active: win.widgetsActive && !reloading' \
+    assert_contains "$BG_SRC" 'active: win.desktopWidgetsActive && !reloading' \
         "plugin background widgets pause while hidden"
     assert_contains "$ICONS_SRC" 'required property bool widgetsActive' \
         "desktop widgets receive their activity gate explicitly"
@@ -227,6 +227,20 @@ setup({ enabled: false, covered: false, game: true });
 assert.strictEqual(widgetsActive("eDP-1"), false, "game mode unloads widgets whatever the setting says");
 setup({ overlay: true, game: true });
 assert.strictEqual(widgetsActive("eDP-1"), true, "widgets can still be edited in game mode");'
+    check_qml_function "the widgets can be off on their own, except while they are edited" "$visibility" desktopWidgetsActive '
+function setup({ shown = true, editing = false, active = true } = {}) {
+    globalThis.GlobalConfig = { forScreen: () => ({ background: { desktopWidgetsEnabled: shown } }) };
+    globalThis.WidgetEditor = { active: editing };
+    globalThis.root = { widgetsActive: () => active };
+}
+setup();
+assert.strictEqual(desktopWidgetsActive("eDP-1"), true);
+setup({ shown: false });
+assert.strictEqual(desktopWidgetsActive("eDP-1"), false);
+setup({ shown: false, editing: true });
+assert.strictEqual(desktopWidgetsActive("eDP-1"), true);
+setup({ active: false });
+assert.strictEqual(desktopWidgetsActive("eDP-1"), false);'
 }
 
 run_tests

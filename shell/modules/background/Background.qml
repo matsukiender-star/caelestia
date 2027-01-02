@@ -20,6 +20,7 @@ Variants {
         // The desktop stays mapped while the shell still draws on it above a fullscreen window.
         readonly property bool drawsOverFullscreen: DesktopVisibility.interactive(modelData.name)
         readonly property bool widgetsActive: DesktopVisibility.widgetsActive(modelData.name)
+        readonly property bool desktopWidgetsActive: DesktopVisibility.desktopWidgetsActive(modelData.name)
         readonly property bool useBottomLayer: Config.background.disableQuickshellDesktop || DesktopPort.compositor.isKde
         readonly property bool wallpaperUp: wallpaper.item?.shown ?? false
         property bool wallpaperHasBeenUp: false
@@ -172,7 +173,7 @@ Variants {
 
             screenData: win.modelData
             wallpaper: behindClock
-            widgetsActive: win.widgetsActive
+            widgetsActive: win.desktopWidgetsActive
             z: 3
         }
         Repeater {
@@ -191,7 +192,7 @@ Variants {
 
                 anchors.fill: parent
                 z: modelData.z ?? 4
-                active: win.widgetsActive && !reloading
+                active: win.desktopWidgetsActive && !reloading
                 source: modelData.componentUrl ?? ""
 
                 onItemChanged: {

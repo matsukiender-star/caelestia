@@ -102,7 +102,7 @@ Item {
         const occ = session.cellOccupant(c, r, []);
         if (occ === "")
             return false;
-        if (!session.iconsEnabled && !session.isWidgetKey(occ))
+        if (session.isWidgetKey(occ) ? !root.widgetsActive : !session.iconsEnabled)
             return false;
         return true;
     }
@@ -367,7 +367,7 @@ Item {
 
                 controller: session
                 widgetEditMode: session.widgetEditMode
-                visible: (!isGroup || session.iconsEnabled) && pos !== null
+                visible: (isGroup ? session.iconsEnabled : root.widgetsActive) && pos !== null
                 width: span.w * root.cellWidth
                 height: span.h * root.cellHeight
                 x: Math.max(0, Math.min(root.cols - span.w, pos?.col ?? 0)) * root.cellWidth
