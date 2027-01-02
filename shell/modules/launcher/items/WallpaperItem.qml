@@ -3,6 +3,7 @@ import Quickshell
 import Caelestia.Config
 import Caelestia.Models
 import qs.components
+import qs.components.controls
 import qs.components.effects
 import qs.components.images
 import qs.services
@@ -98,6 +99,17 @@ Item {
             source: root.previewSource
             fillMode: Image.PreserveAspectCrop
         }
+    }
+
+    IconButton {
+        anchors.top: image.top
+        anchors.right: image.right
+        anchors.margins: Tokens.padding.small
+        visible: root.PathView.isCurrentItem && root.modelData.path !== Wallpapers.actualCurrent
+        isRound: true
+        type: IconButton.Tonal
+        icon: "close"
+        onClicked: root.PathView.view.discardCurrent()
     }
 
     StyledText {

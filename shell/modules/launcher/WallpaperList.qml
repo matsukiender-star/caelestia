@@ -119,6 +119,10 @@ PathView {
         }
         onValuesChanged: {
             let idx = search ? 0 : values.findIndex(w => w.path === Wallpapers.actualCurrent);
+            // Discarding one goes on to the next instead of jumping back to the applied one.
+            if (root.keepIndex >= 0)
+                idx = Math.min(root.keepIndex, values.length - 1);
+            root.keepIndex = -1;
             root.currentIndex = Math.max(0, idx);
             if (values.length > 0 && root.currentIndex >= 0 && root.currentIndex < values.length) {
                 previewTimer.restart();
@@ -128,6 +132,16 @@ PathView {
 
     Component.onCompleted: currentIndex = Wallpapers.list.findIndex(w => w.path === Wallpapers.actualCurrent)
     Component.onDestruction: Wallpapers.stopPreview()
+
+    property int keepIndex: -1
+
+    function discardCurrent(): void {
+        const path = (currentItem as WallpaperItem)?.modelData.path ?? "";
+        if (path === "" || path === Wallpapers.actualCurrent)
+            return;
+        keepIndex = currentIndex;
+        Wallpapers.discard(path);
+    }
 
     Timer {
         id: previewTimer

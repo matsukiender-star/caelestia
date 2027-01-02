@@ -225,6 +225,15 @@ Searcher {
         PreviewPalettes.warm(near.map(n => Images.isVideo(n[1]) ? (videoThumbs[n[1]] || "") : n[1]));
     }
 
+    // Takes a picture out of the picker without deleting it: it moves to a folder beside the
+    // library, under the same subfolder, so putting it back is moving it back.
+    function discard(path: string): void {
+        if (!path.startsWith(Paths.wallsdir + "/") || path === actualCurrent)
+            return;
+        const dest = `${Paths.wallsdir}-descartados${path.slice(Paths.wallsdir.length)}`;
+        Quickshell.execDetached(["sh", "-c", 'mkdir -p -- "$(dirname -- "$2")" && mv -n -- "$1" "$2"', "--", path, dest]);
+    }
+
     function previewColourOf(path: string): void {
         if (Colours.scheme !== "dynamic")
             return;

@@ -437,6 +437,12 @@ Item {
                 }
             }
 
+            Keys.onDeletePressed: event => {
+                event.accepted = list.showWallpapers && text.length === search.cursorPosition;
+                if (event.accepted)
+                    list.currentList?.discardCurrent();
+            }
+
             Keys.onUpPressed: {
                 if (root.windowSwitcherMode)
                     Windows.cycle(-(list.currentList?.columns ?? 1));
