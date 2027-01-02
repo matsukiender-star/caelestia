@@ -6,23 +6,25 @@ import Caelestia.Config
 import qs.components
 import qs.services
 
-/// The app drawers, in a pill under the desktops of a vertical bar.
+/// The app drawers, in a pill after the desktops.
 StyledRect {
     id: root
 
     required property ShellScreen screen
     required property int thickness
+    property bool horizontal: false
     readonly property int cellSize: thickness - Tokens.padding.extraSmall * 2
 
-    implicitWidth: thickness
-    implicitHeight: column.implicitHeight + Tokens.padding.extraSmall * 2
+    implicitWidth: horizontal ? cells.implicitWidth + Tokens.padding.extraSmall * 2 : thickness
+    implicitHeight: horizontal ? thickness : cells.implicitHeight + Tokens.padding.extraSmall * 2
     radius: Config.bar.roundedWidgets ? Tokens.rounding.small : Tokens.rounding.full
     color: Qt.alpha(Colours.tPalette.m3surfaceContainer, Config.bar.widgetBackgroundOpacity)
 
-    Column {
-        id: column
+    Grid {
+        id: cells
 
         anchors.centerIn: parent
+        columns: root.horizontal ? AppDrawers.apps.length : 1
         spacing: Tokens.spacing.extraSmall
 
         Repeater {

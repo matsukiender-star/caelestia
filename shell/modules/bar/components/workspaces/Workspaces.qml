@@ -41,8 +41,8 @@ Item {
     onVisibleChanged: root.maybeStartIntro()
     Component.onCompleted: root.maybeStartIntro()
 
-    implicitWidth: container.implicitWidth
-    implicitHeight: container.implicitHeight + (drawers.visible ? drawers.implicitHeight + Tokens.spacing.small : 0)
+    implicitWidth: container.implicitWidth + (drawers.visible && bar.isHorizontal ? drawers.implicitWidth + Tokens.spacing.small : 0)
+    implicitHeight: container.implicitHeight + (drawers.visible && !bar.isHorizontal ? drawers.implicitHeight + Tokens.spacing.small : 0)
 
     Timer {
         id: startDelayTimer
@@ -253,8 +253,9 @@ Item {
 
         screen: root.screen
         thickness: root.barThickness
-        visible: AppDrawers.available && !root.bar.isHorizontal
-        anchors.top: container.bottom
-        anchors.topMargin: Tokens.spacing.small
+        horizontal: root.bar.isHorizontal
+        visible: AppDrawers.available
+        x: horizontal ? container.x + container.width + Tokens.spacing.small : 0
+        y: horizontal ? container.y : container.y + container.height + Tokens.spacing.small
     }
 }
